@@ -22,6 +22,8 @@ import {
 import { apiService } from '../services/api';
 import { ExtractionConfig, FeasibleRoute } from '../types';
 
+import { useProject } from '../context/ProjectContext';
+
 const DEFAULT_CONFIG: ExtractionConfig = {
   threshold: 0.25,
   closingRadius: 6,
@@ -32,15 +34,17 @@ const DEFAULT_CONFIG: ExtractionConfig = {
 };
 
 export default function NewRouteDiscovery() {
+  const { activeProject, addImagesToActiveProject, refreshActiveProject } = useProject();
+
   // Inputs & Metadata
   const [analysisName, setAnalysisName] = useState('Feasible Route Discovery');
   const [studyArea, setStudyArea] = useState('Study Region');
   const [imageYear, setImageYear] = useState(() => new Date().getFullYear().toString());
+  const [selectedImageId, setSelectedImageId] = useState<string>('');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [selectedFilePreview, setSelectedFilePreview] = useState<string | null>(null);
 
-  // Source selection: new upload or existing run
-  const [sourceMode, setSourceMode] = useState<'upload' | 'run'>('upload');
+  // Selected job id for extracted vector roads
   const [selectedJobId, setSelectedJobId] = useState('');
   const [availableRuns, setAvailableRuns] = useState<{ id: string; name: string }[]>([]);
 
@@ -169,10 +173,8 @@ export default function NewRouteDiscovery() {
       return;
     }
 
-    const activeJobId = sourceMode === 'run' ? selectedJobId : (result ? result.projectId : '');
-
-    if (!activeJobId && !selectedFile) {
-      setErrorMsg('Please select a satellite imagery file or choose a completed run.');
+    if (!selectedImageId && !selectedJobId) {
+      setErrorMsg('Please select a satellite scene from the project.');
       return;
     }
 
@@ -183,10 +185,30 @@ export default function NewRouteDiscovery() {
     setSelectedRoute(null);
 
     try {
+      let activeJobId = selectedJobId;
+      if (!activeJobId && activeProject && selectedImageId) {
+        setInfoMessage('Analyzing road network for selected image...');
+        const analyzeRes = await apiService.analyzeProjectImages(
+          activeProject.id,
+          [selectedImageId],
+          config
+        );
+        if (analyzeRes.results && analyzeRes.results.length > 0) {
+          activeJobId = analyzeRes.results[0].job_id;
+          setSelectedJobId(activeJobId);
+          await refreshActiveProject();
+        }
+      }
+
+      if (!activeJobId) {
+        throw new Error('Could not initialize road network for selected image.');
+      }
+
+      setInfoMessage('Computing point-to-point feasible routes...');
       const data = await apiService.runPointToPoint(
-        activeJobId ? null : selectedFile,
         null,
-        activeJobId ? '' : selectedJobId,
+        null,
+        activeJobId,
         activeJobId,
         startPoint.x,
         startPoint.y,
@@ -285,7 +307,6 @@ export default function NewRouteDiscovery() {
     e.preventDefault();
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       setSelectedFile(e.dataTransfer.files[0]);
-      setSourceMode('upload');
       setResult(null);
       setCandGeojson(null);
       setDiscoveredRoutes([]);
@@ -377,7 +398,7 @@ export default function NewRouteDiscovery() {
       <div className="w-88 border-r border-[#1f242c] bg-[#0b0f14]/60 flex flex-col justify-between overflow-y-auto shrink-0 p-5 space-y-6">
         <div className="space-y-5">
           {/* Header */}
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             <div className="flex items-center gap-2">
               <div className="p-1.5 bg-emerald-500/10 rounded-md border border-emerald-500/20 text-emerald-400">
                 <Compass className="h-4 w-4" />
@@ -386,109 +407,84 @@ export default function NewRouteDiscovery() {
                 Feasible Route Discovery
               </h2>
             </div>
-            <p className="text-[11px] text-gray-400 leading-relaxed">
-              Discover existing road routes and plan feasible new corridors avoiding buildings and protecting tree cover.
-            </p>
           </div>
 
-          {/* Step 1: Input Imagery */}
+          {/* Step 1: Input Imagery (Project Single-Image Selection) */}
           <div className="space-y-3 border-t border-gray-800/60 pt-4">
             <div className="flex justify-between items-center">
               <label className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider font-mono flex items-center gap-1.5">
                 <span className="h-4 w-4 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-[9px]">1</span>
-                Satellite Imagery
+                Select Scene (1 Allowed)
               </label>
-              <div className="flex gap-2 text-[10px] font-mono">
-                <button
-                  onClick={() => setSourceMode('upload')}
-                  className={`px-2 py-0.5 rounded cursor-pointer ${
-                    sourceMode === 'upload' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'text-gray-500 hover:text-gray-300'
-                  }`}
-                >
-                  Upload
-                </button>
-                <button
-                  onClick={() => setSourceMode('run')}
-                  className={`px-2 py-0.5 rounded cursor-pointer ${
-                    sourceMode === 'run' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'text-gray-500 hover:text-gray-300'
-                  }`}
-                >
-                  Past Run
-                </button>
-              </div>
+              <span className="text-[10px] font-mono text-gray-500">
+                {activeProject?.images.length || 0} in project
+              </span>
             </div>
 
-            {sourceMode === 'upload' ? (
-              <div className="space-y-1.5">
-                <label 
-                  onDragOver={handleDragOver}
-                  onDrop={handleDropImage}
-                  className="border border-dashed border-[#1f242c] hover:border-emerald-500/50 rounded-lg p-3.5 flex flex-col items-center justify-center cursor-pointer bg-gray-900/40 text-center transition-all group relative overflow-hidden"
-                >
-                  {selectedFile ? (
-                    <div className="flex items-center justify-between w-full text-left">
-                      <div className="flex items-center gap-2 overflow-hidden">
-                        <div className="h-8 w-8 rounded bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            {activeProject && activeProject.images.length > 0 ? (
+              <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                {activeProject.images.map((img) => {
+                  const isSelected = selectedImageId === img.id;
+                  return (
+                    <div
+                      key={img.id}
+                      onClick={async () => {
+                        setSelectedImageId(img.id);
+                        setSelectedFile(null);
+                        setSelectedFilePreview(img.url);
+                        setResult(null);
+                        setDiscoveredRoutes([]);
+                        setSelectedRoute(null);
+                        setCandGeojson(null);
+
+                        if (img.analysis_job_id) {
+                          setSelectedJobId(img.analysis_job_id);
+                          try {
+                            const geojsonUrl = apiService.getLayerUrl(img.analysis_job_id, 'geojson');
+                            const resp = await fetch(geojsonUrl);
+                            if (resp.ok) {
+                              const candJson = await resp.json();
+                              setCandGeojson(candJson);
+                            }
+                          } catch (e) {
+                            console.warn("Could not load candidate road GeoJSON:", e);
+                          }
+                        } else {
+                          setSelectedJobId('');
+                        }
+                      }}
+                      className={`flex items-center justify-between p-2.5 rounded border transition-all cursor-pointer ${
+                        isSelected 
+                          ? 'bg-emerald-500/15 border-emerald-500/50 text-white font-semibold' 
+                          : 'bg-gray-900/40 border-[#1f242c] text-gray-400 hover:border-gray-700'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className={`h-3.5 w-3.5 rounded-full border flex items-center justify-center shrink-0 ${
+                          isSelected ? 'border-emerald-400 bg-emerald-400' : 'border-gray-600'
+                        }`}>
+                          {isSelected && <div className="h-1.5 w-1.5 rounded-full bg-[#070a0e]" />}
                         </div>
-                        <div className="overflow-hidden">
-                          <p className="text-[11px] text-white font-mono truncate font-semibold">{selectedFile.name}</p>
-                          <p className="text-[9px] text-gray-500 font-mono">{(selectedFile.size / 1024).toFixed(1)} KB · Ready</p>
+                        <div className="truncate">
+                          <div className="text-xs truncate">{img.name}</div>
+                          <div className="text-[9px] text-gray-500 font-mono">
+                            {img.width}×{img.height} • {img.fileSize}
+                          </div>
                         </div>
                       </div>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedFile(null);
-                          setResult(null);
-                        }}
-                        className="p-1 hover:text-red-400 text-gray-500 transition-colors"
-                        title="Clear image"
-                      >
-                        <X className="h-4 w-4" />
-                      </button>
+
+                      {img.has_analysis && (
+                        <span className="text-[9px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-mono shrink-0">
+                          Ready
+                        </span>
+                      )}
                     </div>
-                  ) : (
-                    <>
-                      <Upload className="h-5 w-5 text-emerald-400 mb-1 group-hover:scale-110 transition-transform" />
-                      <span className="text-[11px] text-gray-300 font-mono font-medium">Select or drop satellite image</span>
-                      <span className="text-[9px] text-gray-500 font-mono mt-0.5">PNG, JPG, or GeoTIFF (up to 1024x1024)</span>
-                    </>
-                  )}
-                  <input
-                    type="file"
-                    accept="image/png,image/jpeg,image/tiff"
-                    onChange={(e) => {
-                      if (e.target.files && e.target.files[0]) {
-                        setSelectedFile(e.target.files[0]);
-                        setResult(null);
-                        setCandGeojson(null);
-                        setDiscoveredRoutes([]);
-                      }
-                    }}
-                    disabled={isRouting}
-                    className="hidden"
-                  />
-                </label>
+                  );
+                })}
               </div>
             ) : (
-              <div className="space-y-1">
-                <select
-                  value={selectedJobId}
-                  onChange={(e) => {
-                    setSelectedJobId(e.target.value);
-                    setResult(null);
-                    setCandGeojson(null);
-                    setDiscoveredRoutes([]);
-                  }}
-                  disabled={isRouting}
-                  className="w-full bg-gray-900 border border-[#1f242c] rounded px-3 py-2 text-white outline-none focus:border-emerald-500/50 text-xs font-mono"
-                >
-                  <option value="">-- Choose Completed Analysis Run --</option>
-                  {availableRuns.map(run => (
-                    <option key={run.id} value={run.id}>{run.name}</option>
-                  ))}
-                </select>
+              <div className="p-4 rounded border border-dashed border-[#1f242c] bg-gray-900/20 text-center space-y-2">
+                <p className="text-xs text-gray-400">No images in active project.</p>
               </div>
             )}
           </div>
@@ -713,11 +709,6 @@ export default function NewRouteDiscovery() {
               <span>{errorMsg}</span>
             </div>
           )}
-        </div>
-
-        <div className="p-3.5 border-t border-[#1f242c] bg-gray-900/30 text-[10px] text-gray-400 rounded-lg flex items-start gap-2 font-mono">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" />
-          <span>Feasibility engine avoids destroying structures and penalizes high-density vegetation loss.</span>
         </div>
       </div>
 

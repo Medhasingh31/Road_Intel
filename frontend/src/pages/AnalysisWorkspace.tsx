@@ -1,23 +1,29 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { 
   Play, 
   Upload, 
   Download, 
-  Sliders, 
   Cpu, 
   Info,
   ChevronRight,
   CheckCircle,
   AlertTriangle,
-  Layers
+  Layers,
+  Image as ImageIcon,
+  CheckSquare,
+  Square,
+  Plus,
+  Trash2,
+  FolderOpen
 } from 'lucide-react';
 import { apiService } from '../services/api';
-import { ExtractionConfig, AnalysisResult, FlaggedIssue, PipelineStage } from '../types';
+import { ExtractionConfig, AnalysisResult, FlaggedIssue, PipelineStage, ProjectAnalysisResultItem } from '../types';
 import ImageViewer from '../components/ImageViewer';
+import { useProject } from '../context/ProjectContext';
 
 const DEFAULT_CONFIG: ExtractionConfig = {
-  threshold: 0.30,
+  threshold: 0.25,
   closingRadius: 6,
   minObjectSize: 32,
   bridgeKernelSize: 5,
@@ -40,12 +46,10 @@ const INITIAL_STAGES: PipelineStage[] = [
 export default function AnalysisWorkspace() {
   const [searchParams] = useSearchParams();
   const runIdParam = searchParams.get('runId');
+  const { activeProject, addImagesToActiveProject, refreshActiveProject } = useProject();
 
-  // Input states
-  const [projectName, setProjectName] = useState('Road Network Analysis');
-  const [studyArea, setStudyArea] = useState('Regional Study Area');
-  const [imageYear, setImageYear] = useState(() => new Date().getFullYear().toString());
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  // Multi-image selection states
+  const [selectedImageIds, setSelectedImageIds] = useState<Set<string>>(new Set());
   
   // Pipeline configurations
   const [config, setConfig] = useState<ExtractionConfig>(DEFAULT_CONFIG);
@@ -55,48 +59,197 @@ export default function AnalysisWorkspace() {
   const [progressStages, setProgressStages] = useState<PipelineStage[]>(INITIAL_STAGES);
   const [activeStageIdx, setActiveStageIdx] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [result, setResult] = useState<AnalysisResult | null>(null);
+  
+  // Multi-image analysis results
+  const [analysisResults, setAnalysisResults] = useState<ProjectAnalysisResultItem[]>([]);
+  const [activeResultIdx, setActiveResultIdx] = useState<number>(0);
+  
   const [selectedIssue, setSelectedIssue] = useState<FlaggedIssue | null>(null);
   const [isGeneratingReport, setIsGeneratingReport] = useState(false);
   const [reportError, setReportError] = useState<string | null>(null);
-  const [progressMessage, setProgressMessage] = useState<string | null>(null);
 
-  // Load project if runId is in search query
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // When activeProject changes, pre-select all project images by default
+  useEffect(() => {
+    if (activeProject && activeProject.images.length > 0) {
+      setSelectedImageIds(new Set(activeProject.images.map(img => img.id)));
+      
+      // Auto-load pre-analyzed jobs from active project if available
+      const preAnalyzed = activeProject.images.filter(img => img.has_analysis && img.analysis_job_id);
+      if (preAnalyzed.length > 0 && analysisResults.length === 0) {
+        loadPreAnalyzedJobs(preAnalyzed);
+      }
+    } else {
+      setSelectedImageIds(new Set());
+    }
+  }, [activeProject?.id]);
+
+  // Load single run if runId is in search query
   useEffect(() => {
     if (runIdParam) {
       loadSavedRun(runIdParam);
     }
   }, [runIdParam]);
 
+  const loadPreAnalyzedJobs = async (images: any[]) => {
+    try {
+      const loaded: ProjectAnalysisResultItem[] = [];
+      for (const img of images) {
+        if (img.analysis_job_id) {
+          try {
+            const data = await apiService.getAnalysis(img.analysis_job_id);
+            loaded.push({
+              image_id: img.id,
+              image_name: img.name,
+              job_id: img.analysis_job_id,
+              analysis: data
+            });
+          } catch (e) {
+            console.warn(`Could not load cached analysis for ${img.name}:`, e);
+          }
+        }
+      }
+      if (loaded.length > 0) {
+        setAnalysisResults(loaded);
+        setActiveResultIdx(0);
+      }
+    } catch (err) {
+      console.warn("Pre-analyzed job loader error:", err);
+    }
+  };
+
   const loadSavedRun = async (runId: string) => {
     setIsProcessing(true);
     setErrorMsg(null);
     try {
       const data = await apiService.getAnalysis(runId);
-      setResult(data);
-      sessionStorage.setItem(`analysis_result_${runId}`, JSON.stringify(data));
+      setAnalysisResults([{
+        image_id: 'direct_run',
+        image_name: data.projectName || 'Single Analysis',
+        job_id: runId,
+        analysis: data
+      }]);
+      setActiveResultIdx(0);
     } catch (err: any) {
-      console.warn("Could not load from server, checking sessionStorage:", err);
-      const cached = sessionStorage.getItem(`analysis_result_${runId}`);
-      if (cached) {
-        setResult(JSON.parse(cached));
+      setErrorMsg(err.message || 'Failed to load analysis.');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleToggleImage = (id: string) => {
+    setSelectedImageIds(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
       } else {
-        setErrorMsg(err.message || 'Failed to load analysis.');
+        next.add(id);
       }
+      return next;
+    });
+  };
+
+  const handleSelectAll = () => {
+    if (!activeProject) return;
+    if (selectedImageIds.size === activeProject.images.length) {
+      setSelectedImageIds(new Set());
+    } else {
+      setSelectedImageIds(new Set(activeProject.images.map(img => img.id)));
+    }
+  };
+
+  const handleUploadImagesToProject = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files || e.target.files.length === 0) return;
+    const files = Array.from(e.target.files);
+    try {
+      const uploaded = await addImagesToActiveProject(files);
+      await refreshActiveProject();
+      // Add newly uploaded to selection
+      setSelectedImageIds(prev => {
+        const next = new Set(prev);
+        uploaded.forEach(u => next.add(u.id));
+        return next;
+      });
+    } catch (err: any) {
+      setErrorMsg(err.message || 'Failed to upload images to project.');
+    }
+  };
+
+  const currentResult: AnalysisResult | null = 
+    analysisResults.length > 0 && activeResultIdx < analysisResults.length
+      ? analysisResults[activeResultIdx].analysis
+      : null;
+
+  const triggerAnalysis = async () => {
+    if (!activeProject || activeProject.images.length === 0) {
+      setErrorMsg("Active project has no images. Please add satellite imagery first.");
+      return;
+    }
+    if (selectedImageIds.size === 0) {
+      setErrorMsg("Please select at least 1 image to analyze.");
+      return;
+    }
+
+    setIsProcessing(true);
+    setErrorMsg(null);
+    setAnalysisResults([]);
+    setSelectedIssue(null);
+    setProgressStages(INITIAL_STAGES.map(s => ({ ...s, status: 'idle' })));
+    setActiveStageIdx(0);
+
+    // Simulate real pipeline stage progression
+    const stageInterval = setInterval(() => {
+      setActiveStageIdx((prev) => {
+        const next = prev + 1;
+        if (next < INITIAL_STAGES.length) {
+          setProgressStages((stages) =>
+            stages.map((s, idx) => ({
+              ...s,
+              status: idx < next ? 'completed' : idx === next ? 'processing' : 'idle',
+            }))
+          );
+          return next;
+        }
+        return prev;
+      });
+    }, 400);
+
+    try {
+      const response = await apiService.analyzeProjectImages(
+        activeProject.id,
+        Array.from(selectedImageIds),
+        config
+      );
+
+      clearInterval(stageInterval);
+      setProgressStages((stages) => stages.map((s) => ({ ...s, status: 'completed' })));
+
+      if (response.results && response.results.length > 0) {
+        setAnalysisResults(response.results);
+        setActiveResultIdx(0);
+        await refreshActiveProject();
+      } else {
+        setErrorMsg("Analysis completed but no road networks were generated.");
+      }
+    } catch (err: any) {
+      clearInterval(stageInterval);
+      setProgressStages((stages) => stages.map((s) => ({ ...s, status: 'failed' })));
+      setErrorMsg(err.message || 'Road extraction pipeline failed.');
     } finally {
       setIsProcessing(false);
     }
   };
 
   const handleGenerateReport = async () => {
-    if (!result) return;
+    if (!currentResult) return;
     setIsGeneratingReport(true);
     setReportError(null);
     try {
-      const res = await apiService.generateReport(result.projectId);
+      const res = await apiService.generateReport(currentResult.projectId);
       const link = document.createElement('a');
       link.href = res.reportUrl;
-      link.setAttribute('download', 'analysis_report.pdf');
+      link.setAttribute('download', `${currentResult.projectName.replace(/\s+/g, '_')}_report.pdf`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -108,448 +261,334 @@ export default function AnalysisWorkspace() {
     }
   };
 
-  const [imageDimensions, setImageDimensions] = useState<{ width: number; height: number } | null>(null);
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      const file = e.target.files[0];
-      setSelectedFile(file);
-      setErrorMsg(null);
-
-      // Automatically detect image dimensions
-      const url = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => {
-        const w = img.naturalWidth;
-        const h = img.naturalHeight;
-        setImageDimensions({ width: w, height: h });
-        const dim = Math.max(w, h);
-        const autoSize = dim >= 1024 ? 1024 : dim >= 512 ? 512 : 256;
-        setConfig(prev => ({
-          ...prev,
-          imageSize: autoSize,
-          threshold: 0.25,
-          closingRadius: 6,
-          minObjectSize: 32
-        }));
-        URL.revokeObjectURL(url);
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(url);
-      };
-      img.src = url;
-    }
-  };
-
-  const triggerAnalysis = async () => {
-    if (!selectedFile) {
-      setErrorMsg("Please select a satellite image to run road extraction.");
-      return;
-    }
-    const fileToUpload = selectedFile;
-    setIsProcessing(true);
-    setErrorMsg(null);
-    setResult(null);
-    setSelectedIssue(null);
-    setProgressMessage(null);
-    setProgressStages(INITIAL_STAGES.map(s => ({ ...s, status: 'idle' })));
-    setActiveStageIdx(0);
-
-    const jobId = `job-${Date.now()}`;
-
-    const updateStage = (idx: number, status: 'processing' | 'completed' | 'failed') => {
-      setProgressStages(prev => prev.map((s, i) => {
-        if (i === idx) return { ...s, status };
-        if (i < idx) return { ...s, status: 'completed' };
-        return s;
-      }));
-      setActiveStageIdx(idx);
-    };
-
-    let progressInterval: any = null;
-    const startPollingProgress = () => {
-      progressInterval = setInterval(async () => {
-        try {
-          const res = await apiService.getProgress(jobId);
-          if (res.success && res.progress) {
-            setProgressMessage(res.progress);
-          }
-        } catch (e) {
-          console.warn("Failed to check progress:", e);
-        }
-      }, 1500);
-    };
-
-    const stopPollingProgress = () => {
-      if (progressInterval) {
-        clearInterval(progressInterval);
-        progressInterval = null;
-      }
-    };
-
-    try {
-      updateStage(0, 'processing');
-      await new Promise(r => setTimeout(r, 600));
-      
-      updateStage(1, 'processing');
-      await new Promise(r => setTimeout(r, 800));
-      
-      updateStage(2, 'processing');
-      await new Promise(r => setTimeout(r, 500));
-      
-      updateStage(3, 'processing');
-      startPollingProgress();
-      
-      const responseData = await apiService.submitAnalysis(
-        fileToUpload,
-        config,
-        jobId,
-        projectName,
-        studyArea,
-        imageYear
-      );
-
-      stopPollingProgress();
-      setProgressMessage("Tiling prediction complete. Reconstructing full georeferenced raster...");
-
-      updateStage(4, 'processing');
-      await new Promise(r => setTimeout(r, 400));
-      updateStage(5, 'processing');
-      await new Promise(r => setTimeout(r, 400));
-      updateStage(6, 'processing');
-      await new Promise(r => setTimeout(r, 400));
-      updateStage(7, 'processing');
-      await new Promise(r => setTimeout(r, 400));
-      updateStage(8, 'processing');
-      await new Promise(r => setTimeout(r, 400));
-
-      setProgressStages(prev => prev.map(s => ({ ...s, status: 'completed' })));
-      setResult(responseData);
-      setProgressMessage(null);
-      
-      sessionStorage.setItem(`analysis_result_${jobId}`, JSON.stringify(responseData));
-
-    } catch (err: any) {
-      stopPollingProgress();
-      setProgressMessage(null);
-      setProgressStages(prev => prev.map((s, i) => i === activeStageIdx ? { ...s, status: 'failed' } : s));
-      setErrorMsg(err.message || 'Pipeline extraction failed.');
-    } finally {
-      stopPollingProgress();
-      setIsProcessing(false);
-    }
-  };
-
   return (
-    <div className="h-full flex overflow-hidden bg-[#070a0e]">
-      {/* LEFT PANEL: Parameters & upload config */}
-      <div className="w-80 border-r border-[#1f242c] bg-[#0b0f14]/40 flex flex-col justify-between overflow-y-auto shrink-0 p-5 space-y-6">
-        <div className="space-y-6">
-          <div className="space-y-2">
-            <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">1. Metadata</label>
-            <input 
-              type="text" 
-              value={projectName}
-              onChange={(e) => setProjectName(e.target.value)}
-              placeholder="Project Name"
-              className="w-full text-xs bg-gray-900 border border-[#1f242c] rounded px-3 py-2 text-white outline-none focus:border-emerald-500/50"
-            />
-            <div className="grid grid-cols-2 gap-2">
-              <input 
-                type="text" 
-                value={studyArea}
-                onChange={(e) => setStudyArea(e.target.value)}
-                placeholder="Region"
-                className="text-xs bg-gray-900 border border-[#1f242c] rounded px-3 py-2 text-white outline-none focus:border-emerald-500/50"
-              />
-              <input 
-                type="text" 
-                value={imageYear}
-                onChange={(e) => setImageYear(e.target.value)}
-                placeholder="Year"
-                className="text-xs bg-gray-900 border border-[#1f242c] rounded px-3 py-2 text-white outline-none focus:border-emerald-500/50"
-              />
+    <div className="flex h-full bg-[#070a0e] text-[#c9d1d9] font-sans">
+      <input 
+        type="file" 
+        ref={fileInputRef} 
+        onChange={handleUploadImagesToProject} 
+        multiple 
+        accept="image/*,.tif,.tiff" 
+        className="hidden" 
+      />
+
+      {/* LEFT PANEL: Project Images & Batch Extraction Setup */}
+      <div className="w-84 border-r border-[#1f242c] bg-[#0b0f14] flex flex-col justify-between p-5 shrink-0 overflow-y-auto z-10 space-y-4">
+        <div className="space-y-4">
+          {/* Project Header */}
+          <div className="space-y-1">
+            <span className="text-[10px] font-bold tracking-widest text-emerald-400 font-mono uppercase">
+              1. PROJECT CONTEXT
+            </span>
+            <div className="p-3 bg-gray-900/60 border border-[#1f242c] rounded-lg">
+              <div className="text-xs font-bold text-white truncate">{activeProject?.name || 'No Active Project'}</div>
+              <div className="text-[10px] text-gray-400 mt-0.5">{activeProject?.studyArea || 'Regional Area'}</div>
             </div>
           </div>
 
+          {/* Image Selection Checklist */}
           <div className="space-y-2">
-            <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">2. Imagery Input</label>
-            <label className="flex flex-col items-center justify-center border border-dashed border-[#1f242c] hover:border-emerald-500/30 rounded-lg p-5 bg-gray-900/35 cursor-pointer group transition-all text-center">
-              <Upload className="h-6 w-6 text-gray-500 group-hover:text-emerald-400 mb-2 transition-colors" />
-              <span className="text-xs text-gray-300 font-medium">
-                {selectedFile ? selectedFile.name : 'Select satellite image'}
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold tracking-widest text-gray-400 font-mono uppercase">
+                2. SELECT IMAGES TO ANALYZE
               </span>
-              <span className="text-[9px] text-gray-500 mt-1">GeoTIFF, JPG or PNG (Max 16MB)</span>
-              <input 
-                type="file" 
-                accept=".tif,.tiff,.jpg,.jpeg,.png"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-            </label>
-          </div>
-
-          {/* 3. Auto-Calibrated Engine Status */}
-          <div className="space-y-3">
-            <div className="flex justify-between items-center">
-              <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">
-                3. Auto-Calibrated Engine
-              </label>
-              <span className="text-[9px] text-emerald-400 font-mono font-semibold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                Optimal
-              </span>
+              {activeProject && activeProject.images.length > 0 && (
+                <button
+                  onClick={handleSelectAll}
+                  className="text-[10px] text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer"
+                >
+                  {selectedImageIds.size === activeProject.images.length ? 'Deselect All' : 'Select All'}
+                </button>
+              )}
             </div>
 
-            <div className="p-3 bg-gray-900/40 border border-[#1f242c] rounded-lg space-y-2.5 text-xs font-mono">
-              <div className="flex justify-between items-center text-[10px]">
-                <span className="text-gray-400">Resolution:</span>
-                <span className="text-white font-bold">
-                  {imageDimensions ? `${imageDimensions.width} × ${imageDimensions.height} px` : 'Auto-Detect on Upload'}
-                </span>
-              </div>
+            {/* Images List */}
+            {activeProject && activeProject.images.length > 0 ? (
+              <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
+                {activeProject.images.map((img) => {
+                  const isChecked = selectedImageIds.has(img.id);
+                  return (
+                    <div
+                      key={img.id}
+                      onClick={() => handleToggleImage(img.id)}
+                      className={`flex items-center justify-between p-2.5 rounded border transition-all cursor-pointer ${
+                        isChecked 
+                          ? 'bg-emerald-500/10 border-emerald-500/40 text-white' 
+                          : 'bg-gray-900/40 border-[#1f242c] text-gray-400 hover:border-gray-700'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        {isChecked ? (
+                          <CheckSquare className="h-4 w-4 text-emerald-400 shrink-0" />
+                        ) : (
+                          <Square className="h-4 w-4 text-gray-500 shrink-0" />
+                        )}
+                        <div className="truncate">
+                          <div className="text-xs font-medium truncate">{img.name}</div>
+                          <div className="text-[9px] text-gray-500 font-mono">
+                            {img.width}×{img.height} • {img.fileSize}
+                          </div>
+                        </div>
+                      </div>
 
-              <div className="flex justify-between items-center text-[10px] border-t border-gray-800/60 pt-2">
-                <span className="text-gray-400">Occlusion Repair:</span>
-                <span className="text-emerald-400 font-bold flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Active (Directional)
-                </span>
+                      {img.has_analysis && (
+                        <span className="text-[9px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-mono shrink-0">
+                          Ready
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
+            ) : (
+              <div className="p-4 rounded border border-dashed border-[#1f242c] bg-gray-900/20 text-center space-y-2">
+                <ImageIcon className="h-6 w-6 text-gray-600 mx-auto" />
+                <p className="text-xs text-gray-400">No images in this project yet.</p>
+              </div>
+            )}
 
-              <div className="flex justify-between items-center text-[10px]">
-                <span className="text-gray-400">Semantic Fusion:</span>
-                <span className="text-cyan-400 font-bold flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-                  Multi-Scale
-                </span>
-              </div>
-
-              <div className="flex justify-between items-center text-[10px]">
-                <span className="text-gray-400">Collinear Bridging:</span>
-                <span className="text-amber-400 font-bold flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                  Enabled (400px)
-                </span>
-              </div>
-            </div>
+            {/* Add More Images Button */}
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded border border-dashed border-[#1f242c] hover:border-emerald-500/50 bg-gray-900/30 hover:bg-emerald-500/5 text-gray-300 hover:text-emerald-400 text-xs font-semibold transition-all cursor-pointer"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span>Add Images to Project</span>
+            </button>
           </div>
         </div>
 
+        {/* Action Button */}
         <div className="pt-4 border-t border-[#1f242c]">
           <button 
             onClick={triggerAnalysis}
-            disabled={isProcessing || !selectedFile}
+            disabled={isProcessing || selectedImageIds.size === 0}
             className="w-full flex items-center justify-center gap-2 py-3 bg-emerald-500 hover:bg-emerald-600 disabled:bg-gray-800 disabled:text-gray-500 disabled:cursor-not-allowed text-[#070a0e] font-bold rounded text-xs tracking-wider uppercase transition-all shadow-md shadow-emerald-500/5 cursor-pointer"
           >
             <Play className="h-4 w-4 fill-current" />
-            {isProcessing ? 'Processing...' : !selectedFile ? 'Select Image to Analyze' : 'Run Extraction Pipeline'}
+            {isProcessing 
+              ? 'Analyzing Images...' 
+              : selectedImageIds.size === 0 
+                ? 'Select Images to Analyze' 
+                : `Analyze Selected Images (${selectedImageIds.size})`}
           </button>
         </div>
       </div>
 
-      {/* CENTER PANEL: Image visualization canvas */}
-      <div className="flex-1 flex flex-col p-6 space-y-6">
-        {errorMsg && (
-          <div className="bg-red-500/10 border border-red-500/25 p-4 rounded text-xs text-red-400">
-            <strong>Error:</strong> {errorMsg}
+      {/* CENTER PANEL: Full-Fidelity Interactive Visualization Canvas */}
+      <div className="flex-1 flex flex-col bg-[#070a0e] overflow-hidden relative">
+        {/* Top Multi-Image Result Selector Tabs */}
+        {analysisResults.length > 0 && (
+          <div className="h-12 border-b border-[#1f242c] bg-[#0b0f14] flex items-center px-4 gap-2 overflow-x-auto shrink-0 z-10">
+            <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest font-mono mr-2 shrink-0">
+              Analyzed Scenes:
+            </span>
+            {analysisResults.map((item, idx) => {
+              const isActive = idx === activeResultIdx;
+              return (
+                <button
+                  key={item.job_id}
+                  onClick={() => setActiveResultIdx(idx)}
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${
+                    isActive 
+                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shadow-sm' 
+                      : 'bg-gray-900/60 text-gray-400 hover:bg-gray-800 hover:text-white border border-[#1f242c]'
+                  }`}
+                >
+                  <ImageIcon className={`h-3.5 w-3.5 ${isActive ? 'text-emerald-400' : 'text-gray-500'}`} />
+                  <span className="truncate max-w-[140px]">{item.image_name}</span>
+                  <span className="text-[9px] font-mono text-gray-400 bg-black/40 px-1 py-0.2 rounded">
+                    #{item.job_id.slice(-6)}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         )}
 
-        <div className="flex-1 min-h-0 relative">
-          {isProcessing && !result ? (
-            <div className="h-full flex flex-col items-center justify-center bg-[#0d121a] border border-[#1f242c] rounded p-8 space-y-8">
-              <div className="w-64 space-y-2 text-center">
-                <div className="flex justify-between items-center text-xs font-mono">
-                  <span className="text-gray-500">STAGE PROGRESS:</span>
-                  <span className="text-emerald-400 font-semibold">{progressStages[activeStageIdx]?.name}</span>
-                </div>
-                <div className="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-emerald-500 h-full animate-progress" style={{ width: `${((activeStageIdx + 1) / progressStages.length) * 100}%` }} />
-                </div>
+        {/* Center Viewer */}
+        <div className="flex-1 relative flex flex-col">
+          {errorMsg && (
+            <div className="m-4 p-3 bg-red-500/10 border border-red-500/30 text-red-400 text-xs rounded flex items-center justify-between z-20">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 shrink-0" />
+                <span>{errorMsg}</span>
               </div>
-              
-              {progressMessage && (
-                <div className="text-[11px] text-emerald-400 font-mono animate-pulse border border-emerald-500/25 bg-emerald-950/20 px-3 py-1.5 rounded w-80 text-center">
-                  {progressMessage}
-                </div>
-              )}
-
-              {/* Progress Steps list */}
-              <div className="w-80 space-y-2.5 font-mono text-xs border border-[#1f242c] p-4 rounded bg-gray-950/45">
-                {progressStages.map((stage, idx) => (
-                  <div key={stage.id} className="flex items-start justify-between">
-                    <span className={idx <= activeStageIdx ? 'text-white' : 'text-gray-600'}>
-                      {stage.name}
-                    </span>
-                    <span className={`text-[10px] font-semibold ${
-                      stage.status === 'completed' ? 'text-emerald-400' :
-                      stage.status === 'processing' ? 'text-amber-400 animate-pulse' :
-                      'text-gray-600'
-                    }`}>
-                      {stage.status === 'completed' ? 'DONE' :
-                       stage.status === 'processing' ? 'ACTIVE' : 'QUEUED'}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <button onClick={() => setErrorMsg(null)} className="text-red-400 hover:text-red-300 font-bold">×</button>
             </div>
-          ) : (
+          )}
+
+          {currentResult ? (
             <ImageViewer 
-              result={result} 
+              result={currentResult}
               selectedIssue={selectedIssue}
               onSelectIssue={setSelectedIssue}
             />
+          ) : (
+            <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
+              <div className="bg-gray-900/50 border border-[#1f242c] p-6 rounded-full mb-4">
+                <Layers className="h-10 w-10 text-gray-600" />
+              </div>
+              <h3 className="text-sm font-semibold text-white mb-1">
+                {activeProject && activeProject.images.length > 0 
+                  ? 'Ready for Road Extraction' 
+                  : 'No Imagery in Current Project'}
+              </h3>
+              <p className="text-xs text-gray-500 max-w-sm">
+                {activeProject && activeProject.images.length > 0
+                  ? 'Select one or more images on the left panel and click "Analyze Selected Images" to execute the AI pipeline.'
+                  : 'Click "+ Add Images" in the top bar or left panel to upload satellite imagery.'}
+              </p>
+            </div>
           )}
         </div>
-      </div>
 
-      {/* RIGHT PANEL: Extraction Summary & Exports */}
-      <div className="w-80 border-l border-[#1f242c] bg-[#0b0f14]/40 flex flex-col justify-between overflow-y-auto shrink-0 p-5 space-y-6">
-        {result ? (
-          <div className="space-y-6">
-            <div className="space-y-3">
-              <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">Real Analysis Results</label>
-              
-              <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                <div className="bg-gray-900/60 p-3 border border-[#1f242c] rounded">
-                  <div className="text-gray-500 text-[9px] uppercase tracking-wider">Road Length</div>
-                  <div className="text-white font-bold text-sm mt-1">
-                    {result.networkSummary.totalRoadLength?.value !== undefined ? `${result.networkSummary.totalRoadLength.value} km` : 'N/A'}
-                  </div>
+        {/* Bottom Pipeline Progress Bar (when processing) */}
+        {isProcessing && (
+          <div className="border-t border-[#1f242c] bg-[#0b0f14] p-3 shrink-0">
+            <div className="flex items-center justify-between gap-1 overflow-x-auto">
+              {progressStages.map((stage) => (
+                <div key={stage.id} className="flex items-center gap-1.5 shrink-0 px-2 py-1 rounded bg-gray-900/50">
+                  <span className={`h-2 w-2 rounded-full ${
+                    stage.status === 'completed' ? 'bg-emerald-400' :
+                    stage.status === 'processing' ? 'bg-amber-400 animate-pulse' :
+                    stage.status === 'failed' ? 'bg-red-400' : 'bg-gray-700'
+                  }`} />
+                  <span className="text-[10px] font-mono text-gray-300">{stage.name}</span>
                 </div>
-                <div className="bg-gray-900/60 p-3 border border-[#1f242c] rounded">
-                  <div className="text-gray-500 text-[9px] uppercase tracking-wider">Connectivity</div>
-                  <div className="text-white font-bold text-sm mt-1">
-                    {result.networkSummary.connectivity || 'N/A'}
-                  </div>
-                </div>
-                <div className="bg-gray-900/60 p-3 border border-[#1f242c] rounded">
-                  <div className="text-gray-500 text-[9px] uppercase tracking-wider">Segments</div>
-                  <div className="text-white font-bold text-sm mt-1">
-                    {result.networkSummary.roadSegments?.value || 'N/A'}
-                  </div>
-                </div>
-                <div className="bg-gray-900/60 p-3 border border-[#1f242c] rounded">
-                  <div className="text-gray-500 text-[9px] uppercase tracking-wider">Junctions</div>
-                  <div className="text-white font-bold text-sm mt-1">
-                    {result.topology.intersections !== undefined ? result.topology.intersections : 'N/A'}
-                  </div>
-                </div>
-                <div className="bg-gray-900/60 p-3 border border-[#1f242c] rounded">
-                  <div className="text-gray-500 text-[9px] uppercase tracking-wider">Dead Ends</div>
-                  <div className="text-white font-bold text-sm mt-1">
-                    {result.topology.deadEnds !== undefined ? result.topology.deadEnds : 'N/A'}
-                  </div>
-                </div>
-                <div className="bg-gray-900/60 p-3 border border-[#1f242c] rounded">
-                  <div className="text-gray-500 text-[9px] uppercase tracking-wider">Components</div>
-                  <div className="text-white font-bold text-sm mt-1">
-                    {result.topology.connectedComponents !== undefined ? result.topology.connectedComponents : 'N/A'}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Topology Warnings layout */}
-            <div className="space-y-2 flex-1 min-h-0 flex flex-col">
-              <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">Topology Warnings ({result.flaggedIssues.length})</label>
-              <div className="border border-[#1f242c] rounded bg-gray-900/40 p-2 space-y-2 max-h-48 overflow-y-auto text-xs font-mono">
-                {result.flaggedIssues.length > 0 ? (
-                  result.flaggedIssues.map((issue) => (
-                    <div 
-                      key={issue.id}
-                      onClick={() => setSelectedIssue(issue)}
-                      className={`p-2 border rounded cursor-pointer transition-all ${
-                        selectedIssue?.id === issue.id 
-                          ? 'bg-amber-500/10 border-amber-500/50 text-white' 
-                          : 'border-[#1f242c] text-gray-400 hover:text-white'
-                      }`}
-                    >
-                      <div className="flex justify-between items-center font-semibold">
-                        <span className="text-amber-400">{issue.reference}</span>
-                        <span className="text-[9px] uppercase text-gray-500">CONF: {issue.confidence}%</span>
-                      </div>
-                      <div className="text-[10px] mt-1 text-gray-300 leading-normal">{issue.description}</div>
-                    </div>
-                  ))
-                ) : (
-                  <div className="p-4 text-center text-gray-500">No anomalies detected.</div>
-                )}
-              </div>
-            </div>
-
-            {/* Pipeline diagnostic downloads */}
-            <div className="space-y-2">
-              <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">Exports & GIS Outputs</label>
-              <div className="space-y-1.5 font-mono text-[10px]">
-                <button 
-                  onClick={handleGenerateReport}
-                  disabled={isGeneratingReport}
-                  className="w-full flex justify-between items-center bg-emerald-500 hover:bg-emerald-400 disabled:bg-emerald-800 disabled:text-emerald-500 text-gray-950 font-bold rounded px-3 py-2 transition-colors cursor-pointer"
-                >
-                  <span>{isGeneratingReport ? 'Generating Report PDF...' : 'Generate PDF Report'}</span>
-                  <Download className={`h-3.5 w-3.5 ${isGeneratingReport ? 'animate-bounce' : ''}`} />
-                </button>
-                {reportError && (
-                  <div className="text-red-400 text-[9px] mt-1">
-                    {reportError}
-                  </div>
-                )}
-                <div className="h-1" />
-                <a 
-                  href={apiService.getLayerUrl(result.projectId, 'geojson')} 
-                  download 
-                  className="flex justify-between items-center bg-gray-900/60 hover:bg-gray-800 border border-[#1f242c] rounded px-3 py-2 text-gray-300 hover:text-white transition-colors"
-                >
-                  <span>Vector road_network.geojson</span>
-                  <Download className="h-3.5 w-3.5" />
-                </a>
-                <a 
-                  href={apiService.getLayerUrl(result.projectId, 'graphml')} 
-                  download 
-                  className="flex justify-between items-center bg-gray-900/60 hover:bg-gray-800 border border-[#1f242c] rounded px-3 py-2 text-gray-300 hover:text-white transition-colors"
-                >
-                  <span>Network road_graph.graphml</span>
-                  <Download className="h-3.5 w-3.5" />
-                </a>
-                <a 
-                  href={apiService.getLayerUrl(result.projectId, 'raw_mask')} 
-                  download 
-                  className="flex justify-between items-center bg-gray-900/60 hover:bg-gray-800 border border-[#1f242c] rounded px-3 py-2 text-gray-300 hover:text-white transition-colors"
-                >
-                  <span>Raw Mask (raw_mask.png)</span>
-                  <Download className="h-3.5 w-3.5" />
-                </a>
-                <a 
-                  href={apiService.getLayerUrl(result.projectId, 'repaired')} 
-                  download 
-                  className="flex justify-between items-center bg-gray-900/60 hover:bg-gray-800 border border-[#1f242c] rounded px-3 py-2 text-gray-300 hover:text-white transition-colors"
-                >
-                  <span>Repaired (repaired_mask.png)</span>
-                  <Download className="h-3.5 w-3.5" />
-                </a>
-                <a 
-                  href={apiService.getLayerUrl(result.projectId, 'skeleton')} 
-                  download 
-                  className="flex justify-between items-center bg-gray-900/60 hover:bg-gray-800 border border-[#1f242c] rounded px-3 py-2 text-gray-300 hover:text-white transition-colors"
-                >
-                  <span>Skeleton (skeleton.png)</span>
-                  <Download className="h-3.5 w-3.5" />
-                </a>
-                <a 
-                  href={apiService.getLayerUrl(result.projectId, 'diagnostic')} 
-                  download 
-                  className="flex justify-between items-center bg-gray-900/60 hover:bg-gray-800 border border-[#1f242c] rounded px-3 py-2 text-gray-300 hover:text-white transition-colors"
-                >
-                  <span>Diagnostic Summary Image</span>
-                  <Download className="h-3.5 w-3.5" />
-                </a>
-              </div>
+              ))}
             </div>
           </div>
+        )}
+      </div>
+
+      {/* RIGHT PANEL: Individual Real Telemetry & GIS Downloads */}
+      <div className="w-80 border-l border-[#1f242c] bg-[#0b0f14] flex flex-col justify-between p-5 shrink-0 overflow-y-auto z-10 space-y-4">
+        {currentResult ? (
+          <div className="space-y-4">
+            {/* Header */}
+            <div>
+              <span className="text-[10px] font-bold tracking-widest text-emerald-400 font-mono uppercase">
+                SCENE TELEMETRY
+              </span>
+              <h2 className="text-sm font-bold text-white mt-1 truncate">{currentResult.projectName}</h2>
+              <div className="text-[10px] text-gray-400 font-mono mt-0.5">
+                Job ID: {currentResult.projectId} • {currentResult.resolution}
+              </div>
+            </div>
+
+            {/* Key Metrics Cards */}
+            <div className="grid grid-cols-2 gap-2">
+              <div className="p-3 bg-gray-900/60 border border-[#1f242c] rounded-lg">
+                <span className="text-[10px] text-gray-400 uppercase tracking-wider block">Road Length</span>
+                <span className="text-lg font-bold text-white font-mono">
+                  {currentResult.networkSummary.totalRoadLength?.value || 0}
+                  <span className="text-xs font-normal text-emerald-400 ml-1">km</span>
+                </span>
+              </div>
+
+              <div className="p-3 bg-gray-900/60 border border-[#1f242c] rounded-lg">
+                <span className="text-[10px] text-gray-400 uppercase tracking-wider block">Connectivity</span>
+                <span className="text-lg font-bold text-emerald-400 font-mono">
+                  {currentResult.networkSummary.connectivity || '100%'}
+                </span>
+              </div>
+
+              <div className="p-3 bg-gray-900/60 border border-[#1f242c] rounded-lg">
+                <span className="text-[10px] text-gray-400 uppercase tracking-wider block">Segments</span>
+                <span className="text-lg font-bold text-white font-mono">
+                  {currentResult.networkSummary.roadSegments?.value || 0}
+                </span>
+              </div>
+
+              <div className="p-3 bg-gray-900/60 border border-[#1f242c] rounded-lg">
+                <span className="text-[10px] text-gray-400 uppercase tracking-wider block">Intersections</span>
+                <span className="text-lg font-bold text-cyan-400 font-mono">
+                  {currentResult.topology?.intersections || 0}
+                </span>
+              </div>
+            </div>
+
+            {/* Graph Topology Breakdown */}
+            <div className="p-3 bg-gray-900/40 border border-[#1f242c] rounded-lg space-y-2 text-xs">
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block font-mono">
+                Topology Diagnostics
+              </span>
+              <div className="flex justify-between text-gray-300">
+                <span>Dead Ends:</span>
+                <span className="text-amber-400 font-bold font-mono">{currentResult.topology?.deadEnds || 0}</span>
+              </div>
+              <div className="flex justify-between text-gray-300">
+                <span>Components:</span>
+                <span className="text-white font-bold font-mono">{currentResult.topology?.connectedComponents || 1}</span>
+              </div>
+              <div className="flex justify-between text-gray-300">
+                <span>Disconnected Segments:</span>
+                <span className="text-white font-bold font-mono">{currentResult.topology?.disconnectedSegments || 0}</span>
+              </div>
+            </div>
+
+            {/* Flagged Issues List */}
+            {currentResult.flaggedIssues && currentResult.flaggedIssues.length > 0 && (
+              <div className="space-y-2">
+                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block font-mono">
+                  Flagged Topology Warnings ({currentResult.flaggedIssues.length})
+                </span>
+                <div className="space-y-1 max-h-36 overflow-y-auto pr-1">
+                  {currentResult.flaggedIssues.map((issue) => {
+                    const isSelected = selectedIssue?.id === issue.id;
+                    return (
+                      <div
+                        key={issue.id}
+                        onClick={() => setSelectedIssue(isSelected ? null : issue)}
+                        className={`p-2 rounded border text-[11px] cursor-pointer transition-colors ${
+                          isSelected 
+                            ? 'bg-amber-500/20 border-amber-500 text-amber-200' 
+                            : 'bg-gray-900/40 border-[#1f242c] text-gray-300 hover:border-gray-700'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between font-semibold">
+                          <span>{issue.category}</span>
+                          <span className="font-mono text-[9px] text-amber-400">
+                            {(issue.confidence * 100).toFixed(0)}%
+                          </span>
+                        </div>
+                        <p className="text-[10px] text-gray-400 truncate mt-0.5">{issue.description}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
         ) : (
-          <div className="h-full flex flex-col items-center justify-center text-center text-xs text-gray-500 p-4 border border-dashed border-[#1f242c] rounded-lg bg-gray-900/10">
-            <span>Configure settings and run road extraction to visualize network metrics and export GIS files.</span>
+          <div className="flex-1 flex flex-col items-center justify-center text-center p-4 text-gray-500 text-xs">
+            <Info className="h-6 w-6 mb-2 text-gray-600" />
+            <p>No telemetry available.</p>
+            <p className="text-[10px] text-gray-600 mt-1">Select an analyzed image to inspect metrics.</p>
+          </div>
+        )}
+
+        {/* GIS & Report Export Actions */}
+        {currentResult && (
+          <div className="pt-4 border-t border-[#1f242c] space-y-2">
+            <a
+              href={apiService.getLayerUrl(currentResult.projectId, 'geojson')}
+              download="road_network.geojson"
+              className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded bg-gray-900 hover:bg-gray-800 text-emerald-400 text-xs font-bold transition-colors cursor-pointer border border-[#1f242c]"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Export GeoJSON</span>
+            </a>
+
+            <button
+              onClick={handleGenerateReport}
+              disabled={isGeneratingReport}
+              className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 text-xs font-bold transition-colors cursor-pointer border border-emerald-500/30"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>{isGeneratingReport ? 'Generating PDF...' : 'Download Executive Report (PDF)'}</span>
+            </button>
           </div>
         )}
       </div>

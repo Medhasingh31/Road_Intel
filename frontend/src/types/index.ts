@@ -133,3 +133,36 @@ export interface FeasibleRoute {
   score: number;
 }
 
+export interface ProjectImage {
+  id: string;
+  name: string;
+  filename: string;
+  url: string;
+  local_path?: string;
+  width: number;
+  height: number;
+  fileSize: string;
+  uploaded_at: string;
+  analysis_job_id?: string | null;
+  analysis_date?: string | null;
+  has_analysis?: boolean;
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  studyArea: string;
+  description?: string;
+  created_at: string;
+  updated_at: string;
+  images: ProjectImage[];
+}
+
+export interface ProjectAnalysisResultItem {
+  image_id: string;
+  image_name: string;
+  job_id: string;
+  analysis: AnalysisResult;
+}
+
+

@@ -6,6 +6,7 @@ from flask import Flask, jsonify, request, send_from_directory
 
 from road_extractor.pipeline import extract_roads
 from road_extractor.config import ExtractionConfig, get_default_weights_path
+import road_extractor.project_manager as pm
 
 # Initialize Flask App serving compiled React SPA from frontend/dist
 STATIC_DIR = os.path.abspath('frontend/dist')
@@ -246,16 +247,225 @@ def index():
         return send_from_directory(app.static_folder, 'index.html')
     return "React application build is missing. Please run 'npm run build' inside the Frontend directory first.", 404
 
+@app.route('/static/outputs/<path:filename>')
+def serve_static_outputs(filename):
+    """Explicitly serve generated pipeline outputs."""
+    outputs_dir = os.path.abspath(app.config['OUTPUT_FOLDER'])
+    return send_from_directory(outputs_dir, filename)
+
+@app.route('/static/uploads/<path:filename>')
+def serve_static_uploads(filename):
+    """Explicitly serve uploaded files."""
+    uploads_dir = os.path.abspath(app.config['UPLOAD_FOLDER'])
+    return send_from_directory(uploads_dir, filename)
+
 @app.route('/api/health', methods=['GET'])
 @app.route('/api/ping', methods=['GET'])
 def health_check():
     """Health check endpoint for status probes."""
     return jsonify({"status": "ok", "service": "road_extractor_backend"}), 200
 
-@app.route('/static/<path:filename>')
-def serve_static(filename):
-    """Serves the standard uploads and outputs from the local static directory."""
-    return send_from_directory('static', filename)
+# ==============================================================================
+# PROJECT-CENTRIC REST API (PHASES 1-6)
+# ==============================================================================
+
+@app.route('/api/projects', methods=['GET'])
+def api_list_projects():
+    """List all projects stored locally on disk."""
+    try:
+        projects = pm.list_projects()
+        return jsonify(projects), 200
+    except Exception as e:
+        return jsonify({"error": str(e), "success": False}), 500
+
+@app.route('/api/projects', methods=['POST'])
+def api_create_project():
+    """Create a new project."""
+    try:
+        data = request.get_json(silent=True) or request.form
+        name = data.get('name', 'Untitled Project')
+        study_area = data.get('studyArea', 'Regional Area')
+        description = data.get('description', '')
+        
+        proj = pm.create_project(name=name, study_area=study_area, description=description)
+        return jsonify(proj), 201
+    except Exception as e:
+        return jsonify({"error": str(e), "success": False}), 500
+
+@app.route('/api/projects/<project_id>', methods=['GET'])
+def api_get_project(project_id):
+    """Retrieve single project by ID."""
+    try:
+        proj = pm.get_project(project_id)
+        if not proj:
+            return jsonify({"error": f"Project '{project_id}' not found.", "success": False}), 404
+        return jsonify(proj), 200
+    except Exception as e:
+        return jsonify({"error": str(e), "success": False}), 500
+
+@app.route('/api/projects/<project_id>', methods=['DELETE'])
+def api_delete_project(project_id):
+    """Delete a project and all associated files."""
+    try:
+        success = pm.delete_project(project_id)
+        if not success:
+            return jsonify({"error": f"Project '{project_id}' not found.", "success": False}), 404
+        return jsonify({"message": f"Project '{project_id}' deleted.", "success": True}), 200
+    except Exception as e:
+        return jsonify({"error": str(e), "success": False}), 500
+
+@app.route('/api/projects/<project_id>/images', methods=['POST'])
+def api_upload_project_images(project_id):
+    """Upload 1 or more images to a project."""
+    try:
+        proj = pm.get_project(project_id)
+        if not proj:
+            return jsonify({"error": f"Project '{project_id}' not found.", "success": False}), 404
+            
+        uploaded_entries = []
+        files = request.files.getlist('files')
+        if not files and 'file' in request.files:
+            files = [request.files['file']]
+            
+        if not files:
+            return jsonify({"error": "No image files provided.", "success": False}), 400
+            
+        for file in files:
+            if file.filename:
+                entry = pm.add_image_to_project(project_id, file, file.filename)
+                if entry:
+                    uploaded_entries.append(entry)
+                    
+        updated_proj = pm.get_project(project_id)
+        return jsonify({"success": True, "uploaded": uploaded_entries, "project": updated_proj}), 200
+    except Exception as e:
+        return jsonify({"error": str(e), "success": False}), 500
+
+@app.route('/api/projects/<project_id>/images/<image_id>', methods=['DELETE'])
+def api_delete_project_image(project_id, image_id):
+    """Delete an image from a project."""
+    try:
+        success = pm.delete_image_from_project(project_id, image_id)
+        if not success:
+            return jsonify({"error": f"Image '{image_id}' not found in project.", "success": False}), 404
+        updated_proj = pm.get_project(project_id)
+        return jsonify({"success": True, "project": updated_proj}), 200
+    except Exception as e:
+        return jsonify({"error": str(e), "success": False}), 500
+
+@app.route('/api/projects/<project_id>/images/<image_id>/file', methods=['GET'])
+def api_get_project_image_file(project_id, image_id):
+    """Serve the raw image file for a project image."""
+    try:
+        proj = pm.get_project(project_id)
+        if not proj:
+            return jsonify({"error": "Project not found"}), 404
+        img_entry = next((img for img in proj.get("images", []) if img["id"] == image_id), None)
+        if not img_entry:
+            return jsonify({"error": "Image not found"}), 404
+        local_path = img_entry.get("local_path", "")
+        if not os.path.exists(local_path):
+            return jsonify({"error": "Image file not found on disk"}), 404
+        return send_from_directory(os.path.dirname(local_path), os.path.basename(local_path))
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/projects/<project_id>/analyze', methods=['POST'])
+def api_analyze_project_images(project_id):
+    """Run batch / single road extraction on selected project images."""
+    import shutil
+    try:
+        proj = pm.get_project(project_id)
+        if not proj:
+            return jsonify({"error": f"Project '{project_id}' not found.", "success": False}), 404
+            
+        data = request.get_json(silent=True) or request.form
+        image_ids = data.get('image_ids', [])
+        if isinstance(image_ids, str):
+            try:
+                image_ids = json.loads(image_ids)
+            except:
+                image_ids = [s.strip() for s in image_ids.split(',') if s.strip()]
+                
+        all_images = proj.get("images", [])
+        target_images = [img for img in all_images if not image_ids or img["id"] in image_ids]
+        
+        if not target_images:
+            return jsonify({"error": "No valid project images selected for analysis.", "success": False}), 400
+            
+        threshold = float(data.get('threshold', 0.25))
+        closing_radius = int(data.get('closing_radius', 6))
+        min_object_size = int(data.get('min_object_size', 32))
+        use_model = str(data.get('use_model', 'true')).lower() == 'true'
+        
+        results = []
+        for img_entry in target_images:
+            img_id = img_entry["id"]
+            img_name = img_entry.get("name", "Satellite Image")
+            local_path = img_entry.get("local_path", "")
+            
+            if not os.path.exists(local_path):
+                continue
+                
+            job_id = f"job-{int(datetime.datetime.now().timestamp())}-{img_id.replace('img-', '')[:6]}"
+            job_output_dir = os.path.join(app.config['OUTPUT_FOLDER'], job_id)
+            os.makedirs(job_output_dir, exist_ok=True)
+            
+            # Copy original to output folder
+            shutil.copyfile(local_path, os.path.join(job_output_dir, "original_rgb.png"))
+            
+            config = ExtractionConfig(
+                threshold=threshold,
+                closing_radius=closing_radius,
+                min_object_size=min_object_size,
+                tile_size=256,
+                tile_stride=128
+            )
+            
+            weights_path = get_default_weights_path() if use_model else None
+            extract_res = extract_roads(
+                local_path,
+                weights_path=weights_path,
+                output_dir=job_output_dir,
+                config=config
+            )
+            
+            file_size_bytes = os.path.getsize(local_path) if os.path.exists(local_path) else 0
+            file_size_str = f"{round(file_size_bytes / (1024 * 1024), 1)} MB"
+            
+            formatted_res = format_analysis_results(
+                extract_res,
+                job_id,
+                name=f"{proj['name']} - {img_name}",
+                study_area=proj.get("studyArea", "Regional Area"),
+                image_year=str(datetime.date.today().year),
+                filename=img_entry.get("filename", "image.png"),
+                file_size_str=file_size_str
+            )
+            
+            summary_path = os.path.join(job_output_dir, "analysis_summary.json")
+            with open(summary_path, 'w', encoding='utf-8') as sf:
+                json.dump(formatted_res, sf, indent=4)
+                
+            pm.link_image_analysis(project_id, img_id, job_id)
+            
+            results.append({
+                "image_id": img_id,
+                "image_name": img_name,
+                "job_id": job_id,
+                "analysis": formatted_res
+            })
+            
+        updated_proj = pm.get_project(project_id)
+        return jsonify({
+            "success": True,
+            "project": updated_proj,
+            "results": results
+        }), 200
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        return jsonify({"error": str(e), "success": False}), 500
 
 @app.route('/api/process', methods=['POST'])
 def api_process():
@@ -873,70 +1083,39 @@ def api_discovery():
             filename = ref_file.filename.lower()
             if filename.endswith('.geojson') or filename.endswith('.json'):
                 ref_geojson_data = json.load(ref_file)
-                
-        if ref_geojson_data:
-            ref_paths = parse_geojson_to_paths(ref_geojson_data)
-        else:
-            ref_geojson_data = cand_geojson_data
-            ref_paths = cand_paths
-            
-        unmapped_paths = []
-        if ref_paths and ref_paths != cand_paths:
-            for path in cand_paths:
-                interpolated = interpolate_path(path, step=2.0)
-                if not interpolated:
-                    continue
-                    
-                current_subpath = []
-                for p in interpolated:
-                    dist = point_to_network_distance(p, ref_paths)
-                    if dist > tolerance:
-                        current_subpath.append(p)
-                    else:
-                        if len(current_subpath) >= 2:
-                            sub_len = get_path_length(current_subpath)
-                            if sub_len >= min_length:
-                                unmapped_paths.append(current_subpath)
-                        current_subpath = []
-                if len(current_subpath) >= 2:
-                    sub_len = get_path_length(current_subpath)
-                    if sub_len >= min_length:
-                        unmapped_paths.append(current_subpath)
-        else:
-            unmapped_paths = cand_paths
-                    
-        unmapped_features = []
-        for idx, path in enumerate(unmapped_paths):
-            unmapped_features.append({
-                "type": "Feature",
-                "id": idx,
-                "properties": {
-                    "id": idx,
-                    "length_pixels": round(get_path_length(path), 1),
-                    "length_meters": round(get_path_length(path) * 0.15, 1),
-                    "status": "Candidate Route Segment"
-                },
-                "geometry": {
-                    "type": "LineString",
-                    "coordinates": path
-                }
-            })
-            
-        unmapped_geojson = {
-            "type": "FeatureCollection",
-            "features": unmapped_features
-        }
+
+        # Run Spatial Subtraction & Unmapped Route Discovery
+        from road_extractor.spatial_route_discovery import discover_unmapped_routes_spatial
+        import cv2
         
+        mask_path = os.path.join(discovery_dir, "geometry_clean_mask.png")
+        if not os.path.exists(mask_path):
+            mask_path = os.path.join(discovery_dir, "repaired_mask.png")
+        if not os.path.exists(mask_path):
+            mask_path = os.path.join(discovery_dir, "raw_mask.png")
+            
+        ai_mask = cv2.imread(mask_path, cv2.IMREAD_GRAYSCALE) if os.path.exists(mask_path) else np.zeros((1024, 1024), dtype=np.uint8)
+        if ai_mask is None:
+            ai_mask = np.zeros((1024, 1024), dtype=np.uint8)
+
+        unmapped_routes, unmapped_geojson, unmapped_skel = discover_unmapped_routes_spatial(
+            extracted_mask=ai_mask,
+            reference_geojson=ref_geojson_data if (ref_geojson_data and ref_geojson_data != cand_geojson_data) else None,
+            spatial_tolerance_pixels=tolerance,
+            min_route_length_meters=min_length,
+            res_m_px=0.15
+        )
+
         unmapped_path = os.path.join(discovery_dir, "unmapped_routes.geojson")
         with open(unmapped_path, 'w') as uf:
             json.dump(unmapped_geojson, uf, indent=4)
             
         ref_save_path = os.path.join(discovery_dir, "reference_network.geojson")
         with open(ref_save_path, 'w') as rf:
-            json.dump(ref_geojson_data, rf, indent=4)
+            json.dump(ref_geojson_data or cand_geojson_data, rf, indent=4)
             
-        total_len_km = round(sum(get_path_length(p) * 0.15 for p in unmapped_paths) / 1000.0, 2)
-        total_segments = len(unmapped_paths)
+        total_len_km = round(sum(r["length_km"] for r in unmapped_routes), 2)
+        total_segments = len(unmapped_routes)
         
         result_payload = {
             "projectId": discovery_id,
@@ -1224,6 +1403,9 @@ def compute_road_classifications(
     classified_features = []
 
     for feat in geojson_data.get("features", []):
+        if "properties" not in feat or feat["properties"] is None:
+            feat["properties"] = {}
+            
         if feat.get("geometry", {}).get("type") != "LineString":
             classified_features.append(feat)
             continue

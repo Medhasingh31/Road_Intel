@@ -1,8 +1,120 @@
-import { ExtractionConfig, AnalysisResult } from '../types';
+import { ExtractionConfig, AnalysisResult, Project, ProjectImage, ProjectAnalysisResultItem } from '../types';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
 
 export const apiService = {
+  /**
+   * List all projects stored locally on disk.
+   */
+  async getProjects(): Promise<Project[]> {
+    const response = await fetch(`${API_BASE}/api/projects`);
+    if (!response.ok) {
+      throw new Error('Failed to fetch projects list.');
+    }
+    return response.json();
+  },
+
+  /**
+   * Create a new project.
+   */
+  async createProject(name: string, studyArea: string, description: string = ''): Promise<Project> {
+    const response = await fetch(`${API_BASE}/api/projects`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, studyArea, description }),
+    });
+    if (!response.ok) {
+      const err = await response.text();
+      throw new Error(err || 'Failed to create project.');
+    }
+    return response.json();
+  },
+
+  /**
+   * Get single project by ID with all image entries.
+   */
+  async getProject(projectId: string): Promise<Project> {
+    const response = await fetch(`${API_BASE}/api/projects/${projectId}`);
+    if (!response.ok) {
+      throw new Error(`Project ${projectId} not found.`);
+    }
+    return response.json();
+  },
+
+  /**
+   * Delete a project.
+   */
+  async deleteProject(projectId: string): Promise<any> {
+    const response = await fetch(`${API_BASE}/api/projects/${projectId}`, {
+      method: 'DELETE',
+    });
+    if (!response.ok) {
+      throw new Error('Failed to delete project.');
+    }
+    return response.json();
+  },
+
+  /**
+   * Upload 1 or more images to a project.
+   */
+  async uploadProjectImages(projectId: string, files: File[]): Promise<{ success: boolean; uploaded: ProjectImage[]; project: Project }> {
+    const formData = new FormData();
+    files.forEach(f => formData.append('files', f));
+    const response = await fetch(`${API_BASE}/api/projects/${projectId}/images`, {
+      method: 'POST',
+      body: formData,
+    });
+    if (!response.ok) {
+      const err = await response.text();
+      throw new Error(err || 'Failed to upload images to project.');
+    }
+    return response.json();
+  },
+
+  /**
+   * Delete an image from a project.
+   */
+  async deleteProjectImage(projectId: string, imageId: string): Promise<{ success: boolean; project: Project }> {
+    const response = await fetch(`${API_BASE}/api/projects/${projectId}/images/${imageId}`, {
+      method: 'DELETE',
+    });
+    if (!response.ok) {
+      throw new Error('Failed to delete image from project.');
+    }
+    return response.json();
+  },
+
+  /**
+   * Run batch / single road analysis on project images.
+   */
+  async analyzeProjectImages(
+    projectId: string,
+    imageIds: string[],
+    config: ExtractionConfig
+  ): Promise<{ success: boolean; project: Project; results: ProjectAnalysisResultItem[] }> {
+    const response = await fetch(`${API_BASE}/api/projects/${projectId}/analyze`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        image_ids: imageIds,
+        threshold: config.threshold,
+        closing_radius: config.closingRadius,
+        min_object_size: config.minObjectSize,
+        use_model: config.useModel,
+      }),
+    });
+    if (!response.ok) {
+      const err = await response.text();
+      let parsed = 'Batch road extraction failed.';
+      try {
+        parsed = JSON.parse(err).error || parsed;
+      } catch {
+        parsed = err || parsed;
+      }
+      throw new Error(parsed);
+    }
+    return response.json();
+  },
   /**
    * Upload satellite imagery and trigger the backend road extraction pipeline.
    */

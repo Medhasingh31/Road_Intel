@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
@@ -8,187 +8,333 @@ import {
   GitBranch, 
   Hash, 
   Database,
-  Calendar
+  Calendar,
+  FolderOpen,
+  Plus,
+  Image as ImageIcon,
+  Compass,
+  Tag,
+  Layers,
+  UploadCloud,
+  CheckCircle2,
+  Trash2
 } from 'lucide-react';
-import { apiService } from '../services/api';
+import { useProject } from '../context/ProjectContext';
 
 export default function LandingOverview() {
-  const [recentRuns, setRecentRuns] = useState<{ id: string; name: string; date: string; segments: number; length: string }[]>([]);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const { 
+    projects, 
+    activeProject, 
+    selectProject, 
+    createProject, 
+    deleteProject, 
+    addImagesToActiveProject,
+    deleteImageFromActiveProject,
+    refreshActiveProject 
+  } = useProject();
 
-  const fetchRuns = async () => {
+  const [isUploading, setIsUploading] = useState(false);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [projName, setProjName] = useState('');
+  const [projArea, setProjArea] = useState('');
+  const [projDesc, setProjDesc] = useState('');
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleCreateSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!projName.trim()) return;
     try {
-      setErrorMsg(null);
-      const data = await apiService.getRuns();
-      setRecentRuns(data);
+      await createProject(projName.trim(), projArea.trim() || 'Regional Area', projDesc.trim());
+      setIsCreateModalOpen(false);
+      setProjName('');
+      setProjArea('');
+      setProjDesc('');
     } catch (err: any) {
-      console.error("Failed to load runs history:", err);
-      setErrorMsg(err.message || "Failed to load runs history from server.");
+      alert(err.message || 'Failed to create project');
     }
   };
 
-  useEffect(() => {
-    fetchRuns();
-  }, []);
-
-  const handleDeleteRun = async (jobId: string) => {
-    if (!window.confirm(`Are you sure you want to permanently delete run "${jobId}"? This will delete all files on the backend.`)) {
-      return;
-    }
+  const handleFilesSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files || e.target.files.length === 0) return;
+    const files = Array.from(e.target.files);
+    setIsUploading(true);
     try {
-      await apiService.deleteRun(jobId);
-      await fetchRuns();
+      await addImagesToActiveProject(files);
+      await refreshActiveProject();
     } catch (err: any) {
-      alert(`Delete failed: ${err.message || 'Error occurred.'}`);
+      alert(err.message || 'Failed to upload images.');
+    } finally {
+      setIsUploading(false);
     }
   };
 
   return (
-    <div className="h-full overflow-y-auto p-8 space-y-8 bg-[#070a0e] gis-grid">
-      {/* Hero Welcome Banner */}
-      <div className="bg-gradient-to-r from-emerald-950/30 to-blue-950/20 border border-[#1f242c] p-8 rounded-lg relative overflow-hidden">
-        <div className="absolute right-0 top-0 h-full w-1/3 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.08),transparent_50%)] pointer-events-none" />
-        <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 uppercase">
-            Platform Ready
+    <div className="h-full overflow-y-auto p-8 space-y-8 bg-[#070a0e]">
+      <input 
+        type="file" 
+        ref={fileInputRef} 
+        onChange={handleFilesSelected} 
+        multiple 
+        accept="image/*,.tif,.tiff" 
+        className="hidden" 
+      />
+
+      {/* Active Project Hero Banner */}
+      <div className="bg-gradient-to-r from-emerald-950/40 via-gray-900/60 to-blue-950/30 border border-[#1f242c] p-8 rounded-xl relative overflow-hidden">
+        <div className="max-w-4xl space-y-4 relative z-10">
+          <div className="flex items-center gap-2">
+            <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 uppercase">
+              Project Hub
+            </span>
+            <span className="text-xs text-gray-400 font-mono">
+              ID: {activeProject?.id || 'none'}
+            </span>
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">ROADINTEL: AI-Powered Road Network Intelligence</h2>
-          <p className="text-sm text-gray-400 leading-relaxed">
-            Extract topological networks, intersection centerlines, and geodetic metrics directly from aerial and satellite imagery. RoadIntel combines custom U-Net computer vision segmentation with Classical morphological cleaning and structural graph-repair algorithms.
-          </p>
-          <div className="pt-2">
-            <Link 
-              to="/workspace"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-[#070a0e] font-semibold rounded text-sm transition-all shadow-md shadow-emerald-500/10 cursor-pointer"
-            >
-              Start Analysis Workspace
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </div>
 
-      {/* Quick Metrics (Primary Demo / Status statistics) */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <MetricCard title="Detected Roads" value="124.8 km" desc="Across study regions" icon={GitBranch} />
-        <MetricCard title="Network Junctions" value="312" desc="Validated topology nodes" icon={Hash} />
-        <MetricCard title="Connected Components" value="3" desc="Isolated subgraph clusters" icon={Database} />
-        <MetricCard title="Extraction Confidence" value="89.6%" desc="Weighted metric reliability" icon={Cpu} />
-      </div>
-
-      {/* Dual Panel layouts */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left 2 cols: Recent runs */}
-        <div className="lg:col-span-2 border border-[#1f242c] bg-[#0b0f14]/80 rounded-lg p-6 space-y-4">
-          <h3 className="text-sm font-semibold text-white tracking-wider font-mono uppercase">Recent Extraction Tasks</h3>
-          {errorMsg && (
-            <div className="p-3 border border-red-500/30 bg-red-950/20 rounded text-[11px] font-mono text-red-400">
-              {errorMsg}
-            </div>
-          )}
-          <div className="overflow-hidden border border-[#1f242c] rounded">
-            <table className="w-full text-left text-sm text-gray-400">
-              <thead className="text-[10px] uppercase font-mono tracking-widest text-gray-500 border-b border-[#1f242c] bg-gray-900/50">
-                <tr>
-                  <th className="px-6 py-3 font-semibold">Run / Project Name</th>
-                  <th className="px-6 py-3 font-semibold">Segments</th>
-                  <th className="px-6 py-3 font-semibold">Length</th>
-                  <th className="px-6 py-3 font-semibold">Execution Date</th>
-                  <th className="px-6 py-3 font-semibold">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#1f242c]">
-                {recentRuns.map((run) => (
-                  <tr key={run.id} className="hover:bg-gray-900/30 transition-colors">
-                    <td className="px-6 py-4 font-medium text-white flex items-center gap-2">
-                      <div className="h-2 w-2 rounded bg-emerald-400" />
-                      {run.name}
-                    </td>
-                    <td className="px-6 py-4 font-mono">{run.segments}</td>
-                    <td className="px-6 py-4 font-mono">{run.length}</td>
-                    <td className="px-6 py-4 text-xs text-gray-500">{run.date}</td>
-                    <td className="px-6 py-4 flex gap-4 items-center">
-                      <Link 
-                        to={`/workspace?runId=${run.id}`}
-                        className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold"
-                      >
-                        Load Workspace →
-                      </Link>
-                      <button 
-                        onClick={() => handleDeleteRun(run.id)}
-                        className="text-xs text-red-400 hover:text-red-300 font-semibold cursor-pointer border-none bg-transparent outline-none"
-                      >
-                        Delete
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* Right 1 col: System health metrics */}
-        <div className="border border-[#1f242c] bg-[#0b0f14]/80 rounded-lg p-6 space-y-6">
-          <h3 className="text-sm font-semibold text-white tracking-wider font-mono uppercase font-medium">Pipeline Topology Prior</h3>
-          <div className="space-y-4 text-xs">
-            <div className="p-3 bg-gray-900/40 rounded border border-[#1f242c] space-y-2">
-              <div className="flex justify-between items-center text-gray-400">
-                <span>Morphological kernel:</span>
-                <span className="font-mono text-white">Disk (Closing)</span>
-              </div>
-              <div className="flex justify-between items-center text-gray-400">
-                <span>Default Threshold:</span>
-                <span className="font-mono text-white">0.30</span>
-              </div>
-              <div className="flex justify-between items-center text-gray-400">
-                <span>CRS mapping:</span>
-                <span className="font-mono text-white">WGS 84 (EPSG:4326)</span>
-              </div>
-              <div className="flex justify-between items-center text-gray-400">
-                <span>Grid Resolution:</span>
-                <span className="font-mono text-white">0.15 m/pixel</span>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <h4 className="font-semibold text-white tracking-wide text-[10px] uppercase font-mono text-gray-500">Pipeline Stages</h4>
-              <div className="space-y-2 font-mono">
-                <StageIndicator label="1. Satellite Raster Input" active />
-                <StageIndicator label="2. Preprocessing & Augment" active />
-                <StageIndicator label="3. Deep U-Net Inference" active />
-                <StageIndicator label="4. Morphology & Spur Cleanup" active />
-                <StageIndicator label="5. Node Graph Construction" active />
-                <StageIndicator label="6. Topology Geodesic Validation" active />
-              </div>
-            </div>
+          <div>
+            <h1 className="text-2xl font-bold text-white tracking-tight">
+              {activeProject?.name || 'Regional Road Network Project'}
+            </h1>
+            <p className="text-sm text-gray-400 mt-1">
+              Study Region: <span className="text-emerald-400 font-semibold">{activeProject?.studyArea || 'Regional Area'}</span>
+              {activeProject?.description ? ` • ${activeProject.description}` : ''}
+            </p>
           </div>
         </div>
       </div>
-    </div>
-  );
-}
 
-function MetricCard({ title, value, desc, icon: Icon }: { title: string; value: string; desc: string; icon: any }) {
-  return (
-    <div className="border border-[#1f242c] bg-[#0b0f14]/65 rounded-lg p-5 flex items-center justify-between">
-      <div className="space-y-1">
-        <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">{title}</span>
-        <div className="text-xl font-bold text-white font-mono">{value}</div>
-        <div className="text-[11px] text-gray-400">{desc}</div>
-      </div>
-      <div className="text-gray-600 bg-gray-900 p-2.5 rounded border border-[#1f242c]">
-        <Icon className="h-5 w-5" />
-      </div>
-    </div>
-  );
-}
+      {/* Project Images Gallery */}
+      <div className="border border-[#1f242c] bg-[#0b0f14]/80 rounded-xl p-6 space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
+              <ImageIcon className="h-4 w-4 text-emerald-400" />
+              Project Imagery Library ({activeProject?.images.length || 0})
+            </h2>
+            <p className="text-xs text-gray-400 mt-0.5">
+              These images are stored locally and accessible across all feature modules.
+            </p>
+          </div>
 
-function StageIndicator({ label, active }: { label: string; active?: boolean }) {
-  return (
-    <div className="flex items-center gap-2">
-      <div className={`h-1.5 w-1.5 rounded-full ${active ? 'bg-emerald-400' : 'bg-gray-700'}`} />
-      <span className={active ? 'text-gray-300' : 'text-gray-600'}>{label}</span>
+          <button
+            onClick={() => fileInputRef.current?.click()}
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs font-semibold cursor-pointer transition-colors"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>Upload Image</span>
+          </button>
+        </div>
+
+        {activeProject && activeProject.images.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {activeProject.images.map((img) => (
+              <div 
+                key={img.id}
+                className="bg-gray-900/60 border border-[#1f242c] hover:border-emerald-500/40 rounded-lg overflow-hidden group transition-all"
+              >
+                <div className="h-40 bg-black/60 relative overflow-hidden flex items-center justify-center">
+                  <img 
+                    src={img.url} 
+                    alt={img.name} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    onError={(e) => {
+                      (e.target as HTMLElement).style.display = 'none';
+                    }}
+                  />
+                  <div className="absolute top-2 right-2 flex gap-1">
+                    {img.has_analysis ? (
+                      <span className="px-2 py-0.5 rounded bg-emerald-500/90 text-[#070a0e] text-[9px] font-bold font-mono">
+                        Analyzed
+                      </span>
+                    ) : (
+                      <span className="px-2 py-0.5 rounded bg-gray-800/90 text-gray-300 text-[9px] font-mono border border-gray-700">
+                        Raw
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="p-3.5 space-y-2">
+                  <div className="flex items-start justify-between">
+                    <div className="truncate pr-2">
+                      <h4 className="text-xs font-bold text-white truncate" title={img.name}>{img.name}</h4>
+                      <p className="text-[10px] text-gray-500 font-mono mt-0.5">{img.width}×{img.height} • {img.fileSize}</p>
+                    </div>
+                    <button
+                      onClick={() => deleteImageFromActiveProject(img.id)}
+                      className="text-gray-600 hover:text-red-400 p-1 transition-colors"
+                      title="Delete Image"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="pt-2 border-t border-gray-800/60 flex gap-2">
+                    <Link
+                      to="/workspace"
+                      className="flex-1 text-center py-1.5 rounded bg-gray-800 hover:bg-emerald-500/20 text-gray-300 hover:text-emerald-300 text-[10px] font-semibold transition-colors"
+                    >
+                      Analyze →
+                    </Link>
+                    <Link
+                      to="/discovery"
+                      className="flex-1 text-center py-1.5 rounded bg-gray-800 hover:bg-cyan-500/20 text-gray-300 hover:text-cyan-300 text-[10px] font-semibold transition-colors"
+                    >
+                      Route →
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div 
+            onClick={() => fileInputRef.current?.click()}
+            className="border-2 border-dashed border-[#1f242c] hover:border-emerald-500/40 rounded-xl p-12 text-center cursor-pointer transition-all bg-gray-900/20 group space-y-3"
+          >
+            <div className="h-12 w-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
+              <UploadCloud className="h-6 w-6 text-emerald-400" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-white">No images in this project yet</h3>
+              <p className="text-xs text-gray-500 mt-1">Click to select and upload satellite imagery (JPG, PNG, TIFF).</p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Projects Directory & Management */}
+      <div className="border border-[#1f242c] bg-[#0b0f14]/80 rounded-xl p-6 space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
+              <FolderOpen className="h-4 w-4 text-emerald-400" />
+              Saved Local Projects ({projects.length})
+            </h2>
+            <p className="text-xs text-gray-400 mt-0.5">
+              Switch between local projects or create new project directories.
+            </p>
+          </div>
+
+          <button
+            onClick={() => setIsCreateModalOpen(true)}
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-[#070a0e] rounded text-xs font-bold cursor-pointer transition-colors shadow-sm"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>Create Project</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {projects.map((proj) => {
+            const isActive = proj.id === activeProject?.id;
+            return (
+              <div 
+                key={proj.id}
+                className={`p-4 rounded-lg border transition-all ${
+                  isActive 
+                    ? 'bg-emerald-500/10 border-emerald-500/50 shadow-md shadow-emerald-500/5' 
+                    : 'bg-gray-900/40 border-[#1f242c] hover:border-gray-700'
+                }`}
+              >
+                <div className="flex items-start justify-between">
+                  <div>
+                    <h3 className="text-sm font-bold text-white truncate max-w-[200px]">{proj.name}</h3>
+                    <p className="text-xs text-gray-400 mt-0.5">{proj.studyArea}</p>
+                  </div>
+                  {isActive ? (
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold font-mono">
+                      Active
+                    </span>
+                  ) : (
+                    <button
+                      onClick={() => deleteProject(proj.id)}
+                      className="text-gray-600 hover:text-red-400 p-1"
+                      title="Delete Project"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-gray-800/60 flex items-center justify-between text-xs">
+                  <span className="text-gray-500 font-mono text-[10px]">{proj.images?.length || 0} images</span>
+                  {!isActive && (
+                    <button
+                      onClick={() => selectProject(proj.id)}
+                      className="text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer text-xs"
+                    >
+                      Switch to Project →
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* CREATE PROJECT MODAL */}
+      {isCreateModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+          <div className="bg-[#0b0f14] border border-[#1f242c] rounded-xl w-full max-w-md p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#1f242c] pb-3">
+              <h3 className="font-bold text-white text-sm uppercase tracking-wide">Create New Project</h3>
+              <button onClick={() => setIsCreateModalOpen(false)} className="text-gray-500 hover:text-white">✕</button>
+            </div>
+            <form onSubmit={handleCreateSubmit} className="space-y-3 text-xs">
+              <div>
+                <label className="block text-gray-400 font-bold uppercase tracking-wider text-[10px] mb-1">Project Name *</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g., Highland Corridor Study"
+                  value={projName}
+                  onChange={(e) => setProjName(e.target.value)}
+                  className="w-full bg-gray-900 border border-[#1f242c] rounded px-3 py-2 text-white outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div>
+                <label className="block text-gray-400 font-bold uppercase tracking-wider text-[10px] mb-1">Study Area</label>
+                <input
+                  type="text"
+                  placeholder="e.g., Sector 4 North"
+                  value={projArea}
+                  onChange={(e) => setProjArea(e.target.value)}
+                  className="w-full bg-gray-900 border border-[#1f242c] rounded px-3 py-2 text-white outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div>
+                <label className="block text-gray-400 font-bold uppercase tracking-wider text-[10px] mb-1">Description</label>
+                <textarea
+                  rows={2}
+                  placeholder="Optional description..."
+                  value={projDesc}
+                  onChange={(e) => setProjDesc(e.target.value)}
+                  className="w-full bg-gray-900 border border-[#1f242c] rounded px-3 py-2 text-white outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div className="pt-2 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsCreateModalOpen(false)}
+                  className="px-4 py-2 rounded bg-gray-800 text-gray-300 font-bold text-xs"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={!projName.trim()}
+                  className="px-4 py-2 rounded bg-emerald-500 text-[#070a0e] font-bold text-xs"
+                >
+                  Create Project
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,38 @@
+{
+  "id": "proj-1787485061-9b380c",
+  "name": "Testing",
+  "studyArea": "Regional Area",
+  "description": "",
+  "created_at": "2026-08-23T17:07:41.644129",
+  "updated_at": "2026-08-23T18:04:17.381349",
+  "images": [
+    {
+      "id": "img-1787485067-86d3fe",
+      "name": "58949 Sat",
+      "filename": "58949_sat.jpg",
+      "url": "/api/projects/proj-1787485061-9b380c/images/img-1787485067-86d3fe/file",
+      "local_path": "D:\\Major_project\\projects\\proj-1787485061-9b380c\\images\\img-1787485067-86d3fe\\58949_sat.jpg",
+      "width": 1024,
+      "height": 1024,
+      "fileSize": "447.8 KB",
+      "uploaded_at": "2026-08-23T17:07:47.511863",
+      "analysis_job_id": "job-1787488438-178748",
+      "analysis_date": "2026-08-23T18:04:17.380907",
+      "has_analysis": true
+    },
+    {
+      "id": "img-1787485074-0dcc89",
+      "name": "Gemini Generated Image 6Whk1S6Whk1S6Whk",
+      "filename": "Gemini_Generated_Image_6whk1s6whk1s6whk.png",
+      "url": "/api/projects/proj-1787485061-9b380c/images/img-1787485074-0dcc89/file",
+      "local_path": "D:\\Major_project\\projects\\proj-1787485061-9b380c\\images\\img-1787485074-0dcc89\\Gemini_Generated_Image_6whk1s6whk1s6whk.png",
+      "width": 1024,
+      "height": 1024,
+      "fileSize": "2.09 MB",
+      "uploaded_at": "2026-08-23T17:07:54.505340",
+      "analysis_job_id": "job-1787485409-178748",
+      "analysis_date": "2026-08-23T17:13:34.671303",
+      "has_analysis": true
+    }
+  ]
+}

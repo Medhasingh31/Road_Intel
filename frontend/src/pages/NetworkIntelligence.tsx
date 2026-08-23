@@ -10,19 +10,36 @@ import {
   AlertTriangle,
   ZoomIn,
   ZoomOut,
-  RotateCcw
+  RotateCcw,
+  Image as ImageIcon,
+  CheckSquare,
+  Square,
+  Play
 } from 'lucide-react';
 import { apiService } from '../services/api';
+import { useProject } from '../context/ProjectContext';
+
+interface IntelligentScene {
+  imageId: string;
+  imageName: string;
+  jobId: string;
+  data: any;
+  nodes: any[];
+  links: any[];
+}
 
 export default function NetworkIntelligence() {
-  const [activeResult, setActiveResult] = useState<any>(null);
-  const [intelData, setIntelData] = useState<any>(null);
+  const { activeProject } = useProject();
+
+  // Multi-image selection states
+  const [selectedImageIds, setSelectedImageIds] = useState<Set<string>>(new Set());
+  const [intelligentScenes, setIntelligentScenes] = useState<IntelligentScene[]>([]);
+  const [activeSceneIdx, setActiveSceneIdx] = useState<number>(0);
+
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // SVG Node-link graph states
-  const [nodes, setNodes] = useState<any[]>([]);
-  const [links, setLinks] = useState<any[]>([]);
   const [selectedNode, setSelectedNode] = useState<any>(null);
   const [hoveredNode, setHoveredNode] = useState<any>(null);
   const [draggedNodeId, setDraggedNodeId] = useState<number | null>(null);
@@ -35,57 +52,48 @@ export default function NetworkIntelligence() {
 
   const svgRef = useRef<SVGSVGElement>(null);
 
+  // Pre-select project images when project changes
   useEffect(() => {
-    // Scan sessionStorage for the latest run
-    let latestData: any = null;
-    for (let i = 0; i < sessionStorage.length; i++) {
-      const key = sessionStorage.key(i);
-      if (key && key.startsWith('analysis_result_')) {
-        try {
-          const raw = sessionStorage.getItem(key);
-          if (raw) {
-            const data = JSON.parse(raw);
-            if (!latestData || new Date(data.analysisDate || 0) > new Date(latestData.analysisDate || 0)) {
-              latestData = data;
-            }
-          }
-        } catch {}
+    if (activeProject && activeProject.images.length > 0) {
+      setSelectedImageIds(new Set(activeProject.images.map(img => img.id)));
+      
+      const readyImages = activeProject.images.filter(img => img.has_analysis && img.analysis_job_id);
+      if (readyImages.length > 0 && intelligentScenes.length === 0) {
+        handleAnalyzeNetwork(readyImages);
       }
+    } else {
+      setSelectedImageIds(new Set());
+      setIntelligentScenes([]);
     }
+  }, [activeProject?.id]);
 
-    if (latestData) {
-      setActiveResult(latestData);
-      fetchIntelligence(latestData.projectId);
-    }
-  }, []);
+  const handleToggleImage = (id: string) => {
+    setSelectedImageIds(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
-  const fetchIntelligence = async (projectId: string) => {
-    setIsLoading(true);
-    setErrorMsg(null);
-    try {
-      const data = await apiService.getIntelligence(projectId);
-      setIntelData(data);
-      initializeGraphLayout(data.d3Graph);
-    } catch (err: any) {
-      console.error("Failed to load intelligence stats:", err);
-      setErrorMsg(err.message || "Failed to load network intelligence.");
-    } finally {
-      setIsLoading(false);
+  const handleSelectAll = () => {
+    if (!activeProject) return;
+    if (selectedImageIds.size === activeProject.images.length) {
+      setSelectedImageIds(new Set());
+    } else {
+      setSelectedImageIds(new Set(activeProject.images.map(img => img.id)));
     }
   };
 
-  const initializeGraphLayout = (d3Graph: any) => {
+  const buildScaledGraphLayout = (d3Graph: any) => {
     if (!d3Graph || !d3Graph.nodes.length) {
-      setNodes([]);
-      setLinks([]);
-      return;
+      return { nodes: [], links: [] };
     }
 
     const w = 600;
     const h = 400;
     const padding = 40;
 
-    // Find bounds of node coordinates (x, y are spatial metrics)
     let minX = Infinity, maxX = -Infinity;
     let minY = Infinity, maxY = -Infinity;
 
@@ -99,10 +107,8 @@ export default function NetworkIntelligence() {
     const rangeX = maxX - minX || 1.0;
     const rangeY = maxY - minY || 1.0;
 
-    // Scale spatial nodes coordinates to SVG coordinates
     const scaledNodes = d3Graph.nodes.map((n: any) => {
       const sx = padding + ((n.x - minX) / rangeX) * (w - 2 * padding);
-      // Flip Y axis for SVG standard viewport mapping
       const sy = h - (padding + ((n.y - minY) / rangeY) * (h - 2 * padding));
       return {
         ...n,
@@ -113,9 +119,75 @@ export default function NetworkIntelligence() {
       };
     });
 
-    setNodes(scaledNodes);
-    setLinks(d3Graph.links);
+    return { nodes: scaledNodes, links: d3Graph.links || [] };
   };
+
+  const handleAnalyzeNetwork = async (customImages?: any[]) => {
+    const imagesToProcess = customImages || (activeProject?.images.filter(img => selectedImageIds.has(img.id)) || []);
+    if (imagesToProcess.length === 0) {
+      setErrorMsg("Please select at least 1 image from the project.");
+      return;
+    }
+
+    setIsLoading(true);
+    setErrorMsg(null);
+
+    try {
+      const scenes: IntelligentScene[] = [];
+      for (const img of imagesToProcess) {
+        let jobId = img.analysis_job_id;
+        
+        // If not yet analyzed, run fast analysis first
+        if (!jobId && activeProject) {
+          const res = await apiService.analyzeProjectImages(activeProject.id, [img.id], {
+            threshold: 0.25,
+            closingRadius: 6,
+            minObjectSize: 32,
+            bridgeKernelSize: 5,
+            imageSize: 512,
+            useModel: true
+          });
+          if (res.results && res.results.length > 0) {
+            jobId = res.results[0].job_id;
+          }
+        }
+
+        if (jobId) {
+          const intel = await apiService.getIntelligence(jobId);
+          const layout = buildScaledGraphLayout(intel.d3Graph);
+          scenes.push({
+            imageId: img.id,
+            imageName: img.name,
+            jobId,
+            data: intel,
+            nodes: layout.nodes,
+            links: layout.links
+          });
+        }
+      }
+
+      if (scenes.length > 0) {
+        setIntelligentScenes(scenes);
+        setActiveSceneIdx(0);
+      } else {
+        setErrorMsg("Could not compute network intelligence for selected scenes.");
+      }
+    } catch (err: any) {
+      console.error("Network intelligence error:", err);
+      setErrorMsg(err.message || "Failed to analyze network intelligence.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const activeScene: IntelligentScene | null = 
+    intelligentScenes.length > 0 && activeSceneIdx < intelligentScenes.length
+      ? intelligentScenes[activeSceneIdx]
+      : null;
+
+  const intelData = activeScene?.data;
+  const nodes = activeScene?.nodes || [];
+  const links = activeScene?.links || [];
 
   // Node Dragging Handlers
   const handleNodeMouseDown = (e: React.MouseEvent, nodeId: number) => {
@@ -124,17 +196,21 @@ export default function NetworkIntelligence() {
   };
 
   const handleSvgMouseMove = (e: React.MouseEvent) => {
-    if (draggedNodeId !== null && svgRef.current) {
+    if (draggedNodeId !== null && svgRef.current && activeScene) {
       const rect = svgRef.current.getBoundingClientRect();
-      // Translate client cursor to local SVG view bounds (600x400)
       const cursorX = ((e.clientX - rect.left) / rect.width) * 600;
       const cursorY = ((e.clientY - rect.top) / rect.height) * 400;
 
-      // Adjust for current pan and zoom
       const adjX = (cursorX - pan.x) / zoom;
       const adjY = (cursorY - pan.y) / zoom;
 
-      setNodes(prev => prev.map(n => n.id === draggedNodeId ? { ...n, x: adjX, y: adjY } : n));
+      setIntelligentScenes(prev => prev.map((s, sidx) => {
+        if (sidx !== activeSceneIdx) return s;
+        return {
+          ...s,
+          nodes: s.nodes.map(n => n.id === draggedNodeId ? { ...n, x: adjX, y: adjY } : n)
+        };
+      }));
       return;
     }
 
@@ -151,9 +227,8 @@ export default function NetworkIntelligence() {
     setIsPanning(false);
   };
 
-  // Pan Graph handlers
   const handleSvgMouseDown = (e: React.MouseEvent) => {
-    if (draggedNodeId !== null) return;
+    if ((e.target as HTMLElement).tagName === 'circle') return;
     setIsPanning(true);
     setPanStart({
       x: e.clientX - pan.x,
@@ -161,324 +236,344 @@ export default function NetworkIntelligence() {
     });
   };
 
-  const handleZoom = (direction: 'in' | 'out') => {
-    setZoom(z => {
-      const step = 0.2;
-      return direction === 'in' ? Math.min(3, z + step) : Math.max(0.6, z - step);
-    });
+  const handleZoom = (dir: 'in' | 'out') => {
+    setZoom(z => dir === 'in' ? Math.min(3.0, z + 0.25) : Math.max(0.5, z - 0.25));
   };
 
   const resetView = () => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
-    // Reset nodes back to original scaled layout positions
-    setNodes(prev => prev.map(n => ({ ...n, x: n.origX, y: n.origY })));
+    if (activeScene && activeScene.data?.d3Graph) {
+      const layout = buildScaledGraphLayout(activeScene.data.d3Graph);
+      setIntelligentScenes(prev => prev.map((s, idx) => idx === activeSceneIdx ? { ...s, nodes: layout.nodes } : s));
+    }
   };
 
-  // Hover node/links highlighting helpers
-  const isAdjacent = (nodeIdA: number, nodeIdB: number) => {
-    return links.some(l => 
-      (l.source === nodeIdA && l.target === nodeIdB) || 
-      (l.source === nodeIdB && l.target === nodeIdA)
-    );
-  };
-
-  const getComponentColor = (groupId: number) => {
-    const colors = [
-      '#10b981', // emerald-500
-      '#f59e0b', // amber-500
-      '#3b82f6', // blue-500
-      '#ec4899', // pink-500
-      '#a855f7', // purple-500
-      '#06b6d4', // cyan-500
-      '#f43f5e'  // rose-500
-    ];
-    return colors[groupId % colors.length];
+  const getNodeColor = (degree: number) => {
+    if (degree === 1) return '#ef4444'; // Dead end
+    if (degree === 2) return '#10b981'; // Road corridor / straight
+    if (degree >= 3) return '#3b82f6'; // Intersection / junction
+    return '#9ca3af';
   };
 
   return (
-    <div className="h-full overflow-y-auto p-8 space-y-8 bg-[#070a0e] gis-grid font-mono">
-      {/* Header */}
-      <div className="border border-[#1f242c] bg-[#0b0f14]/80 p-6 rounded-lg space-y-2">
-        <div className="flex justify-between items-center">
-          <h2 className="text-lg font-semibold text-white tracking-wider uppercase">Network Topology Intelligence</h2>
-          {intelData && (
-            <span className="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 border border-emerald-500/20 rounded">
-              Source: {intelData.projectName}
-            </span>
-          )}
-        </div>
-        <p className="text-xs text-gray-400 max-w-3xl leading-relaxed">
-          Graph-theoretical analysis of the extracted segment model. Network structures are parsed into formal node-link descriptors to evaluate connectivity metrics, structural subgraphs, and junction dead-ends.
-        </p>
-      </div>
-
-      {errorMsg && (
-        <div className="p-4 border border-red-500/30 bg-red-950/20 rounded text-xs text-red-400 flex items-start gap-2">
-          <AlertTriangle className="h-4.5 w-4.5 shrink-0 mt-0.5" />
-          <span>{errorMsg}</span>
-        </div>
-      )}
-
-      {isLoading && (
-        <div className="p-5 border border-emerald-500/25 bg-emerald-500/5 rounded text-sm text-emerald-400 flex items-center gap-3">
-          <div className="h-4 w-4 border border-emerald-500 border-t-transparent rounded-full animate-spin" />
-          Analyzing topological graph network...
-        </div>
-      )}
-
-      {intelData && (
-        <>
-          {/* Dynamic Stats Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-xs">
-            <StatsCard label="Nodes (V)" value={intelData.nodes} icon={GitCommit} desc="Junction coordinate intersections" />
-            <StatsCard label="Edges (E)" value={intelData.edges} icon={GitBranch} desc="Connected centerline segments" />
-            <StatsCard label="Average Degree (k)" value={intelData.avgDegree} icon={Activity} desc="Mean connections per node" />
-            <StatsCard label="Subgraphs (C)" value={intelData.componentsCount} icon={Database} desc="Isolated network components" />
+    <div className="h-full flex overflow-hidden bg-[#070a0e]">
+      {/* LEFT SIDEBAR: Multi-Image Selection & Network Actions */}
+      <div className="w-84 border-r border-[#1f242c] bg-[#0b0f14]/60 flex flex-col justify-between overflow-y-auto shrink-0 p-5 space-y-5">
+        <div className="space-y-4">
+          {/* Header */}
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <div className="p-1.5 bg-emerald-500/10 rounded-md border border-emerald-500/20 text-emerald-400">
+                <GitBranch className="h-4 w-4" />
+              </div>
+              <h2 className="text-xs font-semibold text-white tracking-wider font-mono uppercase">
+                Network Intelligence
+              </h2>
+            </div>
           </div>
 
-          {/* Breakdown Distributions */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2 border border-[#1f242c] bg-[#0b0f14]/80 rounded-lg p-6 space-y-6">
-              <h3 className="text-sm font-semibold text-white tracking-wider uppercase">Structural Connectivity Analysis</h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Component distribution size */}
-                <div className="border border-[#1f242c] p-4 rounded bg-[#0d121a] space-y-3">
-                  <h4 className="text-[10px] uppercase tracking-widest text-gray-500">Connected Component Size Distribution</h4>
-                  <div className="space-y-3 max-h-48 overflow-y-auto pr-1">
-                    {intelData.components.map((comp: any) => (
-                      <ComponentBar 
-                        key={comp.id} 
-                        label={comp.label} 
-                        pct={comp.percentage} 
-                        count={comp.count} 
-                        color={getComponentColor(comp.id)}
-                      />
-                    ))}
-                  </div>
-                </div>
+          {/* Project Images Checklist */}
+          <div className="space-y-2 border-t border-gray-800/60 pt-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider font-mono">
+                Select Scenes to Analyze
+              </span>
+              {activeProject && activeProject.images.length > 0 && (
+                <button
+                  onClick={handleSelectAll}
+                  className="text-[10px] text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer"
+                >
+                  {selectedImageIds.size === activeProject.images.length ? 'Deselect All' : 'Select All'}
+                </button>
+              )}
+            </div>
 
-                {/* Junction Degree classification */}
-                <div className="border border-[#1f242c] p-4 rounded bg-[#0d121a] space-y-3">
-                  <h4 className="text-[10px] uppercase tracking-widest text-gray-500">Junction Degree Classes</h4>
-                  <div className="space-y-3">
-                    {intelData.degreeDistribution.map((deg: any, idx: number) => (
-                      <DegreeBar 
-                        key={idx} 
-                        label={deg.label} 
-                        count={deg.count} 
-                        pct={deg.percentage} 
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* D3/SVG Interactive Node-link Graph */}
-              <div className="border border-[#1f242c] p-4 rounded bg-[#0d121a] space-y-4">
-                <div className="flex justify-between items-center">
-                  <div>
-                    <h4 className="text-[10px] uppercase tracking-widest text-gray-500">Topological Node-Link Graph View</h4>
-                    <p className="text-[9px] text-gray-400 mt-0.5">Abstract mathematical node coordinates representation. Node dragging enabled.</p>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 bg-[#0b0f14] border border-[#1f242c] p-1 rounded text-xs pointer-events-auto">
-                    <button onClick={() => handleZoom('in')} className="p-1 hover:text-white text-gray-400 cursor-pointer" title="Zoom In"><ZoomIn className="h-3.5 w-3.5" /></button>
-                    <button onClick={() => handleZoom('out')} className="p-1 hover:text-white text-gray-400 cursor-pointer" title="Zoom Out"><ZoomOut className="h-3.5 w-3.5" /></button>
-                    <button onClick={resetView} className="p-1 hover:text-white text-gray-400 cursor-pointer" title="Reset Graph Layout"><RotateCcw className="h-3.5 w-3.5" /></button>
-                  </div>
-                </div>
-
-                <div className="relative border border-[#1f242c] rounded overflow-hidden bg-[#070a0e]/95 h-96">
-                  <svg
-                    ref={svgRef}
-                    className="w-full h-full cursor-grab active:cursor-grabbing"
-                    viewBox="0 0 600 400"
-                    onMouseMove={handleSvgMouseMove}
-                    onMouseUp={handleSvgMouseUp}
-                    onMouseDown={handleSvgMouseDown}
-                  >
-                    <g transform={`translate(${pan.x}, ${pan.y}) scale(${zoom})`}>
-                      {/* Edges */}
-                      {links.map((link, idx) => {
-                        const sourceNode = nodes.find(n => n.id === link.source);
-                        const targetNode = nodes.find(n => n.id === link.target);
-                        if (!sourceNode || !targetNode) return null;
-
-                        const isHighlighted = hoveredNode && 
-                          (hoveredNode.id === sourceNode.id || hoveredNode.id === targetNode.id);
-
-                        return (
-                          <line
-                            key={`edge-${idx}`}
-                            x1={sourceNode.x}
-                            y1={sourceNode.y}
-                            x2={targetNode.x}
-                            y2={targetNode.y}
-                            stroke={isHighlighted ? '#f59e0b' : '#334155'}
-                            strokeWidth={isHighlighted ? 2.5 : 1.2}
-                            opacity={hoveredNode ? (isHighlighted ? 1.0 : 0.25) : 0.6}
-                          />
-                        );
-                      })}
-
-                      {/* Nodes */}
-                      {nodes.map(node => {
-                        const isNodeHovered = hoveredNode && hoveredNode.id === node.id;
-                        const isNodeAdjacent = hoveredNode && isAdjacent(node.id, hoveredNode.id);
-                        
-                        let opacity = 0.85;
-                        if (hoveredNode) {
-                          opacity = isNodeHovered || isNodeAdjacent ? 1.0 : 0.25;
-                        }
-
-                        return (
-                          <circle
-                            key={`node-${node.id}`}
-                            cx={node.x}
-                            cy={node.y}
-                            r={isNodeHovered ? 7.5 : (node.degree >= 3 ? 5.5 : 4)}
-                            fill={getComponentColor(node.group)}
-                            stroke={isNodeHovered ? '#ffffff' : (selectedNode && selectedNode.id === node.id ? '#f59e0b' : '#0b0f14')}
-                            strokeWidth={isNodeHovered || (selectedNode && selectedNode.id === node.id) ? 1.8 : 0.8}
-                            opacity={opacity}
-                            className="transition-all duration-75 cursor-pointer"
-                            onMouseEnter={() => setHoveredNode(node)}
-                            onMouseLeave={() => setHoveredNode(null)}
-                            onMouseDown={(e) => handleNodeMouseDown(e, node.id)}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedNode(node);
-                            }}
-                          />
-                        );
-                      })}
-                    </g>
-                  </svg>
-
-                  {/* Interactive Details Overlay inside Map */}
-                  {(hoveredNode || selectedNode) && (
-                    <div className="absolute bottom-3 left-3 bg-[#0b0f14]/90 border border-[#1f242c] p-3.5 rounded text-[10px] space-y-1 max-w-xs font-mono backdrop-blur-sm">
-                      <div className="text-emerald-400 font-bold uppercase tracking-wider text-[9px] border-b border-gray-800 pb-1 mb-1 flex justify-between">
-                        <span>Node Diagnostics</span>
-                        <span className="text-gray-500 font-normal">{hoveredNode ? 'Hover' : 'Selected'}</span>
+            {activeProject && activeProject.images.length > 0 ? (
+              <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                {activeProject.images.map((img) => {
+                  const isChecked = selectedImageIds.has(img.id);
+                  return (
+                    <div
+                      key={img.id}
+                      onClick={() => handleToggleImage(img.id)}
+                      className={`flex items-center justify-between p-2.5 rounded border transition-all cursor-pointer ${
+                        isChecked 
+                          ? 'bg-emerald-500/10 border-emerald-500/40 text-white' 
+                          : 'bg-gray-900/40 border-[#1f242c] text-gray-400 hover:border-gray-700'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        {isChecked ? (
+                          <CheckSquare className="h-4 w-4 text-emerald-400 shrink-0" />
+                        ) : (
+                          <Square className="h-4 w-4 text-gray-500 shrink-0" />
+                        )}
+                        <div className="truncate">
+                          <div className="text-xs font-medium truncate">{img.name}</div>
+                          <div className="text-[9px] text-gray-500 font-mono">
+                            {img.width}×{img.height} • {img.fileSize}
+                          </div>
+                        </div>
                       </div>
-                      {(() => {
-                        const n = hoveredNode || selectedNode;
-                        return (
-                          <>
-                            <div className="text-white truncate">ID: {n.name}</div>
-                            <div className="text-gray-300">Degree: {n.degree} ({n.degree === 1 ? 'Dead End' : (n.degree === 2 ? 'Continuation' : 'Junction')})</div>
-                            <div className="text-gray-300">Connected Component: Subgraph C_{n.group}</div>
-                          </>
-                        );
-                      })()}
+
+                      {img.has_analysis && (
+                        <span className="text-[9px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-mono shrink-0">
+                          Ready
+                        </span>
+                      )}
                     </div>
-                  )}
-                </div>
+                  );
+                })}
               </div>
+            ) : (
+              <div className="p-3 bg-gray-900/30 border border-[#1f242c] rounded text-center text-xs text-gray-500">
+                No images in active project.
+              </div>
+            )}
+          </div>
 
-              {/* Geodetic note */}
-              <div className="bg-emerald-500/5 border border-emerald-500/20 p-4 rounded flex gap-3 text-xs">
-                <Info className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <div className="font-semibold text-white">Geodetic Graph Verification</div>
-                  <div className="text-gray-400 leading-normal">
-                    Connectivity: {intelData.connectivityDesc}. Nodes and links are mapped onto geodetic parameters relative to the spatial input boundaries.
-                  </div>
-                </div>
-              </div>
+          {/* Node Legend */}
+          <div className="p-3 bg-gray-900/40 border border-[#1f242c] rounded-lg space-y-2 text-[11px] font-mono">
+            <span className="text-[10px] text-gray-400 uppercase font-bold tracking-wider block">Node Class Legend</span>
+            <div className="flex items-center gap-2">
+              <div className="h-2.5 w-2.5 rounded-full bg-red-500" />
+              <span className="text-gray-300">Degree 1: Dead End Node</span>
             </div>
-
-            {/* Warnings sidebar card panel */}
-            <div className="border border-[#1f242c] bg-[#0b0f14]/80 rounded-lg p-6 space-y-6 text-xs">
-              <h3 className="text-sm font-semibold text-white tracking-wider uppercase">Network Warnings</h3>
-              
-              <div className="space-y-4">
-                <WarningCard 
-                  title="Disconnected Subgraphs" 
-                  count={intelData.componentsCount} 
-                  desc="Isolated network component subgraphs failing to link to the primary arterial network graph." 
-                  severity={intelData.componentsCount > 1 ? "medium" : "low"}
-                />
-                <WarningCard 
-                  title="Dead Ends" 
-                  count={intelData.deadEndsCount} 
-                  desc="Topological network continuation points terminating without loop closures or junction attachments." 
-                  severity="low"
-                />
-                <WarningCard 
-                  title="Total Junctions" 
-                  count={intelData.junctionsCount} 
-                  desc="Intersections with degree >= 3 representing nodes where roads join or cross." 
-                  severity="low"
-                />
-              </div>
+            <div className="flex items-center gap-2">
+              <div className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              <span className="text-gray-300">Degree 2: Road Segment Waypoint</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="h-2.5 w-2.5 rounded-full bg-blue-500" />
+              <span className="text-gray-300">Degree 3+: Junction / Intersection</span>
             </div>
           </div>
-        </>
-      )}
-    </div>
-  );
-}
-
-function StatsCard({ label, value, icon: Icon, desc }: { label: string; value: any; icon: any; desc: string }) {
-  return (
-    <div className="border border-[#1f242c] bg-[#0b0f14]/50 p-4 rounded-lg flex items-center justify-between">
-      <div className="space-y-1.5">
-        <span className="text-gray-500 text-[10px] tracking-widest uppercase">{label}</span>
-        <div className="text-xl font-bold text-white">{value}</div>
-        <div className="text-[9px] text-gray-400 leading-normal">{desc}</div>
-      </div>
-      <div className="text-gray-600 bg-gray-900/80 p-2 rounded border border-[#1f242c]">
-        <Icon className="h-4.5 w-4.5" />
-      </div>
-    </div>
-  );
-}
-
-function ComponentBar({ label, pct, count, color }: { label: string; pct: number; count: number; color: string }) {
-  return (
-    <div className="space-y-1 font-mono text-[10px]">
-      <div className="flex justify-between text-gray-400">
-        <span>{label}</span>
-        <span className="text-white">{count} nodes ({pct}%)</span>
-      </div>
-      <div className="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
-        <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: color }} />
-      </div>
-    </div>
-  );
-}
-
-function DegreeBar({ label, count, pct }: { label: string; count: number; pct: number }) {
-  return (
-    <div className="space-y-1 font-mono text-[10px]">
-      <div className="flex justify-between text-gray-400">
-        <span>{label}</span>
-        <span className="text-white">{count} nodes ({pct}%)</span>
-      </div>
-      <div className="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
-        <div className="bg-cyan-500 h-full rounded-full" style={{ width: `${pct}%` }} />
-      </div>
-    </div>
-  );
-}
-
-function WarningCard({ title, count, desc, severity }: { title: string; count: number; desc: string; severity: 'low' | 'medium' | 'high' }) {
-  return (
-    <div className="p-4 rounded border border-[#1f242c] bg-gray-900/30 flex gap-3">
-      <AlertTriangle className={`h-4.5 w-4.5 shrink-0 mt-0.5 ${
-        severity === 'high' ? 'text-red-400' :
-        severity === 'medium' ? 'text-amber-400' : 'text-blue-400'
-      }`} />
-      <div className="space-y-1.5 flex-1 min-w-0">
-        <div className="flex justify-between items-center">
-          <span className="font-semibold text-white font-mono">{title}</span>
-          <span className="bg-gray-800 text-white font-mono px-1.5 py-0.5 rounded text-[10px]">{count}</span>
         </div>
-        <p className="text-gray-400 text-[10px] leading-normal">{desc}</p>
+
+        {/* Action Button */}
+        <div className="pt-3 border-t border-[#1f242c]">
+          <button
+            onClick={() => handleAnalyzeNetwork()}
+            disabled={isLoading || selectedImageIds.size === 0}
+            className="w-full flex items-center justify-center gap-2 py-2.5 bg-emerald-500 hover:bg-emerald-600 disabled:bg-gray-800 disabled:text-gray-500 text-[#070a0e] font-bold rounded text-xs tracking-wider uppercase transition-all shadow-md cursor-pointer"
+          >
+            <Play className="h-4 w-4 fill-current" />
+            <span>{isLoading ? 'Analyzing Graph...' : `Analyze Network (${selectedImageIds.size})`}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* CENTER PANEL: Interactive SVG Topology Graph with Multi-Image Tabs */}
+      <div className="flex-1 flex flex-col bg-[#070a0e] overflow-hidden relative">
+        {/* Top Multi-Image Result Tabs */}
+        {intelligentScenes.length > 0 && (
+          <div className="h-12 border-b border-[#1f242c] bg-[#0b0f14] flex items-center px-4 gap-2 overflow-x-auto shrink-0 z-10">
+            <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest font-mono mr-2 shrink-0">
+              Graph Scenes:
+            </span>
+            {intelligentScenes.map((scene, idx) => {
+              const isActive = idx === activeSceneIdx;
+              return (
+                <button
+                  key={scene.jobId}
+                  onClick={() => setActiveSceneIdx(idx)}
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${
+                    isActive 
+                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shadow-sm' 
+                      : 'bg-gray-900/60 text-gray-400 hover:bg-gray-800 hover:text-white border border-[#1f242c]'
+                  }`}
+                >
+                  <ImageIcon className={`h-3.5 w-3.5 ${isActive ? 'text-emerald-400' : 'text-gray-500'}`} />
+                  <span className="truncate max-w-[140px]">{scene.imageName}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* SVG Canvas */}
+        <div 
+          onMouseMove={handleSvgMouseMove}
+          onMouseUp={handleSvgMouseUp}
+          onMouseDown={handleSvgMouseDown}
+          className="flex-1 relative overflow-hidden bg-[#070a0e] flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
+        >
+          {errorMsg && (
+            <div className="absolute top-4 left-4 right-4 z-30 p-3 bg-red-500/10 border border-red-500/30 text-red-400 text-xs rounded flex items-center justify-between">
+              <span>{errorMsg}</span>
+              <button onClick={() => setErrorMsg(null)} className="font-bold">×</button>
+            </div>
+          )}
+
+          {activeScene ? (
+            <svg 
+              ref={svgRef}
+              viewBox="0 0 600 400"
+              className="w-full h-full"
+            >
+              <g 
+                transform={`translate(${pan.x}, ${pan.y}) scale(${zoom})`}
+                style={{ transformOrigin: 'center center', transition: isPanning ? 'none' : 'transform 0.1s ease-out' }}
+              >
+                {/* Edges / Links */}
+                {links.map((link: any, idx: number) => {
+                  const sourceNode = nodes[link.source] || nodes.find(n => n.id === link.source);
+                  const targetNode = nodes[link.target] || nodes.find(n => n.id === link.target);
+                  if (!sourceNode || !targetNode) return null;
+
+                  return (
+                    <line
+                      key={idx}
+                      x1={sourceNode.x}
+                      y1={sourceNode.y}
+                      x2={targetNode.x}
+                      y2={targetNode.y}
+                      stroke="#1e293b"
+                      strokeWidth={1.5}
+                      strokeOpacity={0.8}
+                    />
+                  );
+                })}
+
+                {/* Nodes */}
+                {nodes.map((node: any) => {
+                  const isHovered = hoveredNode?.id === node.id;
+                  const isSelected = selectedNode?.id === node.id;
+                  const color = getNodeColor(node.degree);
+
+                  return (
+                    <g 
+                      key={node.id}
+                      onMouseDown={(e) => handleNodeMouseDown(e, node.id)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedNode(node);
+                      }}
+                      onMouseEnter={() => setHoveredNode(node)}
+                      onMouseLeave={() => setHoveredNode(null)}
+                      className="cursor-pointer"
+                    >
+                      <circle
+                        cx={node.x}
+                        cy={node.y}
+                        r={isSelected ? 6 : isHovered ? 5 : node.degree >= 3 ? 4 : 3}
+                        fill={color}
+                        stroke={isSelected ? '#ffffff' : '#070a0e'}
+                        strokeWidth={1.5}
+                      />
+                    </g>
+                  );
+                })}
+              </g>
+            </svg>
+          ) : (
+            <div className="flex flex-col items-center justify-center text-center p-8 text-gray-500">
+              <GitBranch className="h-10 w-10 text-gray-600 mb-3" />
+              <h3 className="text-sm font-semibold text-white mb-1">Graph Topology Engine</h3>
+              <p className="text-xs max-w-sm">
+                Select project images and click "Analyze Network" to generate mathematical graph structures.
+              </p>
+            </div>
+          )}
+
+          {/* Zoom Controls */}
+          <div className="absolute top-4 right-4 flex flex-col gap-1 bg-[#0b0f14]/80 backdrop-blur border border-[#1f242c] p-1 rounded-lg z-20">
+            <button onClick={() => handleZoom('in')} className="p-2 hover:bg-gray-800 rounded text-gray-300">
+              <ZoomIn className="h-4 w-4" />
+            </button>
+            <button onClick={() => handleZoom('out')} className="p-2 hover:bg-gray-800 rounded text-gray-300">
+              <ZoomOut className="h-4 w-4" />
+            </button>
+            <button onClick={resetView} className="p-2 hover:bg-gray-800 rounded text-gray-300">
+              <RotateCcw className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* RIGHT SIDEBAR: Mathematical Topology Metrics */}
+      <div className="w-80 border-l border-[#1f242c] bg-[#0b0f14]/60 flex flex-col justify-between p-5 shrink-0 overflow-y-auto space-y-4">
+        {intelData ? (
+          <div className="space-y-4">
+            <div>
+              <span className="text-[10px] font-bold tracking-widest text-emerald-400 font-mono uppercase">
+                GRAPH METRICS
+              </span>
+              <h2 className="text-sm font-bold text-white mt-1 truncate">{activeScene?.imageName}</h2>
+              <div className="text-[10px] text-gray-400 font-mono mt-0.5">
+                Job ID: {activeScene?.jobId}
+              </div>
+            </div>
+
+            {/* Metric Tiles */}
+            <div className="grid grid-cols-2 gap-2">
+              <div className="p-3 bg-gray-900/60 border border-[#1f242c] rounded-lg">
+                <span className="text-[10px] text-gray-400 uppercase tracking-wider block">Nodes</span>
+                <span className="text-lg font-bold text-white font-mono">{intelData.nodes}</span>
+              </div>
+
+              <div className="p-3 bg-gray-900/60 border border-[#1f242c] rounded-lg">
+                <span className="text-[10px] text-gray-400 uppercase tracking-wider block">Edges</span>
+                <span className="text-lg font-bold text-white font-mono">{intelData.edges}</span>
+              </div>
+
+              <div className="p-3 bg-gray-900/60 border border-[#1f242c] rounded-lg">
+                <span className="text-[10px] text-gray-400 uppercase tracking-wider block">Avg Degree</span>
+                <span className="text-lg font-bold text-emerald-400 font-mono">{intelData.avgDegree}</span>
+              </div>
+
+              <div className="p-3 bg-gray-900/60 border border-[#1f242c] rounded-lg">
+                <span className="text-[10px] text-gray-400 uppercase tracking-wider block">Gamma Index</span>
+                <span className="text-lg font-bold text-cyan-400 font-mono">{intelData.connectivityMetric || '—'}</span>
+              </div>
+            </div>
+
+            {/* Planar Topology Metrics */}
+            <div className="p-3 bg-gray-900/40 border border-[#1f242c] rounded-lg space-y-2 text-xs">
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block font-mono">
+                Topological Nodes
+              </span>
+              <div className="flex justify-between text-gray-300">
+                <span>Dead Ends (Deg 1):</span>
+                <span className="text-red-400 font-bold font-mono">{intelData.deadEndsCount ?? '—'}</span>
+              </div>
+              <div className="flex justify-between text-gray-300">
+                <span>Junctions (Deg 3+):</span>
+                <span className="text-blue-400 font-bold font-mono">{intelData.junctionsCount ?? '—'}</span>
+              </div>
+              <div className="flex justify-between text-gray-300">
+                <span>Connected Components:</span>
+                <span className="text-white font-bold font-mono">{intelData.componentsCount ?? '—'}</span>
+              </div>
+              <div className="flex justify-between text-gray-300">
+                <span>Max Component Nodes:</span>
+                <span className="text-emerald-400 font-bold font-mono">{intelData.components?.[0]?.count ?? '—'}</span>
+              </div>
+            </div>
+
+            {/* Selected Node Inspector */}
+            {selectedNode && (
+              <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-xs space-y-1 font-mono">
+                <span className="text-[10px] font-bold text-emerald-400 uppercase block">Selected Node #{selectedNode.id}</span>
+                <div className="flex justify-between text-gray-300">
+                  <span>Degree:</span>
+                  <span className="text-white font-bold">{selectedNode.degree}</span>
+                </div>
+                <div className="flex justify-between text-gray-300">
+                  <span>Component Group:</span>
+                  <span className="text-white">{selectedNode.group}</span>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="flex-1 flex flex-col items-center justify-center text-center p-4 text-gray-500 text-xs">
+            <Info className="h-6 w-6 mb-2 text-gray-600" />
+            <p>No graph metrics available.</p>
+            <p className="text-[10px] text-gray-600 mt-1">Run network analysis on selected scenes to inspect metrics.</p>
+          </div>
+        )}
       </div>
     </div>
   );

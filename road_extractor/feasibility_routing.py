@@ -497,28 +497,51 @@ def compute_all_feasibility_routes(
         allow_existing=True
     )
 
-    # 3. Compute Direct Shortest Feasible Corridor
+    # 3. Compute Direct Shortest Feasible Corridor (Only if genuinely novel from existing network)
     if len(routes) < max_routes:
         direct_coords = find_grid_corridor_path(direct_cost, start_pt, end_pt, scale=4)
         direct_metrics = compute_route_metrics(direct_coords, veg_mask, building_mask, road_mask)
+        
+        novel_length_m = direct_metrics["length_meters"] * (1.0 - (direct_metrics["existing_road_pct"] / 100.0))
+        is_substantially_new = (direct_metrics["existing_road_pct"] < 75.0) and (novel_length_m >= 15.0 or direct_metrics["existing_road_pct"] < 50.0)
 
-        direct_route = {
-            "route_id": len(routes) + 1,
-            "route_type": "eco_new",
-            "title": "Direct Shortest Feasible Corridor",
-            "badge": "FEASIBLE NEW CORRIDOR",
-            "description": "Shortest feasible alignment directly connecting Start to Destination with obstacle avoidance.",
-            "coordinates": direct_coords,
-            "length_meters": direct_metrics["length_meters"],
-            "length_km": direct_metrics["length_km"],
-            "tree_preservation_pct": direct_metrics["tree_preservation_pct"],
-            "buildings_affected": direct_metrics["buildings_affected"],
-            "existing_road_pct": direct_metrics["existing_road_pct"],
-            "environmental_rating": direct_metrics["environmental_rating"],
-            "feasibility_status": direct_metrics["feasibility_status"],
-            "score": 92.0
-        }
-        routes.append(direct_route)
+        if is_substantially_new:
+            direct_route = {
+                "route_id": len(routes) + 1,
+                "route_type": "eco_new",
+                "title": "Direct Shortest Feasible Corridor",
+                "badge": "FEASIBLE NEW CORRIDOR",
+                "description": f"Genuinely novel corridor ({round(novel_length_m, 1)}m new) connecting Start to Destination with obstacle avoidance.",
+                "coordinates": direct_coords,
+                "length_meters": direct_metrics["length_meters"],
+                "length_km": direct_metrics["length_km"],
+                "tree_preservation_pct": direct_metrics["tree_preservation_pct"],
+                "buildings_affected": direct_metrics["buildings_affected"],
+                "existing_road_pct": direct_metrics["existing_road_pct"],
+                "environmental_rating": direct_metrics["environmental_rating"],
+                "feasibility_status": direct_metrics["feasibility_status"],
+                "score": 92.0
+            }
+            routes.append(direct_route)
+        elif not existing_routes:
+            # If no graph route was found but path is largely on existing road pixels
+            direct_route = {
+                "route_id": len(routes) + 1,
+                "route_type": "existing",
+                "title": "Existing Road: Primary Route",
+                "badge": "EXISTING NETWORK",
+                "description": "Navigates via the existing road network from Start to Destination.",
+                "coordinates": direct_coords,
+                "length_meters": direct_metrics["length_meters"],
+                "length_km": direct_metrics["length_km"],
+                "tree_preservation_pct": 100.0,
+                "buildings_affected": direct_metrics["buildings_affected"],
+                "existing_road_pct": direct_metrics["existing_road_pct"],
+                "environmental_rating": "Zero Construction Impact (Existing Road)",
+                "feasibility_status": "100% Feasible (Operational Road)",
+                "score": 95.0
+            }
+            routes.append(direct_route)
 
     # 4. Append Alternative Existing Road Route (if any)
     if len(existing_routes) > 1 and len(routes) < max_routes:
@@ -526,27 +549,31 @@ def compute_all_feasibility_routes(
         alt_existing["route_id"] = len(routes) + 1
         routes.append(alt_existing)
 
-    # 5. Compute Eco-Preservation Corridor
+    # 5. Compute Eco-Preservation Corridor (Only if genuinely novel from already discovered routes)
     if len(routes) < max_routes:
         eco_coords = find_grid_corridor_path(eco_cost, start_pt, end_pt, scale=4)
         eco_metrics = compute_route_metrics(eco_coords, veg_mask, building_mask, road_mask)
+        
+        novel_length_m = eco_metrics["length_meters"] * (1.0 - (eco_metrics["existing_road_pct"] / 100.0))
+        is_substantially_new = (eco_metrics["existing_road_pct"] < 75.0) and (novel_length_m >= 15.0 or eco_metrics["existing_road_pct"] < 50.0)
 
-        eco_route = {
-            "route_id": len(routes) + 1,
-            "route_type": "alternative",
-            "title": "Eco-Preservation Corridor (Tree Protection)",
-            "badge": "ECO CORRIDOR",
-            "description": "Feasible alignment optimized to bypass dense vegetation and protect tree cover.",
-            "coordinates": eco_coords,
-            "length_meters": eco_metrics["length_meters"],
-            "length_km": eco_metrics["length_km"],
-            "tree_preservation_pct": eco_metrics["tree_preservation_pct"],
-            "buildings_affected": eco_metrics["buildings_affected"],
-            "existing_road_pct": eco_metrics["existing_road_pct"],
-            "environmental_rating": eco_metrics["environmental_rating"],
-            "feasibility_status": eco_metrics["feasibility_status"],
-            "score": 88.0
-        }
-        routes.append(eco_route)
+        if is_substantially_new:
+            eco_route = {
+                "route_id": len(routes) + 1,
+                "route_type": "alternative",
+                "title": "Eco-Preservation Corridor (Tree Protection)",
+                "badge": "ECO CORRIDOR",
+                "description": f"Feasible alternative corridor ({round(novel_length_m, 1)}m new) optimized to protect tree cover.",
+                "coordinates": eco_coords,
+                "length_meters": eco_metrics["length_meters"],
+                "length_km": eco_metrics["length_km"],
+                "tree_preservation_pct": eco_metrics["tree_preservation_pct"],
+                "buildings_affected": eco_metrics["buildings_affected"],
+                "existing_road_pct": eco_metrics["existing_road_pct"],
+                "environmental_rating": eco_metrics["environmental_rating"],
+                "feasibility_status": eco_metrics["feasibility_status"],
+                "score": 88.0
+            }
+            routes.append(eco_route)
 
     return routes

@@ -14,7 +14,7 @@ def get_default_weights_path() -> Path:
 class ExtractionConfig:
     image_size: int = 256
     tile_size: int = 256
-    tile_stride: int = 256          # Optimized stride for high-speed batched inference
+    tile_stride: int = 128          # 50% overlapping stride (49 tiles for 1024x1024) for high continuity
     use_tiling: bool = True         # Run tiled sliding-window inference
     use_multiscale: bool = True     # Multi-scale contextual pyramid (Global context + Local detail)
     global_weight: float = 0.25     # Weight for global macroscopic semantic context
@@ -28,6 +28,7 @@ class ExtractionConfig:
     collinear_max_gap: float = 400.0# Maximum distance for collinear dead-end bridging
     collinear_max_angle: float = 20.0# Maximum angle deviation for collinear bridge candidates
     graph_simplify_pixels: int = 12 # Road graph simplification tolerance
+    use_classical_ensemble: bool = True # Fusion of deep learning + classical multi-spectral candidate extraction to capture all paved & unpaved roads
 
 
 @dataclass

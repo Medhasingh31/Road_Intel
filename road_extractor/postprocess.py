@@ -38,23 +38,61 @@ def _opencv_skeletonize(binary: np.ndarray) -> np.ndarray:
 
 
 def classical_road_candidate_mask(rgb: np.ndarray) -> np.ndarray:
-    """CPU-only fallback useful for demos when no trained model is available."""
-    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
-    blur = cv2.GaussianBlur(gray, (5, 5), 0)
-    edges = cv2.Canny(blur, 40, 120)
+    """
+    Robust terrain, rural, dirt, asphalt, and forest road candidate detector.
+    - Suppresses vegetation using visible-band spectral indices (VARI / NGRDI).
+    - Enhances linear road contrast with adaptive CLAHE and multi-directional top-hat morphology.
+    - Captures high-contrast centerlines across soil, gravel, dirt, and paved surfaces.
+    """
+    r = rgb[:, :, 2].astype(np.float32)
+    g = rgb[:, :, 1].astype(np.float32)
+    b = rgb[:, :, 0].astype(np.float32)
 
-    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    # Vegetation suppression: Green excess index
+    green_excess = 2.0 * g - r - b
+    is_dense_tree = green_excess > 20.0
+
+    # Road contrast enhancement
+    gray = cv2.cvtColor(rgb, cv2.COLOR_BGR2GRAY)
+    clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8))
+    enhanced = clahe.apply(gray)
+
+    # Multi-scale directional filters for continuous road corridors
+    k_size = 9
+    kernel_h = cv2.getStructuringElement(cv2.MORPH_RECT, (k_size, 3))
+    kernel_v = cv2.getStructuringElement(cv2.MORPH_RECT, (3, k_size))
+    kernel_d1 = np.eye(k_size, dtype=np.uint8)
+    kernel_d2 = np.fliplr(kernel_d1).astype(np.uint8)
+
+    top_h = cv2.morphologyEx(enhanced, cv2.MORPH_TOPHAT, kernel_h)
+    top_v = cv2.morphologyEx(enhanced, cv2.MORPH_TOPHAT, kernel_v)
+    top_d1 = cv2.morphologyEx(enhanced, cv2.MORPH_TOPHAT, kernel_d1)
+    top_d2 = cv2.morphologyEx(enhanced, cv2.MORPH_TOPHAT, kernel_d2)
+
+    top_max = np.maximum.reduce([top_h, top_v, top_d1, top_d2])
+
+    # HSV surface properties
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_BGR2HSV)
     saturation = hsv[:, :, 1]
     value = hsv[:, :, 2]
-    low_saturation = saturation < 65
-    bright_surface = value > 80
 
-    candidate = np.logical_or(edges > 0, np.logical_and(low_saturation, bright_surface))
+    # Dirt/gravel roads have distinct low/moderate saturation with high linear structure
+    road_signal = (top_max > 18) | ((value > 70) & (saturation < 90) & (top_max > 8))
+    candidate = road_signal & (~is_dense_tree)
+
+    # Clean isolated speckles
     if morphology:
-        candidate = morphology.remove_small_objects(candidate, max_size=80)
+        try:
+            cleaned = morphology.remove_small_objects(candidate, max_size=50)
+            cleaned = morphology.remove_small_holes(cleaned, max_size=50)
+        except:
+            cleaned = _remove_small_components(candidate, min_size=50)
+            cleaned = _remove_small_holes(cleaned, min_size=50)
     else:
-        candidate = _remove_small_components(candidate, min_size=80)
-    return candidate.astype(np.uint8)
+        cleaned = _remove_small_components(candidate, min_size=50)
+        cleaned = _remove_small_holes(cleaned, min_size=50)
+
+    return cleaned.astype(np.uint8)
 
 
 def repair_road_mask(

@@ -65,7 +65,7 @@ def _predict_tiled(
     model,
     image_rgb: np.ndarray,
     tile_size: int = 256,
-    stride: int = 256,
+    stride: int = 128,
     batch_size: int = 16,
     progress_file_path: str | None = None,
 ) -> np.ndarray:
@@ -161,7 +161,7 @@ def predict_mask_with_model(
     model.load_weights(str(weights_path))
 
     # 1. Global Context Scale (macro-level semantic prior for city blocks, road continuity, and spatial layouts)
-    resized_global = resize_image(image, config.image_size).astype(np.float32) / 255.0
+    resized_global = resize_image(image, config.tile_size).astype(np.float32) / 255.0
     pred_global = _predict_single_frame(model, resized_global)
     pred_global_up = cv2.resize(pred_global, (original_width, original_height), interpolation=cv2.INTER_LINEAR)
 
@@ -221,7 +221,12 @@ def extract_roads(
     image = read_rgb(image_path)
     progress_path = output_dir / "progress.txt"
     if weights_path:
-        raw_mask = predict_mask_with_model(image, weights_path, config, progress_file_path=str(progress_path))
+        model_mask = predict_mask_with_model(image, weights_path, config, progress_file_path=str(progress_path))
+        if getattr(config, "use_classical_ensemble", True):
+            classical_mask = classical_road_candidate_mask(image)
+            raw_mask = cv2.bitwise_or(model_mask.astype(np.uint8), classical_mask.astype(np.uint8))
+        else:
+            raw_mask = model_mask
     else:
         raw_mask = classical_road_candidate_mask(image)
 

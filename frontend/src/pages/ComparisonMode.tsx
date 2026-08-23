@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { 
   Layers, 
   ArrowRight, 
-  HelpCircle,
   Eye,
   Sliders,
   Calendar,
@@ -18,6 +17,7 @@ import {
 } from 'lucide-react';
 import { apiService } from '../services/api';
 import { ExtractionConfig } from '../types';
+import { useProject } from '../context/ProjectContext';
 
 const DEFAULT_CONFIG: ExtractionConfig = {
   threshold: 0.30,
@@ -29,21 +29,26 @@ const DEFAULT_CONFIG: ExtractionConfig = {
 };
 
 export default function ComparisonMode() {
+  const { activeProject, addImagesToActiveProject, refreshActiveProject } = useProject();
+
   // Config & Metadata states
   const [name, setName] = useState('Temporal Road Network Comparison');
   const [studyArea, setStudyArea] = useState('Regional Area');
   const [config, setConfig] = useState<ExtractionConfig>(DEFAULT_CONFIG);
   const [showAdvanced, setShowAdvanced] = useState(false);
 
-  // Epoch A (Before)
+  // Epoch A (Before) - from project
+  const [imageIdA, setImageIdA] = useState('');
   const [fileA, setFileA] = useState<File | null>(null);
   const [jobIdA, setJobIdA] = useState('');
-  const [yearA, setYearA] = useState('2016');
+  const [yearA, setYearA] = useState('2020');
 
-  // Epoch B (After)
+  // Epoch B (After) - from project OR upload
+  const [modeB, setModeB] = useState<'project' | 'upload'>('project');
+  const [imageIdB, setImageIdB] = useState('');
   const [fileB, setFileB] = useState<File | null>(null);
   const [jobIdB, setJobIdB] = useState('');
-  const [yearB, setYearB] = useState('2026');
+  const [yearB, setYearB] = useState(() => new Date().getFullYear().toString());
 
   // Available completed runs from sessionStorage
   const [availableRuns, setAvailableRuns] = useState<{ id: string; name: string; year: string }[]>([]);
@@ -193,11 +198,34 @@ export default function ComparisonMode() {
     setUnchangedGeojson(null);
 
     try {
+      let activeJobA = jobIdA;
+      let activeJobB = jobIdB;
+
+      // Auto-analyze Image A if selected from project and not yet analyzed
+      if (!activeJobA && imageIdA && activeProject) {
+        const resA = await apiService.analyzeProjectImages(activeProject.id, [imageIdA], config);
+        if (resA.results && resA.results.length > 0) {
+          activeJobA = resA.results[0].job_id;
+          setJobIdA(activeJobA);
+          await refreshActiveProject();
+        }
+      }
+
+      // Auto-analyze Image B if selected from project and not yet analyzed
+      if (modeB === 'project' && !activeJobB && imageIdB && activeProject) {
+        const resB = await apiService.analyzeProjectImages(activeProject.id, [imageIdB], config);
+        if (resB.results && resB.results.length > 0) {
+          activeJobB = resB.results[0].job_id;
+          setJobIdB(activeJobB);
+          await refreshActiveProject();
+        }
+      }
+
       const data = await apiService.runComparison(
-        fileA,
-        fileB,
-        jobIdA,
-        jobIdB,
+        activeJobA ? null : fileA,
+        modeB === 'upload' ? fileB : (activeJobB ? null : fileB),
+        activeJobA,
+        activeJobB,
         yearA,
         yearB,
         name,
@@ -308,69 +336,35 @@ export default function ComparisonMode() {
             />
           </div>
 
-          {/* Epoch A Configuration */}
+          {/* Epoch A Configuration (Before/Baseline) */}
           <div className="space-y-2.5 border-t border-gray-800/60 pt-3">
-            <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">2. Epoch A (Before/Baseline)</label>
+            <label className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider font-mono flex items-center justify-between">
+              <span>2. Epoch A (Baseline)</span>
+              <span className="text-gray-500 text-[9px]">Project Image</span>
+            </label>
             <div className="space-y-1">
               <select
-                value={jobIdA}
+                value={imageIdA}
                 onChange={(e) => {
-                  setJobIdA(e.target.value);
-                  if (e.target.value) {
-                    setFileA(null);
-                    const match = availableRuns.find(r => r.id === e.target.value);
-                    if (match) setYearA(match.year);
+                  setImageIdA(e.target.value);
+                  const match = activeProject?.images.find(img => img.id === e.target.value);
+                  if (match && match.analysis_job_id) {
+                    setJobIdA(match.analysis_job_id);
+                  } else {
+                    setJobIdA('');
                   }
                 }}
-                className="w-full bg-gray-900 border border-[#1f242c] rounded p-1.5 text-xs text-white outline-none"
+                className="w-full bg-gray-900 border border-[#1f242c] rounded p-2 text-xs text-white outline-none focus:border-emerald-500/50"
               >
-                <option value="">-- Upload New Image --</option>
-                {availableRuns.map(run => (
-                  <option key={run.id} value={run.id}>{run.name}</option>
+                <option value="">-- Select Project Baseline Image --</option>
+                {activeProject?.images.map(img => (
+                  <option key={img.id} value={img.id}>
+                    {img.name} {img.has_analysis ? '(Ready)' : ''}
+                  </option>
                 ))}
               </select>
             </div>
             
-            {!jobIdA && (
-              <div className="relative">
-                <label 
-                  onDragOver={handleDragOver}
-                  onDrop={handleDropA}
-                  className={`flex flex-col items-center justify-center border border-dashed rounded-lg p-3 bg-gray-900/35 cursor-pointer text-center transition-colors ${
-                    fileA ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-[#1f242c] hover:border-emerald-500/30'
-                  }`}
-                >
-                  <Upload className="h-4 w-4 text-gray-500 mb-1" />
-                  <span className="text-[10px] text-gray-300 font-medium truncate max-w-[200px]">
-                    {fileA ? fileA.name : 'Select or drop Image A'}
-                  </span>
-                  <input 
-                    type="file" 
-                    accept=".tif,.tiff,.jpg,.jpeg,.png"
-                    onChange={(e) => {
-                      if (e.target.files && e.target.files[0]) {
-                        setFileA(e.target.files[0]);
-                        setJobIdA('');
-                      }
-                    }}
-                    className="hidden"
-                  />
-                </label>
-                {fileA && (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setFileA(null);
-                    }}
-                    className="absolute top-1.5 right-1.5 p-1 text-gray-500 hover:text-red-400 bg-gray-900/80 rounded-full cursor-pointer"
-                    title="Remove Image A"
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                )}
-              </div>
-            )}
             <input 
               type="text" 
               value={yearA}
@@ -380,30 +374,63 @@ export default function ComparisonMode() {
             />
           </div>
 
-          {/* Epoch B Configuration */}
+          {/* Epoch B Configuration (After/Current) */}
           <div className="space-y-2.5 border-t border-gray-800/60 pt-3">
-            <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">3. Epoch B (After/Current)</label>
-            <div className="space-y-1">
-              <select
-                value={jobIdB}
-                onChange={(e) => {
-                  setJobIdB(e.target.value);
-                  if (e.target.value) {
+            <div className="flex items-center justify-between">
+              <label className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider font-mono">
+                3. Epoch B (Current)
+              </label>
+              <div className="flex gap-1 bg-gray-900 p-0.5 rounded border border-[#1f242c] text-[9px] font-mono">
+                <button
+                  onClick={() => {
+                    setModeB('project');
                     setFileB(null);
-                    const match = availableRuns.find(r => r.id === e.target.value);
-                    if (match) setYearB(match.year);
-                  }
-                }}
-                className="w-full bg-gray-900 border border-[#1f242c] rounded p-1.5 text-xs text-white outline-none"
-              >
-                <option value="">-- Upload New Image --</option>
-                {availableRuns.map(run => (
-                  <option key={run.id} value={run.id}>{run.name}</option>
-                ))}
-              </select>
+                  }}
+                  className={`px-2 py-0.5 rounded cursor-pointer ${
+                    modeB === 'project' ? 'bg-emerald-500/20 text-emerald-300 font-bold' : 'text-gray-400 hover:text-white'
+                  }`}
+                >
+                  Project
+                </button>
+                <button
+                  onClick={() => {
+                    setModeB('upload');
+                    setImageIdB('');
+                    setJobIdB('');
+                  }}
+                  className={`px-2 py-0.5 rounded cursor-pointer ${
+                    modeB === 'upload' ? 'bg-emerald-500/20 text-emerald-300 font-bold' : 'text-gray-400 hover:text-white'
+                  }`}
+                >
+                  + Upload
+                </button>
+              </div>
             </div>
-            
-            {!jobIdB && (
+
+            {modeB === 'project' ? (
+              <div className="space-y-1">
+                <select
+                  value={imageIdB}
+                  onChange={(e) => {
+                    setImageIdB(e.target.value);
+                    const match = activeProject?.images.find(img => img.id === e.target.value);
+                    if (match && match.analysis_job_id) {
+                      setJobIdB(match.analysis_job_id);
+                    } else {
+                      setJobIdB('');
+                    }
+                  }}
+                  className="w-full bg-gray-900 border border-[#1f242c] rounded p-2 text-xs text-white outline-none focus:border-emerald-500/50"
+                >
+                  <option value="">-- Select Project Comparison Image --</option>
+                  {activeProject?.images.map(img => (
+                    <option key={img.id} value={img.id}>
+                      {img.name} {img.has_analysis ? '(Ready)' : ''}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : (
               <div className="relative">
                 <label 
                   onDragOver={handleDragOver}
@@ -443,6 +470,7 @@ export default function ComparisonMode() {
                 )}
               </div>
             )}
+
             <input 
               type="text" 
               value={yearB}
@@ -452,78 +480,6 @@ export default function ComparisonMode() {
             />
           </div>
 
-          {/* Model parameters weights */}
-          <div className="space-y-3 border-t border-gray-800/60 pt-3">
-            <div className="flex justify-between items-center">
-              <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">4. Parameter Weights</label>
-              <button 
-                onClick={() => setShowAdvanced(!showAdvanced)} 
-                className="text-[10px] text-emerald-400 hover:text-emerald-300 underline font-mono"
-              >
-                {showAdvanced ? 'Collapse' : 'Advanced'}
-              </button>
-            </div>
-
-            {showAdvanced && (
-              <div className="space-y-3 text-xs font-mono">
-                <div className="space-y-1">
-                  <div className="flex justify-between text-gray-400">
-                    <span>Confidence Thresh:</span>
-                    <span className="text-emerald-400">{config.threshold}</span>
-                  </div>
-                  <input 
-                    type="range" 
-                    min="0.10" 
-                    max="0.90" 
-                    step="0.05"
-                    value={config.threshold}
-                    onChange={(e) => setConfig({ ...config, threshold: parseFloat(e.target.value) })}
-                    className="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <div className="flex justify-between text-gray-400">
-                    <span>Closing Radius (px):</span>
-                    <span className="text-white">{config.closingRadius}</span>
-                  </div>
-                  <input 
-                    type="range" 
-                    min="1" 
-                    max="15" 
-                    value={config.closingRadius}
-                    onChange={(e) => setConfig({ ...config, closingRadius: parseInt(e.target.value) })}
-                    className="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <div className="flex justify-between text-gray-400">
-                    <span>Min Object Size (px):</span>
-                    <span className="text-white">{config.minObjectSize}</span>
-                  </div>
-                  <input 
-                    type="range" 
-                    min="8" 
-                    max="128" 
-                    value={config.minObjectSize}
-                    onChange={(e) => setConfig({ ...config, minObjectSize: parseInt(e.target.value) })}
-                    className="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between border-t border-gray-800/40 pt-2 text-gray-400">
-                  <span>Use AI U-Net Model:</span>
-                  <input 
-                    type="checkbox" 
-                    checked={config.useModel}
-                    onChange={(e) => setConfig({ ...config, useModel: e.target.checked })}
-                    className="h-3.5 w-3.5 cursor-pointer accent-emerald-500"
-                  />
-                </div>
-              </div>
-            )}
-          </div>
 
           {/* Trigger button */}
           <button
@@ -548,46 +504,10 @@ export default function ComparisonMode() {
             )}
           </button>
 
-          {/* Dynamic Change Statistics card */}
-          {comparisonResult && (
-            <div className="space-y-2.5 border-t border-gray-800/60 pt-3">
-              <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">Change Statistics</label>
-              <div className="border border-[#1f242c] rounded bg-gray-900/40 p-4 space-y-3 text-xs font-mono">
-                <div className="flex justify-between items-center text-gray-400">
-                  <span>Total Added Roads:</span>
-                  <span className="text-emerald-400 font-bold">+{comparisonResult.addedLengthKm} km</span>
-                </div>
-                <div className="flex justify-between items-center text-gray-400">
-                  <span>Removed/Abandoned:</span>
-                  <span className="text-red-400 font-bold">-{comparisonResult.removedLengthKm} km</span>
-                </div>
-                <div className="flex justify-between items-center text-gray-400">
-                  <span>Δ Total Length:</span>
-                  <span className={`font-bold ${comparisonResult.deltaLengthKm >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
-                    {comparisonResult.deltaLengthKm >= 0 ? '+' : ''}{comparisonResult.deltaLengthKm} km
-                  </span>
-                </div>
-                <div className="flex justify-between items-center text-gray-400">
-                  <span>Δ Connectivity:</span>
-                  <span className={`font-bold ${comparisonResult.deltaConnectivity >= 0 ? 'text-cyan-400' : 'text-red-400'}`}>
-                    {comparisonResult.deltaConnectivity >= 0 ? '+' : ''}{comparisonResult.deltaConnectivity}%
-                  </span>
-                </div>
-                <div className="flex justify-between items-center text-gray-400">
-                  <span>Δ Junction Nodes:</span>
-                  <span className={`font-bold ${comparisonResult.deltaJunctions >= 0 ? 'text-white' : 'text-red-400'}`}>
-                    {comparisonResult.deltaJunctions >= 0 ? '+' : ''}{comparisonResult.deltaJunctions}
-                  </span>
-                </div>
-              </div>
-            </div>
-          )}
+
         </div>
 
-        <div className="p-4 border-t border-[#1f242c] bg-gray-900/10 text-[10px] text-gray-500 rounded flex gap-2">
-          <HelpCircle className="h-4 w-4 shrink-0 text-emerald-400" />
-          <span>Spatial diff compares geodetic centerline paths between Epoch A and B.</span>
-        </div>
+
       </div>
 
       {/* Center canvas content */}
@@ -963,17 +883,7 @@ export default function ComparisonMode() {
                 )}
               </div>
 
-              {/* Status Metadata Bar */}
-              <div className="h-8 border-t border-[#1f242c] bg-[#0b0f14] flex justify-between items-center px-4 text-[10px] font-mono text-gray-500 shrink-0">
-                <div>CURSOR: {cursorCoords.lat}, {cursorCoords.lng} (x: {cursorCoords.x}px, y: {cursorCoords.y}px)</div>
-                <div className="flex gap-4">
-                  <span className="uppercase text-emerald-400">MODE: {viewMode}</span>
-                  <span>·</span>
-                  <span>COMPARE ID: {comparisonResult.projectId}</span>
-                  <span>·</span>
-                  <span>ZOOM: {Math.round(zoom * 100)}%</span>
-                </div>
-              </div>
+
             </>
           )}
         </div>
