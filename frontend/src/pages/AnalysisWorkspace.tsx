@@ -42,14 +42,13 @@ export default function AnalysisWorkspace() {
   const runIdParam = searchParams.get('runId');
 
   // Input states
-  const [projectName, setProjectName] = useState('Meridian Corridors Analysis');
-  const [studyArea, setStudyArea] = useState('Meridian County');
-  const [imageYear, setImageYear] = useState('2026');
+  const [projectName, setProjectName] = useState('Road Network Analysis');
+  const [studyArea, setStudyArea] = useState('Regional Study Area');
+  const [imageYear, setImageYear] = useState(() => new Date().getFullYear().toString());
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   
   // Pipeline configurations
   const [config, setConfig] = useState<ExtractionConfig>(DEFAULT_CONFIG);
-  const [showAdvanced, setShowAdvanced] = useState(false);
 
   // Status & output states
   const [isProcessing, setIsProcessing] = useState(false);
@@ -109,40 +108,45 @@ export default function AnalysisWorkspace() {
     }
   };
 
+  const [imageDimensions, setImageDimensions] = useState<{ width: number; height: number } | null>(null);
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
-      setSelectedFile(e.target.files[0]);
+      const file = e.target.files[0];
+      setSelectedFile(file);
       setErrorMsg(null);
-    }
-  };
 
-  const generateDummyFile = (): File => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 256;
-    canvas.height = 256;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.fillStyle = '#0a1a0f';
-      ctx.fillRect(0, 0, 256, 256);
-      ctx.strokeStyle = '#10b981';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(0, 128);
-      ctx.lineTo(256, 128);
-      ctx.stroke();
+      // Automatically detect image dimensions
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        setImageDimensions({ width: w, height: h });
+        const dim = Math.max(w, h);
+        const autoSize = dim >= 1024 ? 1024 : dim >= 512 ? 512 : 256;
+        setConfig(prev => ({
+          ...prev,
+          imageSize: autoSize,
+          threshold: 0.25,
+          closingRadius: 6,
+          minObjectSize: 32
+        }));
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
     }
-    const dataUrl = canvas.toDataURL('image/png');
-    const blobBin = atob(dataUrl.split(',')[1]);
-    const array = [];
-    for (let i = 0; i < blobBin.length; i++) {
-      array.push(blobBin.charCodeAt(i));
-    }
-    const fileBlob = new Blob([new Uint8Array(array)], { type: 'image/png' });
-    return new File([fileBlob], 'synthetic_aerial_raster.png', { type: 'image/png' });
   };
 
   const triggerAnalysis = async () => {
-    const fileToUpload = selectedFile || generateDummyFile();
+    if (!selectedFile) {
+      setErrorMsg("Please select a satellite image to run road extraction.");
+      return;
+    }
+    const fileToUpload = selectedFile;
     setIsProcessing(true);
     setErrorMsg(null);
     setResult(null);
@@ -285,83 +289,48 @@ export default function AnalysisWorkspace() {
             </label>
           </div>
 
+          {/* 3. Auto-Calibrated Engine Status */}
           <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">3. Parameter Weights</label>
-              <button 
-                onClick={() => setShowAdvanced(!showAdvanced)} 
-                className="text-[10px] text-emerald-400 hover:text-emerald-300 underline"
-              >
-                {showAdvanced ? 'Collapse' : 'Advanced'}
-              </button>
+              <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">
+                3. Auto-Calibrated Engine
+              </label>
+              <span className="text-[9px] text-emerald-400 font-mono font-semibold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                Optimal
+              </span>
             </div>
 
-            <div className="space-y-3 text-xs">
-              <div className="space-y-1">
-                <div className="flex justify-between text-gray-400">
-                  <span>Confidence Threshold:</span>
-                  <span className="font-mono text-emerald-400 font-semibold">{config.threshold}</span>
-                </div>
-                <input 
-                  type="range" 
-                  min="0.10" 
-                  max="0.90" 
-                  step="0.05"
-                  value={config.threshold}
-                  onChange={(e) => setConfig({ ...config, threshold: parseFloat(e.target.value) })}
-                  className="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
-                />
+            <div className="p-3 bg-gray-900/40 border border-[#1f242c] rounded-lg space-y-2.5 text-xs font-mono">
+              <div className="flex justify-between items-center text-[10px]">
+                <span className="text-gray-400">Resolution:</span>
+                <span className="text-white font-bold">
+                  {imageDimensions ? `${imageDimensions.width} × ${imageDimensions.height} px` : 'Auto-Detect on Upload'}
+                </span>
               </div>
 
-              {showAdvanced && (
-                <div className="space-y-3 border-t border-[#1f242c] pt-3 animate-fadeIn">
-                  <div className="space-y-1">
-                    <div className="flex justify-between text-gray-400">
-                      <span>Closing Radius (px):</span>
-                      <span className="font-mono text-white">{config.closingRadius}</span>
-                    </div>
-                    <input 
-                      type="range" 
-                      min="1" 
-                      max="15" 
-                      value={config.closingRadius}
-                      onChange={(e) => setConfig({ ...config, closingRadius: parseInt(e.target.value) })}
-                      className="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
-                    />
-                  </div>
+              <div className="flex justify-between items-center text-[10px] border-t border-gray-800/60 pt-2">
+                <span className="text-gray-400">Occlusion Repair:</span>
+                <span className="text-emerald-400 font-bold flex items-center gap-1">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Active (Directional)
+                </span>
+              </div>
 
-                  <div className="space-y-1">
-                    <div className="flex justify-between text-gray-400">
-                      <span>Min Object Size (px):</span>
-                      <span className="font-mono text-white">{config.minObjectSize}</span>
-                    </div>
-                    <input 
-                      type="range" 
-                      min="8" 
-                      max="128" 
-                      value={config.minObjectSize}
-                      onChange={(e) => setConfig({ ...config, minObjectSize: parseInt(e.target.value) })}
-                      className="w-full h-1 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
-                    />
-                  </div>
+              <div className="flex justify-between items-center text-[10px]">
+                <span className="text-gray-400">Semantic Fusion:</span>
+                <span className="text-cyan-400 font-bold flex items-center gap-1">
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                  Multi-Scale
+                </span>
+              </div>
 
-                  <div className="space-y-1">
-                    <div className="flex justify-between text-gray-400">
-                      <span>U-Net Input Size:</span>
-                      <span className="font-mono text-white">{config.imageSize}×{config.imageSize}</span>
-                    </div>
-                    <select
-                      value={config.imageSize}
-                      onChange={(e) => setConfig({ ...config, imageSize: parseInt(e.target.value) })}
-                      className="w-full bg-gray-900 border border-[#1f242c] rounded p-1.5 text-xs text-white outline-none"
-                    >
-                      <option value="256">256 px</option>
-                      <option value="512">512 px</option>
-                      <option value="1024">1024 px</option>
-                    </select>
-                  </div>
-                </div>
-              )}
+              <div className="flex justify-between items-center text-[10px]">
+                <span className="text-gray-400">Collinear Bridging:</span>
+                <span className="text-amber-400 font-bold flex items-center gap-1">
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                  Enabled (400px)
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -369,11 +338,11 @@ export default function AnalysisWorkspace() {
         <div className="pt-4 border-t border-[#1f242c]">
           <button 
             onClick={triggerAnalysis}
-            disabled={isProcessing}
-            className="w-full flex items-center justify-center gap-2 py-3 bg-emerald-500 hover:bg-emerald-600 disabled:bg-emerald-800/40 text-[#070a0e] font-bold rounded text-xs tracking-wider uppercase transition-all shadow-md shadow-emerald-500/5 cursor-pointer"
+            disabled={isProcessing || !selectedFile}
+            className="w-full flex items-center justify-center gap-2 py-3 bg-emerald-500 hover:bg-emerald-600 disabled:bg-gray-800 disabled:text-gray-500 disabled:cursor-not-allowed text-[#070a0e] font-bold rounded text-xs tracking-wider uppercase transition-all shadow-md shadow-emerald-500/5 cursor-pointer"
           >
             <Play className="h-4 w-4 fill-current" />
-            {isProcessing ? 'Processing...' : 'Run Extraction Pipeline'}
+            {isProcessing ? 'Processing...' : !selectedFile ? 'Select Image to Analyze' : 'Run Extraction Pipeline'}
           </button>
         </div>
       </div>

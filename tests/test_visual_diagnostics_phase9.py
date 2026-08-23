@@ -43,9 +43,8 @@ def test_required_visual_diagnostics_are_readable() -> None:
     topology = build_topology(geometry)
     _prepare_graph_exports(topology, geometry)
 
-    writable_test_root = Path(
-        r"C:\Users\MEDHA SINGH\.codex\visualizations\2026\08\20\01a01f10-da08-7622-ba65-cc75ef7bed36"
-    )
+    import tempfile
+    writable_test_root = Path(tempfile.gettempdir()) / "codex_visualizations_phase9"
     writable_test_root.mkdir(parents=True, exist_ok=True)
     output = writable_test_root / "phase9_diagnostic_outputs"
     output.mkdir(parents=True, exist_ok=True)

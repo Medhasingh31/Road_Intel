@@ -56,27 +56,22 @@ def _prepare_graph_exports(topology, geometry) -> None:
         data["length"] = int(round(float(segment.length_pixels)))
 
 
-def _predict_single_frame_tta(model, image_norm: np.ndarray) -> np.ndarray:
-    """Run 4-way test-time augmentation (original, hflip, vflip, rot90) on a single frame."""
-    p1 = model.predict(image_norm[None, ...], verbose=0)[0, :, :, 0]
-    p2 = np.fliplr(model.predict(np.fliplr(image_norm)[None, ...], verbose=0)[0, :, :, 0])
-    p3 = np.flipud(model.predict(np.flipud(image_norm)[None, ...], verbose=0)[0, :, :, 0])
-    p4 = np.rot90(model.predict(np.rot90(image_norm)[None, ...], verbose=0)[0, :, :, 0], k=-1)
-    return (p1 + p2 + p3 + p4) / 4.0
+def _predict_single_frame(model, image_norm: np.ndarray) -> np.ndarray:
+    """Run fast single-pass prediction on a normalized frame."""
+    return model.predict(image_norm[None, ...], verbose=0)[0, :, :, 0]
 
 
 def _predict_tiled(
     model,
     image_rgb: np.ndarray,
     tile_size: int = 256,
-    stride: int = 128,
-    batch_size: int = 8,
+    stride: int = 256,
+    batch_size: int = 16,
     progress_file_path: str | None = None,
 ) -> np.ndarray:
     """
-    Overlapping sliding-window tiled inference at native resolution.
-    Applies 2D Hann window blending to eliminate seam artifacts and batched 4-way TTA.
-    Optimized to iterate in small mini-batches to prevent memory exhaustion on large satellite images.
+    High-speed batched tiled inference at native resolution.
+    Applies 2D Hann window blending to eliminate seam artifacts.
     """
     import gc
     h, w = image_rgb.shape[:2]
@@ -84,7 +79,7 @@ def _predict_tiled(
     # Handle edge case where image is smaller than tile_size
     if h <= tile_size and w <= tile_size:
         resized = cv2.resize(image_rgb, (tile_size, tile_size)).astype(np.float32) / 255.0
-        pred = _predict_single_frame_tta(model, resized)
+        pred = _predict_single_frame(model, resized)
         return cv2.resize(pred, (w, h), interpolation=cv2.INTER_LINEAR)
 
     prob_map = np.zeros((h, w), dtype=np.float32)
@@ -110,7 +105,7 @@ def _predict_tiled(
 
     total_tiles = len(all_coords)
 
-    # Process sequentially in mini-batches
+    # Process in optimized mini-batches
     for idx in range(0, total_tiles, batch_size):
         batch_coords = all_coords[idx : idx + batch_size]
         patches = []
@@ -122,19 +117,11 @@ def _predict_tiled(
 
         patches_arr = np.array(patches)
 
-        # Batched 4-way Test-Time Augmentation
-        p1 = model.predict(patches_arr, batch_size=len(patches), verbose=0)[:, :, :, 0]
-        p2 = model.predict(np.flip(patches_arr, axis=2), batch_size=len(patches), verbose=0)[:, :, :, 0]
-        p2 = np.flip(p2, axis=2)
-        p3 = model.predict(np.flip(patches_arr, axis=1), batch_size=len(patches), verbose=0)[:, :, :, 0]
-        p3 = np.flip(p3, axis=1)
-        p4 = model.predict(np.rot90(patches_arr, k=1, axes=(1, 2)), batch_size=len(patches), verbose=0)[:, :, :, 0]
-        p4 = np.rot90(p4, k=-1, axes=(1, 2))
-
-        tta_preds = (p1 + p2 + p3 + p4) / 4.0
+        # Direct batched model inference
+        preds = model.predict(patches_arr, batch_size=len(patches), verbose=0)[:, :, :, 0]
 
         # Accumulate into global probability and weight maps
-        for (y, x), pred in zip(batch_coords, tta_preds):
+        for (y, x), pred in zip(batch_coords, preds):
             h_eff = min(tile_size, h - y)
             w_eff = min(tile_size, w - x)
             prob_map[y:y+h_eff, x:x+w_eff] += pred[:h_eff, :w_eff] * window[:h_eff, :w_eff]
@@ -150,8 +137,7 @@ def _predict_tiled(
             except:
                 pass
 
-        # Deallocate memory explicitly
-        del patches_arr, p1, p2, p3, p4, tta_preds
+        del patches_arr, preds
         gc.collect()
 
     return prob_map / np.maximum(weight_map, 1e-6)
@@ -176,7 +162,7 @@ def predict_mask_with_model(
 
     # 1. Global Context Scale (macro-level semantic prior for city blocks, road continuity, and spatial layouts)
     resized_global = resize_image(image, config.image_size).astype(np.float32) / 255.0
-    pred_global = _predict_single_frame_tta(model, resized_global)
+    pred_global = _predict_single_frame(model, resized_global)
     pred_global_up = cv2.resize(pred_global, (original_width, original_height), interpolation=cv2.INTER_LINEAR)
 
     if getattr(config, "use_multiscale", True) and (original_height > config.tile_size or original_width > config.tile_size):

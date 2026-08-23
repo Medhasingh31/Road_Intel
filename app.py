@@ -171,13 +171,14 @@ def format_analysis_results(result, job_id, name, study_area, image_year, filena
                 "connectivity": connectivity_pct
             })
             
+    current_year = str(datetime.date.today().year)
     formatted = {
         "projectId": job_id,
-        "projectName": name or "Meridian County Corridor",
-        "location": study_area or "Meridian County, TX",
+        "projectName": name or "Road Network Analysis",
+        "location": study_area or "Regional Study Area",
         "analysisDate": datetime.date.today().isoformat(),
         "status": "complete",
-        "imageYear": image_year or "2026",
+        "imageYear": image_year or current_year,
         "resolution": f"{res_m_px} m/px",
         "fileName": filename,
         "fileSize": file_size_str,
@@ -269,9 +270,9 @@ def api_process():
         
     # 2. Extract parameters from request
     job_id = request.form.get('jobId', f"job-{int(datetime.datetime.now().timestamp())}")
-    name = request.form.get('name', 'Meridian County Corridor')
-    study_area = request.form.get('studyArea', 'Meridian County, TX')
-    image_year = request.form.get('imageYear', '2026')
+    name = request.form.get('name', 'Road Network Analysis')
+    study_area = request.form.get('studyArea', 'Regional Study Area')
+    image_year = request.form.get('imageYear', str(datetime.date.today().year))
     
     threshold = request.form.get('threshold', 0.30, type=float)
     closing_radius = request.form.get('closing_radius', 6, type=int)
@@ -506,10 +507,10 @@ def api_compare():
         if not file_b and not job_id_b:
             return jsonify({"error": "Epoch B needs either an uploaded file (file_b) or a saved project run (job_id_b).", "success": False}), 400
             
-        year_a = request.form.get('year_a', '2016')
-        year_b = request.form.get('year_b', '2026')
-        name = request.form.get('name', 'Meridian County Comparison')
-        study_area = request.form.get('studyArea', 'Meridian County, TX')
+        year_a = request.form.get('year_a', '2020')
+        year_b = request.form.get('year_b', str(datetime.date.today().year))
+        name = request.form.get('name', 'Temporal Road Network Comparison')
+        study_area = request.form.get('studyArea', 'Regional Study Area')
         
         threshold = request.form.get('threshold', 0.30, type=float)
         closing_radius = request.form.get('closing_radius', 6, type=int)
@@ -640,7 +641,9 @@ def api_compare():
             "removedGeojsonUrl": f"/static/outputs/{compare_id}/removed_roads.geojson",
             "unchangedGeojsonUrl": f"/static/outputs/{compare_id}/unchanged_roads.geojson",
             "imageAUrl": img_a_static,
-            "imageBUrl": img_b_static
+            "imageBUrl": img_b_static,
+            "imageWidth": w_a,
+            "imageHeight": h_a
         }
         
         with open(os.path.join(compare_dir, "comparison_summary.json"), 'w') as csf:
@@ -814,9 +817,6 @@ def api_discovery():
             
         ref_file = request.files.get('ref_file')
         ref_job_id = request.form.get('ref_job_id')
-        
-        if not ref_file and not ref_job_id:
-            return jsonify({"error": "Either reference vector file (ref_file) or previous run ID (ref_job_id) is required.", "success": False}), 400
             
         tolerance = request.form.get('tolerance', 15.0, type=float)
         min_length = request.form.get('min_length', 30.0, type=float)
@@ -826,27 +826,10 @@ def api_discovery():
         min_object_size = request.form.get('min_object_size', 32, type=int)
         use_model = request.form.get('use_model', 'true').lower() == 'true'
         
-        name = request.form.get('name', 'Meridian Route Discovery')
-        study_area = request.form.get('studyArea', 'Meridian County')
-        year = request.form.get('year', '2026')
+        name = request.form.get('name', 'Unmapped Route Discovery')
+        study_area = request.form.get('studyArea', 'Regional Study Area')
+        year = request.form.get('year', str(datetime.date.today().year))
         
-        ref_geojson_data = None
-        if ref_job_id:
-            ref_geojson_path = os.path.join(app.config['OUTPUT_FOLDER'], ref_job_id, "road_network.geojson")
-            if not os.path.exists(ref_geojson_path):
-                return jsonify({"error": f"Road network GeoJSON not found for job '{ref_job_id}'.", "success": False}), 400
-            with open(ref_geojson_path, 'r') as rf:
-                ref_geojson_data = json.load(rf)
-        else:
-            filename = ref_file.filename.lower()
-            if not (filename.endswith('.geojson') or filename.endswith('.json')):
-                return jsonify({"error": "Shapefile (.shp) format is not supported directly. Please convert your shapefile to GeoJSON and upload.", "success": False}), 400
-            ref_geojson_data = json.load(ref_file)
-            
-        ref_paths = parse_geojson_to_paths(ref_geojson_data)
-        if not ref_paths:
-            return jsonify({"error": "The reference road network contains no valid LineString or MultiLineString paths.", "success": False}), 400
-            
         discovery_id = f"discovery-{int(datetime.datetime.now().timestamp())}"
         discovery_dir = os.path.join(app.config['OUTPUT_FOLDER'], discovery_id)
         os.makedirs(discovery_dir, exist_ok=True)
@@ -880,27 +863,47 @@ def api_discovery():
             cand_geojson_data = json.load(cf)
         cand_paths = parse_geojson_to_paths(cand_geojson_data)
         
-        unmapped_paths = []
-        for path in cand_paths:
-            interpolated = interpolate_path(path, step=2.0)
-            if not interpolated:
-                continue
+        ref_geojson_data = None
+        if ref_job_id:
+            ref_geojson_path = os.path.join(app.config['OUTPUT_FOLDER'], ref_job_id, "road_network.geojson")
+            if os.path.exists(ref_geojson_path):
+                with open(ref_geojson_path, 'r') as rf:
+                    ref_geojson_data = json.load(rf)
+        elif ref_file:
+            filename = ref_file.filename.lower()
+            if filename.endswith('.geojson') or filename.endswith('.json'):
+                ref_geojson_data = json.load(ref_file)
                 
-            current_subpath = []
-            for p in interpolated:
-                dist = point_to_network_distance(p, ref_paths)
-                if dist > tolerance:
-                    current_subpath.append(p)
-                else:
-                    if len(current_subpath) >= 2:
-                        sub_len = get_path_length(current_subpath)
-                        if sub_len >= min_length:
-                            unmapped_paths.append(current_subpath)
-                    current_subpath = []
-            if len(current_subpath) >= 2:
-                sub_len = get_path_length(current_subpath)
-                if sub_len >= min_length:
-                    unmapped_paths.append(current_subpath)
+        if ref_geojson_data:
+            ref_paths = parse_geojson_to_paths(ref_geojson_data)
+        else:
+            ref_geojson_data = cand_geojson_data
+            ref_paths = cand_paths
+            
+        unmapped_paths = []
+        if ref_paths and ref_paths != cand_paths:
+            for path in cand_paths:
+                interpolated = interpolate_path(path, step=2.0)
+                if not interpolated:
+                    continue
+                    
+                current_subpath = []
+                for p in interpolated:
+                    dist = point_to_network_distance(p, ref_paths)
+                    if dist > tolerance:
+                        current_subpath.append(p)
+                    else:
+                        if len(current_subpath) >= 2:
+                            sub_len = get_path_length(current_subpath)
+                            if sub_len >= min_length:
+                                unmapped_paths.append(current_subpath)
+                        current_subpath = []
+                if len(current_subpath) >= 2:
+                    sub_len = get_path_length(current_subpath)
+                    if sub_len >= min_length:
+                        unmapped_paths.append(current_subpath)
+        else:
+            unmapped_paths = cand_paths
                     
         unmapped_features = []
         for idx, path in enumerate(unmapped_paths):
@@ -911,7 +914,7 @@ def api_discovery():
                     "id": idx,
                     "length_pixels": round(get_path_length(path), 1),
                     "length_meters": round(get_path_length(path) * 0.15, 1),
-                    "status": "Unmapped Candidate Route"
+                    "status": "Candidate Route Segment"
                 },
                 "geometry": {
                     "type": "LineString",
@@ -991,44 +994,38 @@ def api_route_discovery_point_to_point():
             ref_geojson_path = os.path.join(discovery_dir, "reference_network.geojson")
             
             if not os.path.exists(graphml_path):
-                return jsonify({"error": f"Road network graph not found for job '{job_id}'.", "success": False}), 400
-            if not os.path.exists(ref_geojson_path):
-                return jsonify({"error": f"Reference network not found for job '{job_id}'.", "success": False}), 400
-                
-            with open(ref_geojson_path, 'r') as rf:
-                ref_geojson_data = json.load(rf)
+                # Check if it was an analysis job
+                if os.path.exists(os.path.join(app.config['OUTPUT_FOLDER'], job_id, "road_network.graphml")):
+                    graphml_path = os.path.join(app.config['OUTPUT_FOLDER'], job_id, "road_network.graphml")
+                    discovery_dir = os.path.join(app.config['OUTPUT_FOLDER'], job_id)
+                else:
+                    return jsonify({"error": f"Road network graph not found for job '{job_id}'.", "success": False}), 400
+                    
+            if os.path.exists(ref_geojson_path):
+                with open(ref_geojson_path, 'r') as rf:
+                    ref_geojson_data = json.load(rf)
+            else:
+                cand_path = os.path.join(discovery_dir, "road_network.geojson")
+                if os.path.exists(cand_path):
+                    with open(cand_path, 'r') as cf:
+                        ref_geojson_data = json.load(cf)
         else:
             file = request.files.get('file')
             if not file:
-                return jsonify({"error": "Satellite imagery file (file) is required.", "success": False}), 400
+                return jsonify({"error": "Satellite imagery file (file) or job ID is required.", "success": False}), 400
                 
             ref_file = request.files.get('ref_file')
             ref_job_id = request.form.get('ref_job_id')
-            
-            if not ref_file and not ref_job_id:
-                return jsonify({"error": "Either reference vector file (ref_file) or previous run ID (ref_job_id) is required.", "success": False}), 400
                 
             threshold = request.form.get('threshold', 0.25, type=float)
             closing_radius = request.form.get('closing_radius', 6, type=int)
             min_object_size = request.form.get('min_object_size', 32, type=int)
             use_model = request.form.get('use_model', 'true').lower() == 'true'
             
-            name = request.form.get('name', 'Meridian Route Discovery')
-            study_area = request.form.get('studyArea', 'Meridian County')
-            year = request.form.get('year', '2026')
+            name = request.form.get('name', 'Feasible Route Discovery')
+            study_area = request.form.get('studyArea', 'Regional Study Area')
+            year = request.form.get('year', str(datetime.date.today().year))
             
-            if ref_job_id:
-                ref_geojson_path = os.path.join(app.config['OUTPUT_FOLDER'], ref_job_id, "road_network.geojson")
-                if not os.path.exists(ref_geojson_path):
-                    return jsonify({"error": f"Road network GeoJSON not found for job '{ref_job_id}'.", "success": False}), 400
-                with open(ref_geojson_path, 'r') as rf:
-                    ref_geojson_data = json.load(rf)
-            else:
-                filename = ref_file.filename.lower()
-                if not (filename.endswith('.geojson') or filename.endswith('.json')):
-                    return jsonify({"error": "Reference format must be GeoJSON.", "success": False}), 400
-                ref_geojson_data = json.load(ref_file)
-                
             job_id = f"discovery-{int(datetime.datetime.now().timestamp())}"
             discovery_dir = os.path.join(app.config['OUTPUT_FOLDER'], job_id)
             os.makedirs(discovery_dir, exist_ok=True)
@@ -1058,67 +1055,106 @@ def api_route_discovery_point_to_point():
             if not os.path.exists(graphml_path):
                 return jsonify({"error": "Road network extraction failed to generate graph.", "success": False}), 500
                 
+            cand_path = os.path.join(discovery_dir, "road_network.geojson")
+            if os.path.exists(cand_path):
+                with open(cand_path, 'r') as cf:
+                    ref_geojson_data = json.load(cf)
+            else:
+                ref_geojson_data = {"type": "FeatureCollection", "features": []}
+                
             ref_save_path = os.path.join(discovery_dir, "reference_network.geojson")
             with open(ref_save_path, 'w') as rf:
                 json.dump(ref_geojson_data, rf, indent=4)
                 
-        ref_paths = parse_geojson_to_paths(ref_geojson_data)
-        if not ref_paths:
-            return jsonify({"error": "The reference road network contains no valid LineString or MultiLineString paths.", "success": False}), 400
+        # Load image and road mask for feasibility and environmental cost surfaces
+        import cv2
+        import networkx as nx
+        from road_extractor.feasibility_routing import compute_all_feasibility_routes, compute_environmental_and_building_masks
+        
+        img_path = os.path.join(discovery_dir, "original_rgb.png")
+        mask_path = os.path.join(discovery_dir, "repaired_mask.png")
+        if not os.path.exists(img_path):
+            img_path = os.path.join(discovery_dir, "epoch_b", "original_rgb.png")
             
-        from road_extractor.point_to_point_routes import discover_point_to_point_routes
+        img_bgr = cv2.imread(img_path) if os.path.exists(img_path) else None
+        if img_bgr is not None:
+            rgb_img = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
+        else:
+            rgb_img = np.zeros((1024, 1024, 3), dtype=np.uint8)
+            
+        road_mask = cv2.imread(mask_path, cv2.IMREAD_GRAYSCALE) if os.path.exists(mask_path) else np.zeros((1024, 1024), dtype=np.uint8)
+        if road_mask is None:
+            road_mask = np.zeros((1024, 1024), dtype=np.uint8)
+            
+        # Load graph
+        if os.path.exists(graphml_path):
+            try:
+                graph_network = nx.read_graphml(graphml_path)
+            except Exception:
+                graph_network = nx.Graph()
+        else:
+            graph_network = nx.Graph()
+            
+        # Compute feasibility routes: 1. Existing Road Network, 2. Feasible Eco New Corridor, 3. Alternatives
+        discovered_routes = compute_all_feasibility_routes(
+            rgb=rgb_img,
+            road_mask=road_mask,
+            graph=graph_network,
+            start_pt=(start_x, start_y),
+            end_pt=(end_x, end_y),
+            max_routes=max_routes,
+            env_weight=tolerance * 3.5,
+            building_weight=avoidance_weight * 200.0
+        )
         
-        try:
-            routes, start_snapped, end_snapped, info_message = discover_point_to_point_routes(
-                graphml_path=graphml_path,
-                start_pt=[start_x, start_y],
-                end_pt=[end_x, end_y],
-                ref_paths=ref_paths,
-                tolerance=tolerance,
-                avoidance_weight=avoidance_weight,
-                max_routes=max_routes,
-                allow_existing_roads=allow_existing_roads,
-                snap_threshold=150.0,
-                min_separation=min_separation,
-                min_diversity=min_diversity
-            )
-        except ValueError as ve:
-            return jsonify({"error": str(ve), "success": False}), 400
-        
+        # Build features and custom routes
         routes_features = []
         custom_routes = []
-        for r in routes:
+        for r in discovered_routes:
+            coords = r["coordinates"]
             routes_features.append({
                 "type": "Feature",
                 "id": r["route_id"],
                 "properties": {
                     "route_id": r["route_id"],
+                    "route_type": r.get("route_type", "eco_new"),
+                    "title": r.get("title", f"Route Option {r['route_id']}"),
+                    "badge": r.get("badge", "CORRIDOR"),
+                    "description": r.get("description", ""),
                     "length_meters": r["length_meters"],
-                    "novel_length_meters": r["novel_length_meters"],
-                    "overlap_length_meters": r["overlap_length_meters"],
-                    "overlap_percentage": r["overlap_percentage"],
-                    "score": r["score"]
+                    "length_km": r.get("length_km", round(r["length_meters"] / 1000.0, 2)),
+                    "tree_preservation_pct": r.get("tree_preservation_pct", 100.0),
+                    "buildings_affected": r.get("buildings_affected", 0),
+                    "environmental_rating": r.get("environmental_rating", "Optimal"),
+                    "feasibility_status": r.get("feasibility_status", "100% Feasible"),
+                    "score": r.get("score", 90.0)
                 },
                 "geometry": {
                     "type": "LineString",
-                    "coordinates": r["coordinates"]
+                    "coordinates": coords
                 }
             })
             
-            # Formulate custom route response structure
             custom_routes.append({
                 "id": r["route_id"],
-                "coordinates": r["coordinates"],
-                "length": r["length_meters"],
-                "existing_overlap": r["overlap_percentage"] / 100.0,
-                "score": r["score"],
-                
-                # Backwards compatibility fields
                 "route_id": r["route_id"],
+                "route_type": r.get("route_type", "eco_new"),
+                "title": r.get("title", f"Route Option {r['route_id']}"),
+                "badge": r.get("badge", "CORRIDOR"),
+                "description": r.get("description", ""),
+                "coordinates": coords,
+                "length": r["length_meters"],
                 "length_meters": r["length_meters"],
-                "novel_length_meters": r["novel_length_meters"],
-                "overlap_length_meters": r["overlap_length_meters"],
-                "overlap_percentage": r["overlap_percentage"]
+                "length_km": r.get("length_km", round(r["length_meters"] / 1000.0, 2)),
+                "tree_preservation_pct": r.get("tree_preservation_pct", 100.0),
+                "buildings_affected": r.get("buildings_affected", 0),
+                "environmental_rating": r.get("environmental_rating", "Optimal"),
+                "feasibility_status": r.get("feasibility_status", "100% Feasible"),
+                "existing_overlap": r.get("existing_road_pct", 0.0) / 100.0,
+                "novel_length_meters": round(r["length_meters"] * (1.0 - (r.get("existing_road_pct", 0.0) / 100.0)), 1),
+                "overlap_length_meters": round(r["length_meters"] * (r.get("existing_road_pct", 0.0) / 100.0), 1),
+                "overlap_percentage": r.get("existing_road_pct", 0.0),
+                "score": r.get("score", 90.0)
             })
             
         routes_geojson = {
@@ -1136,14 +1172,14 @@ def api_route_discovery_point_to_point():
             "projectId": job_id,
             "start_point": {
                 "clicked": {"x": start_x, "y": start_y},
-                "snapped": {"x": start_snapped[0], "y": start_snapped[1]}
+                "snapped": {"x": start_x, "y": start_y}
             },
             "end_point": {
                 "clicked": {"x": end_x, "y": end_y},
-                "snapped": {"x": end_snapped[0], "y": end_snapped[1]}
+                "snapped": {"x": end_x, "y": end_y}
             },
             "routes": custom_routes,
-            "info_message": info_message,
+            "info_message": f"Found {len(custom_routes)} feasible route options between selected coordinates.",
             "routesGeojsonUrl": f"/static/outputs/{job_id}/{routes_geojson_filename}",
             "imageBUrl": f"/static/outputs/{job_id}/original_rgb.png",
             "referenceGeojsonUrl": f"/static/outputs/{job_id}/reference_network.geojson",

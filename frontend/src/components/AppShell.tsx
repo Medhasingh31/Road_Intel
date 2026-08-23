@@ -96,9 +96,9 @@ export default function AppShell({ children }: AppShellProps) {
 
         {/* Footer info */}
         <div className="p-4 border-t border-[#1f242c] text-xs text-gray-500 space-y-1">
-          <div>Study Area: Meridian Region</div>
+          <div>Study Area: Active Satellite Scene</div>
           <div>CRS Coordinate: EPSG:4326</div>
-          <div>Vite Build: v1.0.0 (TS/Tailwind)</div>
+          <div>GeoAI Engine: U-Net + Topology</div>
         </div>
       </aside>
 

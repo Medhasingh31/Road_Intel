@@ -111,3 +111,25 @@ export interface PotentialRoute {
   targetNode?: number;
   coordinates?: number[][];
 }
+
+export interface FeasibleRoute {
+  id: number;
+  route_id: number;
+  route_type: 'existing' | 'eco_new' | 'alternative';
+  title: string;
+  badge: string;
+  description: string;
+  coordinates: number[][];
+  length_meters: number;
+  length_km: number;
+  tree_preservation_pct: number;
+  buildings_affected: number;
+  environmental_rating: string;
+  feasibility_status: string;
+  existing_overlap?: number;
+  novel_length_meters?: number;
+  overlap_length_meters?: number;
+  overlap_percentage?: number;
+  score: number;
+}
+

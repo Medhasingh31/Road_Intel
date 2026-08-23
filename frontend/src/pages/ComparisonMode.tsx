@@ -13,7 +13,8 @@ import {
   Upload,
   Play,
   AlertTriangle,
-  Info
+  Info,
+  X
 } from 'lucide-react';
 import { apiService } from '../services/api';
 import { ExtractionConfig } from '../types';
@@ -29,8 +30,8 @@ const DEFAULT_CONFIG: ExtractionConfig = {
 
 export default function ComparisonMode() {
   // Config & Metadata states
-  const [name, setName] = useState('Meridian County Comparison');
-  const [studyArea, setStudyArea] = useState('Meridian County');
+  const [name, setName] = useState('Temporal Road Network Comparison');
+  const [studyArea, setStudyArea] = useState('Regional Area');
   const [config, setConfig] = useState<ExtractionConfig>(DEFAULT_CONFIG);
   const [showAdvanced, setShowAdvanced] = useState(false);
 
@@ -76,26 +77,62 @@ export default function ComparisonMode() {
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Load available runs on mount
+  // Load available runs on mount and check query params
   useEffect(() => {
-    const runs = [];
-    for (let i = 0; i < sessionStorage.length; i++) {
-      const key = sessionStorage.key(i);
-      if (key && key.startsWith('analysis_result_')) {
-        try {
-          const raw = sessionStorage.getItem(key);
-          if (raw) {
-            const data = JSON.parse(raw);
+    const loadRuns = async () => {
+      const runs: { id: string; name: string; year: string }[] = [];
+      try {
+        const serverRuns = await apiService.getRuns();
+        if (Array.isArray(serverRuns)) {
+          serverRuns.forEach((r: any) => {
             runs.push({
-              id: data.projectId,
-              name: data.projectName || data.projectId,
-              year: data.imageYear || '2026'
+              id: r.id,
+              name: `${r.name || r.id} (${r.date || 'Recent'})`,
+              year: '2026'
             });
-          }
-        } catch {}
+          });
+        }
+      } catch (err) {
+        console.warn('Could not fetch server runs:', err);
       }
+
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const key = sessionStorage.key(i);
+        if (key && key.startsWith('analysis_result_')) {
+          try {
+            const raw = sessionStorage.getItem(key);
+            if (raw) {
+              const data = JSON.parse(raw);
+              if (!runs.some(r => r.id === data.projectId)) {
+                runs.push({
+                  id: data.projectId,
+                  name: data.projectName || data.projectId,
+                  year: data.imageYear || '2026'
+                });
+              }
+            }
+          } catch {}
+        }
+      }
+      setAvailableRuns(runs);
+    };
+
+    loadRuns();
+
+    // Check for compareId query param
+    const params = new URLSearchParams(window.location.search);
+    const queryCompareId = params.get('compareId');
+    if (queryCompareId) {
+      fetch(`/api/compare/${queryCompareId}`)
+        .then(res => res.ok ? res.json() : null)
+        .then(data => {
+          if (data) {
+            setComparisonResult(data);
+            loadComparisonOverlays(data);
+          }
+        })
+        .catch(e => console.error('Failed to load comparison by ID:', e));
     }
-    setAvailableRuns(runs);
   }, []);
 
   // Fetch GeoJSON overlays when a comparison result is loaded
@@ -295,27 +332,44 @@ export default function ComparisonMode() {
             </div>
             
             {!jobIdA && (
-              <label 
-                onDragOver={handleDragOver}
-                onDrop={handleDropA}
-                className="flex flex-col items-center justify-center border border-dashed border-[#1f242c] hover:border-emerald-500/30 rounded-lg p-3 bg-gray-900/35 cursor-pointer text-center"
-              >
-                <Upload className="h-4 w-4 text-gray-500 mb-1" />
-                <span className="text-[10px] text-gray-300 font-medium">
-                  {fileA ? fileA.name : 'Select or drop Image A'}
-                </span>
-                <input 
-                  type="file" 
-                  accept=".tif,.tiff,.jpg,.jpeg,.png"
-                  onChange={(e) => {
-                    if (e.target.files && e.target.files[0]) {
-                      setFileA(e.target.files[0]);
-                      setJobIdA('');
-                    }
-                  }}
-                  className="hidden"
-                />
-              </label>
+              <div className="relative">
+                <label 
+                  onDragOver={handleDragOver}
+                  onDrop={handleDropA}
+                  className={`flex flex-col items-center justify-center border border-dashed rounded-lg p-3 bg-gray-900/35 cursor-pointer text-center transition-colors ${
+                    fileA ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-[#1f242c] hover:border-emerald-500/30'
+                  }`}
+                >
+                  <Upload className="h-4 w-4 text-gray-500 mb-1" />
+                  <span className="text-[10px] text-gray-300 font-medium truncate max-w-[200px]">
+                    {fileA ? fileA.name : 'Select or drop Image A'}
+                  </span>
+                  <input 
+                    type="file" 
+                    accept=".tif,.tiff,.jpg,.jpeg,.png"
+                    onChange={(e) => {
+                      if (e.target.files && e.target.files[0]) {
+                        setFileA(e.target.files[0]);
+                        setJobIdA('');
+                      }
+                    }}
+                    className="hidden"
+                  />
+                </label>
+                {fileA && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setFileA(null);
+                    }}
+                    className="absolute top-1.5 right-1.5 p-1 text-gray-500 hover:text-red-400 bg-gray-900/80 rounded-full cursor-pointer"
+                    title="Remove Image A"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                )}
+              </div>
             )}
             <input 
               type="text" 
@@ -350,27 +404,44 @@ export default function ComparisonMode() {
             </div>
             
             {!jobIdB && (
-              <label 
-                onDragOver={handleDragOver}
-                onDrop={handleDropB}
-                className="flex flex-col items-center justify-center border border-dashed border-[#1f242c] hover:border-emerald-500/30 rounded-lg p-3 bg-gray-900/35 cursor-pointer text-center"
-              >
-                <Upload className="h-4 w-4 text-gray-500 mb-1" />
-                <span className="text-[10px] text-gray-300 font-medium">
-                  {fileB ? fileB.name : 'Select or drop Image B'}
-                </span>
-                <input 
-                  type="file" 
-                  accept=".tif,.tiff,.jpg,.jpeg,.png"
-                  onChange={(e) => {
-                    if (e.target.files && e.target.files[0]) {
-                      setFileB(e.target.files[0]);
-                      setJobIdB('');
-                    }
-                  }}
-                  className="hidden"
-                />
-              </label>
+              <div className="relative">
+                <label 
+                  onDragOver={handleDragOver}
+                  onDrop={handleDropB}
+                  className={`flex flex-col items-center justify-center border border-dashed rounded-lg p-3 bg-gray-900/35 cursor-pointer text-center transition-colors ${
+                    fileB ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-[#1f242c] hover:border-emerald-500/30'
+                  }`}
+                >
+                  <Upload className="h-4 w-4 text-gray-500 mb-1" />
+                  <span className="text-[10px] text-gray-300 font-medium truncate max-w-[200px]">
+                    {fileB ? fileB.name : 'Select or drop Image B'}
+                  </span>
+                  <input 
+                    type="file" 
+                    accept=".tif,.tiff,.jpg,.jpeg,.png"
+                    onChange={(e) => {
+                      if (e.target.files && e.target.files[0]) {
+                        setFileB(e.target.files[0]);
+                        setJobIdB('');
+                      }
+                    }}
+                    className="hidden"
+                  />
+                </label>
+                {fileB && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setFileB(null);
+                    }}
+                    className="absolute top-1.5 right-1.5 p-1 text-gray-500 hover:text-red-400 bg-gray-900/80 rounded-full cursor-pointer"
+                    title="Remove Image B"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                )}
+              </div>
             )}
             <input 
               type="text" 
@@ -678,7 +749,7 @@ export default function ComparisonMode() {
                       {/* SVG overlay Epoch A: Unchanged + Removed */}
                       <svg 
                         className="absolute inset-0 w-full h-full pointer-events-none"
-                        viewBox="0 0 1024 1024"
+                        viewBox={`0 0 ${comparisonResult?.imageWidth || 1024} ${comparisonResult?.imageHeight || 1024}`}
                         style={{
                           transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
                           transformOrigin: 'center center'
@@ -734,7 +805,7 @@ export default function ComparisonMode() {
                       {/* SVG overlay Epoch B: Unchanged + Added */}
                       <svg 
                         className="absolute inset-0 w-full h-full pointer-events-none"
-                        viewBox="0 0 1024 1024"
+                        viewBox={`0 0 ${comparisonResult?.imageWidth || 1024} ${comparisonResult?.imageHeight || 1024}`}
                         style={{
                           transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
                           transformOrigin: 'center center'
@@ -787,7 +858,7 @@ export default function ComparisonMode() {
                       />
                       <svg 
                         className="absolute inset-0 w-full h-full pointer-events-none"
-                        viewBox="0 0 1024 1024"
+                        viewBox={`0 0 ${comparisonResult?.imageWidth || 1024} ${comparisonResult?.imageHeight || 1024}`}
                         style={{
                           transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
                           transformOrigin: 'center center'
@@ -838,7 +909,7 @@ export default function ComparisonMode() {
                       />
                       <svg 
                         className="absolute inset-0 w-full h-full pointer-events-none"
-                        viewBox="0 0 1024 1024"
+                        viewBox={`0 0 ${comparisonResult?.imageWidth || 1024} ${comparisonResult?.imageHeight || 1024}`}
                         style={{
                           transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
                           transformOrigin: 'center center'

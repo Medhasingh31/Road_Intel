@@ -51,7 +51,7 @@ def classical_road_candidate_mask(rgb: np.ndarray) -> np.ndarray:
 
     candidate = np.logical_or(edges > 0, np.logical_and(low_saturation, bright_surface))
     if morphology:
-        candidate = morphology.remove_small_objects(candidate, min_size=80)
+        candidate = morphology.remove_small_objects(candidate, max_size=80)
     else:
         candidate = _remove_small_components(candidate, min_size=80)
     return candidate.astype(np.uint8)

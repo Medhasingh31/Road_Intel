@@ -14,7 +14,7 @@ def get_default_weights_path() -> Path:
 class ExtractionConfig:
     image_size: int = 256
     tile_size: int = 256
-    tile_stride: int = 128          # 50% overlap for seamless sliding-window blending
+    tile_stride: int = 256          # Optimized stride for high-speed batched inference
     use_tiling: bool = True         # Run tiled sliding-window inference
     use_multiscale: bool = True     # Multi-scale contextual pyramid (Global context + Local detail)
     global_weight: float = 0.25     # Weight for global macroscopic semantic context
