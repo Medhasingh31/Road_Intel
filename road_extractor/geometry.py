@@ -115,8 +115,10 @@ class GeometryConfig:
     """Minimum independent mask support required to keep a tiny internal branch."""
 
     # --- gap bridging ---
-    max_gap_bridge_px: float = 7.0
-    """Maximum endpoint-to-endpoint gap to bridge in skeleton pixels."""
+    max_gap_bridge_px: float = 20.0
+    """Maximum endpoint-to-endpoint gap to bridge in skeleton pixels.
+    Raised from 7.0: fragmented rural road masks leave skeleton endpoints
+    10–30 px apart that were never joined at the geometry level."""
 
     bridge_angle_tolerance_deg: float = 35.0
     """Maximum tangent angle mismatch allowed for endpoint gap bridging."""

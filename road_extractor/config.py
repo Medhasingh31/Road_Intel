@@ -19,16 +19,16 @@ class ExtractionConfig:
     use_multiscale: bool = True     # Multi-scale contextual pyramid (Global context + Local detail)
     global_weight: float = 0.25     # Weight for global macroscopic semantic context
     local_weight: float = 0.75      # Weight for local high-resolution tiled detail
-    threshold: float = 0.25         # Ground-truth-selected precision/recall baseline
-    use_hysteresis: bool = True     # Hysteresis thresholding to track connected roads through shadows/canopy
-    hysteresis_low_ratio: float = 0.50 # Ratio of lower threshold (e.g. 0.125 when high is 0.25)
-    min_object_size: int = 32       # Keeps fine winding rural pathways
-    closing_radius: int = 6         # Morphological closing radius across canopy breaks
-    bridge_kernel_size: int = 21    # Directional multi-angle bridge kernel for tree occlusion gaps
+    threshold: float = 0.38         # Lowered for rural/dirt roads: tree-shadow pixels score 0.35–0.48 and were lost at 0.50
+    use_hysteresis: bool = False    # Disabled: was expanding weak detections into entire city blocks
+    hysteresis_low_ratio: float = 0.60 # Ratio of lower threshold (only used when use_hysteresis=True)
+    min_object_size: int = 50       # Lowered: short road fragments (40–150 px) were deleted before repair could run
+    closing_radius: int = 6         # Raised: 3px disk (7px) was too small to fill gaps inside 8–20px wide rural roads
+    bridge_kernel_size: int = 25    # Raised: 15px kernel could not span 20–40px tree-canopy occlusion gaps
     collinear_max_gap: float = 400.0# Maximum distance for collinear dead-end bridging
     collinear_max_angle: float = 20.0# Maximum angle deviation for collinear bridge candidates
     graph_simplify_pixels: int = 12 # Road graph simplification tolerance
-    use_classical_ensemble: bool = True # Fusion of deep learning + classical multi-spectral candidate extraction to capture all paved & unpaved roads
+    use_classical_ensemble: bool = False # Fusion of deep learning + classical multi-spectral candidate extraction (disabled by default to avoid urban rooftop false positives)
 
 
 @dataclass

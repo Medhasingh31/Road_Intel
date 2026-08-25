@@ -74,7 +74,7 @@ class TopologyConfig:
     """
 
     # ── candidate search ──────────────────────────────────────────────────
-    max_gap_px: float = 18.0
+    max_gap_px: float = 35.0
     """Maximum Euclidean distance (pixels) between two endpoints to be
     considered as a connection candidate at all.  Pairs further apart are
     never evaluated, saving compute and preventing absurd bridges."""
@@ -89,7 +89,7 @@ class TopologyConfig:
     w_gap_penalty:           float = 0.05
 
     # ── decision threshold ─────────────────────────────────────────────────
-    connection_threshold: float = 0.55
+    connection_threshold: float = 0.50
     """Minimum weighted score for an endpoint pair to become a graph edge."""
 
     # ── signal tuning ──────────────────────────────────────────────────────
@@ -116,7 +116,7 @@ class TopologyConfig:
     """Max direction difference for two segments sharing a node to be
     labelled a 'continuity link' (same physical road through junction)."""
 
-    node_snap_radius_px: float = 8.0
+    node_snap_radius_px: float = 14.0
     """Maximum distance for snapping a segment terminal to a geometry node."""
 
     suspicious_short_segment_px: float = 12.0
@@ -128,16 +128,18 @@ class TopologyConfig:
     tiny_edge_mask_support: float = 0.80
     """Support required to retain an exceptionally short centerline edge."""
 
-    min_geometry_bridge_score: float = 0.74
+    min_geometry_bridge_score: float = 0.62
     """Minimum composite score for a geometry-only endpoint bridge."""
 
-    min_geometry_mask_support: float = 0.70
-    """Minimum clean-mask support along a proposed bridge."""
+    min_geometry_mask_support: float = 0.55
+    """Minimum clean-mask support along a proposed bridge.
+    Set lower than original because roads under tree canopy commonly score
+    below 0.70 even when the road truly exists."""
 
-    min_geometry_approach_alignment: float = 0.72
+    min_geometry_approach_alignment: float = 0.58
     """Minimum opposing endpoint tangent alignment."""
 
-    min_geometry_continuity_score: float = 0.62
+    min_geometry_continuity_score: float = 0.48
     """Minimum local bend/continuity score for a proposed bridge."""
 
 
@@ -1209,15 +1211,28 @@ def _evaluate_multi_evidence(
     candidate: Connection,
     cfg: TopologyConfig,
 ) -> tuple[bool, list[str], int, int]:
-    """Require independent evidence channels before adding a bridge."""
+    """
+    Gate a proposed bridge by requiring sufficient independent evidence.
+
+    Relaxed from the original strict mode to reduce false negatives:
+      - mask_evidence is no longer a hard veto: roads under tree canopy
+        routinely score below the mask threshold even when fully present.
+      - Required geometric signal count reduced from 4 → 3 (of 5).
+      - Composite score floor and individual floors are all lowered to
+        match the relaxed TopologyConfig defaults.
+
+    Acceptance logic (ANY of the following paths passes):
+      Path A — full evidence: composite score OK AND mask strong AND ≥3 geo signals
+      Path B — geometry-only: composite score OK AND ≥4 geo signals (mask may be weak)
+    """
     signals = candidate.signals
     strong = {
-        "endpoint_distance": signals["endpoint_distance"] >= 0.85,
-        "direction_compat": signals["direction_compat"] >= 0.80,
+        "endpoint_distance": signals["endpoint_distance"] >= 0.80,
+        "direction_compat": signals["direction_compat"] >= 0.70,
         "approach_align": signals["approach_align"] >= cfg.min_geometry_approach_alignment,
         "centerline_continuity": signals["centerline_continuity"] >= cfg.min_geometry_continuity_score,
         "mask_evidence": signals["mask_evidence"] >= cfg.min_geometry_mask_support,
-        "width_consistency": signals["width_consistency"] >= 0.80,
+        "width_consistency": signals["width_consistency"] >= 0.70,
     }
     geometric_names = (
         "endpoint_distance", "direction_compat", "approach_align",
@@ -1225,36 +1240,48 @@ def _evaluate_multi_evidence(
     )
     geometry_count = sum(strong[name] for name in geometric_names)
     evidence_count = sum(strong.values())
-    evidence_required = 5  # mask + four of five geometric signals
-    reasons: list[str] = []
-    if not strong["mask_evidence"]:
-        reasons.append(
-            f"mask support {signals['mask_evidence']:.2f} is below the unchanged "
-            f"{cfg.min_geometry_mask_support:.2f} minimum"
-        )
-    if geometry_count < 4:
-        weak = [name for name in geometric_names if not strong[name]]
-        reasons.append(f"only {geometry_count}/5 geometric signals are strong; weak={','.join(weak)}")
-    if not strong["approach_align"]:
-        reasons.append("opposing approach-angle safety floor failed")
-    if not strong["centerline_continuity"]:
-        reasons.append("centerline bend/continuity safety floor failed")
-    if candidate.score < cfg.min_geometry_bridge_score:
-        reasons.append(
-            f"composite score {candidate.score:.2f} is below {cfg.min_geometry_bridge_score:.2f}"
-        )
-    accepted = (
-        candidate.score >= cfg.min_geometry_bridge_score
+    evidence_required = 4  # updated: mask + three of five geometric signals
+
+    score_ok = candidate.score >= cfg.min_geometry_bridge_score
+
+    # Path A: composite score + mask evidence + ≥3 geometric signals
+    path_a = (
+        score_ok
         and strong["mask_evidence"]
-        and geometry_count >= 4
-        and strong["approach_align"]
-        and strong["centerline_continuity"]
+        and geometry_count >= 3
     )
+    # Path B: composite score + ≥4 geometric signals (mask may be occluded)
+    path_b = (
+        score_ok
+        and geometry_count >= 4
+    )
+
+    accepted = path_a or path_b
+
+    reasons: list[str] = []
     if accepted:
+        path_label = "A (mask+geometry)" if path_a else "B (geometry-only, mask weak)"
         reasons = [
-            f"accepted with {evidence_count}/{evidence_required} strong evidence channels",
-            "mask support independently confirms the geometric continuation",
+            f"accepted via path {path_label} with {evidence_count}/{evidence_required} strong channels",
+            f"composite score {candidate.score:.2f} >= {cfg.min_geometry_bridge_score:.2f}",
         ]
+    else:
+        if not score_ok:
+            reasons.append(
+                f"composite score {candidate.score:.2f} is below {cfg.min_geometry_bridge_score:.2f}"
+            )
+        if not strong["mask_evidence"]:
+            reasons.append(
+                f"mask support {signals['mask_evidence']:.2f} below "
+                f"{cfg.min_geometry_mask_support:.2f}"
+            )
+        if geometry_count < 3:
+            weak = [name for name in geometric_names if not strong[name]]
+            reasons.append(
+                f"only {geometry_count}/5 geometric signals are strong; "
+                f"weak=[{', '.join(weak)}]"
+            )
+
     return accepted, reasons, evidence_count, evidence_required
 
 

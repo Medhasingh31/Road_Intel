@@ -1,0 +1,5140 @@
+{
+  "segment_count": 189,
+  "junction_count": 89,
+  "endpoint_count": 117,
+  "total_length_pixels": 11258.07,
+  "metadata": {
+    "image_shape": [
+      1024,
+      1024
+    ],
+    "input_mask_shape": [
+      1024,
+      1024
+    ],
+    "input_road_pixels": 159456,
+    "clean_mask_connected_components": 41,
+    "raw_skeleton_pixels": 8744,
+    "pruned_skeleton_pixels": 9588,
+    "skeleton_connected_components": 30,
+    "spurs_removed_pixels": 115,
+    "unsupported_branch_pixels_removed": 0,
+    "internal_branch_pixels_removed": 0,
+    "net_skeleton_pixel_delta": 844,
+    "dead_end_spur_pixels_removed": 78,
+    "small_component_pixels_removed": 37,
+    "small_gaps_bridged": 8,
+    "clean_mask_pixels": 160198,
+    "segment_count": 189,
+    "junction_pixel_count": 268,
+    "junction_count": 89,
+    "endpoint_count": 117,
+    "total_length_pixels": 11258.07,
+    "mean_width_pixels": 14.55
+  },
+  "segments": [
+    {
+      "segment_id": 0,
+      "num_pixels": 34,
+      "length_pixels": 43.36,
+      "direction_deg": 43.08,
+      "curvature": 0.319068,
+      "width_pixels": 7.94,
+      "bbox": [
+        986,
+        442,
+        1016,
+        470
+      ],
+      "mean_color": [
+        96.9,
+        105.8,
+        98.0
+      ],
+      "start": [
+        1016,
+        470
+      ],
+      "end": [
+        986,
+        442
+      ]
+    },
+    {
+      "segment_id": 1,
+      "num_pixels": 20,
+      "length_pixels": 19.41,
+      "direction_deg": 94.27,
+      "curvature": 0.087266,
+      "width_pixels": 24.79,
+      "bbox": [
+        878,
+        874,
+        897,
+        875
+      ],
+      "mean_color": [
+        93.7,
+        103.0,
+        84.3
+      ],
+      "start": [
+        878,
+        875
+      ],
+      "end": [
+        897,
+        874
+      ]
+    },
+    {
+      "segment_id": 2,
+      "num_pixels": 22,
+      "length_pixels": 25.56,
+      "direction_deg": 151.37,
+      "curvature": 0.549779,
+      "width_pixels": 5.12,
+      "bbox": [
+        159,
+        667,
+        170,
+        688
+      ],
+      "mean_color": [
+        93.2,
+        84.1,
+        68.1
+      ],
+      "start": [
+        159,
+        688
+      ],
+      "end": [
+        170,
+        667
+      ]
+    },
+    {
+      "segment_id": 3,
+      "num_pixels": 12,
+      "length_pixels": 12.66,
+      "direction_deg": 109.01,
+      "curvature": 0.549779,
+      "width_pixels": 7.06,
+      "bbox": [
+        673,
+        1019,
+        684,
+        1023
+      ],
+      "mean_color": [
+        207.2,
+        208.2,
+        202.8
+      ],
+      "start": [
+        684,
+        1019
+      ],
+      "end": [
+        673,
+        1023
+      ]
+    },
+    {
+      "segment_id": 4,
+      "num_pixels": 42,
+      "length_pixels": 52.6,
+      "direction_deg": 127.03,
+      "curvature": 0.431969,
+      "width_pixels": 10.21,
+      "bbox": [
+        306,
+        281,
+        343,
+        313
+      ],
+      "mean_color": [
+        141.2,
+        138.5,
+        126.4
+      ],
+      "start": [
+        306,
+        313
+      ],
+      "end": [
+        343,
+        281
+      ]
+    },
+    {
+      "segment_id": 5,
+      "num_pixels": 21,
+      "length_pixels": 25.38,
+      "direction_deg": 155.85,
+      "curvature": 0.24802,
+      "width_pixels": 10.87,
+      "bbox": [
+        824,
+        536,
+        834,
+        556
+      ],
+      "mean_color": [
+        142.7,
+        135.7,
+        131.7
+      ],
+      "start": [
+        824,
+        556
+      ],
+      "end": [
+        831,
+        536
+      ]
+    },
+    {
+      "segment_id": 6,
+      "num_pixels": 7,
+      "length_pixels": 6.0,
+      "direction_deg": 90.0,
+      "curvature": 0.0,
+      "width_pixels": 30.18,
+      "bbox": [
+        1003,
+        271,
+        1009,
+        271
+      ],
+      "mean_color": [
+        25.7,
+        33.3,
+        40.0
+      ],
+      "start": [
+        1003,
+        271
+      ],
+      "end": [
+        1009,
+        271
+      ]
+    },
+    {
+      "segment_id": 7,
+      "num_pixels": 14,
+      "length_pixels": 15.07,
+      "direction_deg": 19.79,
+      "curvature": 0.589049,
+      "width_pixels": 6.27,
+      "bbox": [
+        1018,
+        353,
+        1023,
+        366
+      ],
+      "mean_color": [
+        102.4,
+        92.6,
+        78.2
+      ],
+      "start": [
+        1023,
+        366
+      ],
+      "end": [
+        1018,
+        353
+      ]
+    },
+    {
+      "segment_id": 8,
+      "num_pixels": 32,
+      "length_pixels": 34.31,
+      "direction_deg": 15.07,
+      "curvature": 0.261799,
+      "width_pixels": 22.78,
+      "bbox": [
+        334,
+        158,
+        344,
+        187
+      ],
+      "mean_color": [
+        96.8,
+        96.9,
+        93.8
+      ],
+      "start": [
+        344,
+        187
+      ],
+      "end": [
+        334,
+        158
+      ]
+    },
+    {
+      "segment_id": 9,
+      "num_pixels": 16,
+      "length_pixels": 15.83,
+      "direction_deg": 84.67,
+      "curvature": 0.1683,
+      "width_pixels": 6.9,
+      "bbox": [
+        788,
+        54,
+        803,
+        56
+      ],
+      "mean_color": [
+        59.5,
+        72.8,
+        64.8
+      ],
+      "start": [
+        788,
+        54
+      ],
+      "end": [
+        803,
+        56
+      ]
+    },
+    {
+      "segment_id": 10,
+      "num_pixels": 49,
+      "length_pixels": 62.91,
+      "direction_deg": 136.08,
+      "curvature": 0.300791,
+      "width_pixels": 26.19,
+      "bbox": [
+        568,
+        920,
+        609,
+        963
+      ],
+      "mean_color": [
+        62.9,
+        61.2,
+        59.3
+      ],
+      "start": [
+        568,
+        963
+      ],
+      "end": [
+        609,
+        920
+      ]
+    },
+    {
+      "segment_id": 11,
+      "num_pixels": 22,
+      "length_pixels": 23.9,
+      "direction_deg": 12.18,
+      "curvature": 0.392699,
+      "width_pixels": 4.4,
+      "bbox": [
+        183,
+        184,
+        189,
+        205
+      ],
+      "mean_color": [
+        56.6,
+        65.2,
+        60.4
+      ],
+      "start": [
+        188,
+        205
+      ],
+      "end": [
+        183,
+        184
+      ]
+    },
+    {
+      "segment_id": 12,
+      "num_pixels": 18,
+      "length_pixels": 20.73,
+      "direction_deg": 26.16,
+      "curvature": 0.441786,
+      "width_pixels": 11.0,
+      "bbox": [
+        1014,
+        802,
+        1023,
+        819
+      ],
+      "mean_color": [
+        129.5,
+        128.7,
+        119.5
+      ],
+      "start": [
+        1014,
+        802
+      ],
+      "end": [
+        1023,
+        819
+      ]
+    },
+    {
+      "segment_id": 13,
+      "num_pixels": 48,
+      "length_pixels": 50.31,
+      "direction_deg": 7.44,
+      "curvature": 0.273182,
+      "width_pixels": 14.91,
+      "bbox": [
+        109,
+        970,
+        115,
+        1017
+      ],
+      "mean_color": [
+        146.2,
+        120.1,
+        90.9
+      ],
+      "start": [
+        115,
+        1017
+      ],
+      "end": [
+        111,
+        970
+      ]
+    },
+    {
+      "segment_id": 14,
+      "num_pixels": 14,
+      "length_pixels": 13.41,
+      "direction_deg": 4.17,
+      "curvature": 0.1309,
+      "width_pixels": 8.4,
+      "bbox": [
+        407,
+        314,
+        408,
+        327
+      ],
+      "mean_color": [
+        94.8,
+        105.0,
+        107.4
+      ],
+      "start": [
+        408,
+        327
+      ],
+      "end": [
+        407,
+        314
+      ]
+    },
+    {
+      "segment_id": 15,
+      "num_pixels": 11,
+      "length_pixels": 12.9,
+      "direction_deg": 56.62,
+      "curvature": 0.523599,
+      "width_pixels": 8.0,
+      "bbox": [
+        254,
+        327,
+        264,
+        334
+      ],
+      "mean_color": [
+        118.0,
+        113.5,
+        99.8
+      ],
+      "start": [
+        264,
+        334
+      ],
+      "end": [
+        254,
+        327
+      ]
+    },
+    {
+      "segment_id": 16,
+      "num_pixels": 12,
+      "length_pixels": 13.49,
+      "direction_deg": 31.28,
+      "curvature": 0.392699,
+      "width_pixels": 2.53,
+      "bbox": [
+        714,
+        946,
+        720,
+        957
+      ],
+      "mean_color": [
+        88.5,
+        93.0,
+        87.5
+      ],
+      "start": [
+        714,
+        946
+      ],
+      "end": [
+        720,
+        957
+      ]
+    },
+    {
+      "segment_id": 17,
+      "num_pixels": 40,
+      "length_pixels": 42.31,
+      "direction_deg": 99.33,
+      "curvature": 0.289357,
+      "width_pixels": 17.29,
+      "bbox": [
+        112,
+        961,
+        151,
+        969
+      ],
+      "mean_color": [
+        138.4,
+        124.1,
+        98.8
+      ],
+      "start": [
+        112,
+        969
+      ],
+      "end": [
+        151,
+        961
+      ]
+    },
+    {
+      "segment_id": 18,
+      "num_pixels": 169,
+      "length_pixels": 222.26,
+      "direction_deg": 133.75,
+      "curvature": 0.286882,
+      "width_pixels": 37.84,
+      "bbox": [
+        620,
+        772,
+        780,
+        911
+      ],
+      "mean_color": [
+        77.4,
+        77.0,
+        72.9
+      ],
+      "start": [
+        780,
+        772
+      ],
+      "end": [
+        620,
+        911
+      ]
+    },
+    {
+      "segment_id": 19,
+      "num_pixels": 59,
+      "length_pixels": 74.57,
+      "direction_deg": 142.41,
+      "curvature": 0.399589,
+      "width_pixels": 45.54,
+      "bbox": [
+        780,
+        717,
+        823,
+        772
+      ],
+      "mean_color": [
+        75.7,
+        75.2,
+        74.7
+      ],
+      "start": [
+        780,
+        772
+      ],
+      "end": [
+        823,
+        717
+      ]
+    },
+    {
+      "segment_id": 20,
+      "num_pixels": 26,
+      "length_pixels": 33.28,
+      "direction_deg": 37.87,
+      "curvature": 0.229074,
+      "width_pixels": 23.92,
+      "bbox": [
+        780,
+        772,
+        800,
+        797
+      ],
+      "mean_color": [
+        77.8,
+        77.4,
+        69.7
+      ],
+      "start": [
+        780,
+        772
+      ],
+      "end": [
+        800,
+        797
+      ]
+    },
+    {
+      "segment_id": 21,
+      "num_pixels": 3,
+      "length_pixels": 2.41,
+      "direction_deg": 151.85,
+      "curvature": 0.785398,
+      "width_pixels": 37.56,
+      "bbox": [
+        932,
+        858,
+        933,
+        860
+      ],
+      "mean_color": [
+        83.0,
+        80.0,
+        71.0
+      ],
+      "start": [
+        932,
+        860
+      ],
+      "end": [
+        933,
+        858
+      ]
+    },
+    {
+      "segment_id": 22,
+      "num_pixels": 19,
+      "length_pixels": 23.38,
+      "direction_deg": 143.72,
+      "curvature": 0.277199,
+      "width_pixels": 14.79,
+      "bbox": [
+        1010,
+        252,
+        1023,
+        270
+      ],
+      "mean_color": [
+        138.4,
+        131.6,
+        124.1
+      ],
+      "start": [
+        1010,
+        270
+      ],
+      "end": [
+        1023,
+        252
+      ]
+    },
+    {
+      "segment_id": 23,
+      "num_pixels": 33,
+      "length_pixels": 36.97,
+      "direction_deg": 19.09,
+      "curvature": 0.481373,
+      "width_pixels": 16.9,
+      "bbox": [
+        0,
+        221,
+        12,
+        253
+      ],
+      "mean_color": [
+        91.9,
+        81.5,
+        73.9
+      ],
+      "start": [
+        12,
+        253
+      ],
+      "end": [
+        0,
+        221
+      ]
+    },
+    {
+      "segment_id": 24,
+      "num_pixels": 35,
+      "length_pixels": 46.43,
+      "direction_deg": 42.85,
+      "curvature": 0.1904,
+      "width_pixels": 6.8,
+      "bbox": [
+        306,
+        315,
+        337,
+        348
+      ],
+      "mean_color": [
+        101.8,
+        97.7,
+        90.2
+      ],
+      "start": [
+        306,
+        315
+      ],
+      "end": [
+        337,
+        348
+      ]
+    },
+    {
+      "segment_id": 25,
+      "num_pixels": 19,
+      "length_pixels": 24.21,
+      "direction_deg": 50.11,
+      "curvature": 0.1848,
+      "width_pixels": 7.3,
+      "bbox": [
+        351,
+        204,
+        369,
+        219
+      ],
+      "mean_color": [
+        148.9,
+        153.3,
+        148.0
+      ],
+      "start": [
+        351,
+        204
+      ],
+      "end": [
+        369,
+        219
+      ]
+    },
+    {
+      "segment_id": 26,
+      "num_pixels": 28,
+      "length_pixels": 35.28,
+      "direction_deg": 54.84,
+      "curvature": 0.241661,
+      "width_pixels": 18.99,
+      "bbox": [
+        568,
+        965,
+        594,
+        986
+      ],
+      "mean_color": [
+        113.0,
+        110.1,
+        101.2
+      ],
+      "start": [
+        568,
+        965
+      ],
+      "end": [
+        594,
+        986
+      ]
+    },
+    {
+      "segment_id": 27,
+      "num_pixels": 12,
+      "length_pixels": 13.07,
+      "direction_deg": 129.62,
+      "curvature": 0.549779,
+      "width_pixels": 35.29,
+      "bbox": [
+        610,
+        912,
+        619,
+        919
+      ],
+      "mean_color": [
+        66.2,
+        63.0,
+        64.0
+      ],
+      "start": [
+        619,
+        912
+      ],
+      "end": [
+        610,
+        919
+      ]
+    },
+    {
+      "segment_id": 28,
+      "num_pixels": 24,
+      "length_pixels": 25.49,
+      "direction_deg": 7.85,
+      "curvature": 0.1428,
+      "width_pixels": 17.91,
+      "bbox": [
+        667,
+        85,
+        673,
+        108
+      ],
+      "mean_color": [
+        95.8,
+        96.0,
+        86.5
+      ],
+      "start": [
+        673,
+        108
+      ],
+      "end": [
+        667,
+        85
+      ]
+    },
+    {
+      "segment_id": 29,
+      "num_pixels": 210,
+      "length_pixels": 247.94,
+      "direction_deg": 26.15,
+      "curvature": 0.2983,
+      "width_pixels": 4.79,
+      "bbox": [
+        628,
+        245,
+        721,
+        447
+      ],
+      "mean_color": [
+        153.5,
+        149.7,
+        143.3
+      ],
+      "start": [
+        634,
+        245
+      ],
+      "end": [
+        721,
+        447
+      ]
+    },
+    {
+      "segment_id": 30,
+      "num_pixels": 21,
+      "length_pixels": 25.8,
+      "direction_deg": 129.77,
+      "curvature": 0.330694,
+      "width_pixels": 23.27,
+      "bbox": [
+        891,
+        457,
+        910,
+        472
+      ],
+      "mean_color": [
+        149.7,
+        150.6,
+        146.7
+      ],
+      "start": [
+        910,
+        457
+      ],
+      "end": [
+        891,
+        472
+      ]
+    },
+    {
+      "segment_id": 31,
+      "num_pixels": 50,
+      "length_pixels": 54.8,
+      "direction_deg": 144.19,
+      "curvature": 0.19635,
+      "width_pixels": 19.71,
+      "bbox": [
+        910,
+        421,
+        937,
+        457
+      ],
+      "mean_color": [
+        122.5,
+        118.4,
+        108.8
+      ],
+      "start": [
+        910,
+        457
+      ],
+      "end": [
+        937,
+        421
+      ]
+    },
+    {
+      "segment_id": 32,
+      "num_pixels": 58,
+      "length_pixels": 68.18,
+      "direction_deg": 39.77,
+      "curvature": 0.350624,
+      "width_pixels": 9.5,
+      "bbox": [
+        910,
+        457,
+        946,
+        503
+      ],
+      "mean_color": [
+        90.0,
+        91.2,
+        89.0
+      ],
+      "start": [
+        910,
+        457
+      ],
+      "end": [
+        946,
+        503
+      ]
+    },
+    {
+      "segment_id": 33,
+      "num_pixels": 78,
+      "length_pixels": 96.05,
+      "direction_deg": 122.31,
+      "curvature": 0.496041,
+      "width_pixels": 22.24,
+      "bbox": [
+        489,
+        12,
+        560,
+        64
+      ],
+      "mean_color": [
+        81.1,
+        78.3,
+        72.6
+      ],
+      "start": [
+        489,
+        64
+      ],
+      "end": [
+        560,
+        12
+      ]
+    },
+    {
+      "segment_id": 34,
+      "num_pixels": 54,
+      "length_pixels": 68.74,
+      "direction_deg": 143.09,
+      "curvature": 0.362491,
+      "width_pixels": 7.41,
+      "bbox": [
+        213,
+        721,
+        252,
+        773
+      ],
+      "mean_color": [
+        95.6,
+        92.0,
+        75.3
+      ],
+      "start": [
+        213,
+        773
+      ],
+      "end": [
+        252,
+        721
+      ]
+    },
+    {
+      "segment_id": 35,
+      "num_pixels": 346,
+      "length_pixels": 431.98,
+      "direction_deg": 33.62,
+      "curvature": 0.452061,
+      "width_pixels": 43.68,
+      "bbox": [
+        320,
+        644,
+        546,
+        973
+      ],
+      "mean_color": [
+        89.1,
+        89.2,
+        85.5
+      ],
+      "start": [
+        546,
+        973
+      ],
+      "end": [
+        320,
+        644
+      ]
+    },
+    {
+      "segment_id": 36,
+      "num_pixels": 71,
+      "length_pixels": 80.36,
+      "direction_deg": 20.32,
+      "curvature": 0.409773,
+      "width_pixels": 13.33,
+      "bbox": [
+        161,
+        83,
+        189,
+        150
+      ],
+      "mean_color": [
+        65.0,
+        62.4,
+        58.0
+      ],
+      "start": [
+        189,
+        150
+      ],
+      "end": [
+        161,
+        83
+      ]
+    },
+    {
+      "segment_id": 37,
+      "num_pixels": 21,
+      "length_pixels": 25.38,
+      "direction_deg": 33.33,
+      "curvature": 0.289357,
+      "width_pixels": 13.28,
+      "bbox": [
+        1010,
+        272,
+        1023,
+        292
+      ],
+      "mean_color": [
+        67.3,
+        66.7,
+        63.7
+      ],
+      "start": [
+        1010,
+        272
+      ],
+      "end": [
+        1023,
+        292
+      ]
+    },
+    {
+      "segment_id": 38,
+      "num_pixels": 22,
+      "length_pixels": 25.97,
+      "direction_deg": 150.62,
+      "curvature": 0.353429,
+      "width_pixels": 13.19,
+      "bbox": [
+        0,
+        255,
+        12,
+        276
+      ],
+      "mean_color": [
+        29.6,
+        27.9,
+        30.4
+      ],
+      "start": [
+        12,
+        255
+      ],
+      "end": [
+        0,
+        276
+      ]
+    },
+    {
+      "segment_id": 39,
+      "num_pixels": 19,
+      "length_pixels": 18.83,
+      "direction_deg": 86.07,
+      "curvature": 0.1386,
+      "width_pixels": 32.18,
+      "bbox": [
+        624,
+        121,
+        642,
+        123
+      ],
+      "mean_color": [
+        90.4,
+        95.4,
+        84.6
+      ],
+      "start": [
+        642,
+        123
+      ],
+      "end": [
+        624,
+        121
+      ]
+    },
+    {
+      "segment_id": 40,
+      "num_pixels": 59,
+      "length_pixels": 69.6,
+      "direction_deg": 26.56,
+      "curvature": 0.413367,
+      "width_pixels": 28.42,
+      "bbox": [
+        125,
+        13,
+        156,
+        68
+      ],
+      "mean_color": [
+        66.8,
+        63.1,
+        62.0
+      ],
+      "start": [
+        125,
+        13
+      ],
+      "end": [
+        156,
+        68
+      ]
+    },
+    {
+      "segment_id": 41,
+      "num_pixels": 19,
+      "length_pixels": 21.73,
+      "direction_deg": 133.42,
+      "curvature": 0.508199,
+      "width_pixels": 8.2,
+      "bbox": [
+        171,
+        653,
+        185,
+        666
+      ],
+      "mean_color": [
+        66.1,
+        62.9,
+        47.3
+      ],
+      "start": [
+        171,
+        666
+      ],
+      "end": [
+        185,
+        653
+      ]
+    },
+    {
+      "segment_id": 42,
+      "num_pixels": 16,
+      "length_pixels": 16.24,
+      "direction_deg": 100.56,
+      "curvature": 0.280499,
+      "width_pixels": 3.0,
+      "bbox": [
+        214,
+        360,
+        229,
+        363
+      ],
+      "mean_color": [
+        103.2,
+        97.3,
+        83.7
+      ],
+      "start": [
+        229,
+        360
+      ],
+      "end": [
+        214,
+        363
+      ]
+    },
+    {
+      "segment_id": 43,
+      "num_pixels": 27,
+      "length_pixels": 35.53,
+      "direction_deg": 47.07,
+      "curvature": 0.188496,
+      "width_pixels": 12.4,
+      "bbox": [
+        865,
+        448,
+        890,
+        472
+      ],
+      "mean_color": [
+        109.9,
+        102.2,
+        89.9
+      ],
+      "start": [
+        890,
+        472
+      ],
+      "end": [
+        865,
+        448
+      ]
+    },
+    {
+      "segment_id": 44,
+      "num_pixels": 23,
+      "length_pixels": 29.04,
+      "direction_deg": 38.88,
+      "curvature": 0.224399,
+      "width_pixels": 5.76,
+      "bbox": [
+        407,
+        168,
+        424,
+        190
+      ],
+      "mean_color": [
+        100.0,
+        107.6,
+        107.5
+      ],
+      "start": [
+        424,
+        190
+      ],
+      "end": [
+        407,
+        168
+      ]
+    },
+    {
+      "segment_id": 45,
+      "num_pixels": 14,
+      "length_pixels": 15.07,
+      "direction_deg": 71.11,
+      "curvature": 0.523599,
+      "width_pixels": 7.06,
+      "bbox": [
+        52,
+        1018,
+        65,
+        1023
+      ],
+      "mean_color": [
+        99.8,
+        89.6,
+        78.4
+      ],
+      "start": [
+        65,
+        1023
+      ],
+      "end": [
+        52,
+        1018
+      ]
+    },
+    {
+      "segment_id": 46,
+      "num_pixels": 88,
+      "length_pixels": 111.85,
+      "direction_deg": 128.6,
+      "curvature": 0.410964,
+      "width_pixels": 8.82,
+      "bbox": [
+        938,
+        353,
+        1018,
+        420
+      ],
+      "mean_color": [
+        113.4,
+        117.3,
+        105.8
+      ],
+      "start": [
+        938,
+        420
+      ],
+      "end": [
+        1018,
+        353
+      ]
+    },
+    {
+      "segment_id": 47,
+      "num_pixels": 27,
+      "length_pixels": 34.28,
+      "direction_deg": 132.77,
+      "curvature": 0.314159,
+      "width_pixels": 4.13,
+      "bbox": [
+        888,
+        758,
+        912,
+        780
+      ],
+      "mean_color": [
+        133.8,
+        131.7,
+        122.9
+      ],
+      "start": [
+        912,
+        758
+      ],
+      "end": [
+        888,
+        780
+      ]
+    },
+    {
+      "segment_id": 48,
+      "num_pixels": 41,
+      "length_pixels": 46.21,
+      "direction_deg": 12.17,
+      "curvature": 0.241661,
+      "width_pixels": 5.87,
+      "bbox": [
+        13,
+        67,
+        26,
+        106
+      ],
+      "mean_color": [
+        121.4,
+        117.9,
+        109.7
+      ],
+      "start": [
+        13,
+        67
+      ],
+      "end": [
+        23,
+        106
+      ]
+    },
+    {
+      "segment_id": 49,
+      "num_pixels": 22,
+      "length_pixels": 26.38,
+      "direction_deg": 122.78,
+      "curvature": 0.353429,
+      "width_pixels": 14.79,
+      "bbox": [
+        500,
+        208,
+        521,
+        221
+      ],
+      "mean_color": [
+        78.9,
+        74.9,
+        70.1
+      ],
+      "start": [
+        521,
+        208
+      ],
+      "end": [
+        500,
+        221
+      ]
+    },
+    {
+      "segment_id": 50,
+      "num_pixels": 33,
+      "length_pixels": 32.41,
+      "direction_deg": 179.69,
+      "curvature": 0.025335,
+      "width_pixels": 24.0,
+      "bbox": [
+        642,
+        124,
+        643,
+        156
+      ],
+      "mean_color": [
+        33.8,
+        31.9,
+        38.3
+      ],
+      "start": [
+        643,
+        124
+      ],
+      "end": [
+        642,
+        156
+      ]
+    },
+    {
+      "segment_id": 51,
+      "num_pixels": 99,
+      "length_pixels": 124.51,
+      "direction_deg": 142.86,
+      "curvature": 0.323876,
+      "width_pixels": 41.51,
+      "bbox": [
+        931,
+        540,
+        1005,
+        628
+      ],
+      "mean_color": [
+        74.6,
+        75.6,
+        73.2
+      ],
+      "start": [
+        931,
+        628
+      ],
+      "end": [
+        1005,
+        540
+      ]
+    },
+    {
+      "segment_id": 52,
+      "num_pixels": 122,
+      "length_pixels": 131.77,
+      "direction_deg": 179.42,
+      "curvature": 0.098175,
+      "width_pixels": 2.81,
+      "bbox": [
+        404,
+        191,
+        423,
+        312
+      ],
+      "mean_color": [
+        112.9,
+        112.0,
+        105.5
+      ],
+      "start": [
+        423,
+        191
+      ],
+      "end": [
+        409,
+        312
+      ]
+    },
+    {
+      "segment_id": 53,
+      "num_pixels": 67,
+      "length_pixels": 70.56,
+      "direction_deg": 97.87,
+      "curvature": 0.253744,
+      "width_pixels": 17.59,
+      "bbox": [
+        561,
+        0,
+        627,
+        11
+      ],
+      "mean_color": [
+        100.3,
+        95.0,
+        86.3
+      ],
+      "start": [
+        627,
+        0
+      ],
+      "end": [
+        561,
+        11
+      ]
+    },
+    {
+      "segment_id": 54,
+      "num_pixels": 69,
+      "length_pixels": 72.56,
+      "direction_deg": 171.27,
+      "curvature": 0.24617,
+      "width_pixels": 23.02,
+      "bbox": [
+        1006,
+        471,
+        1017,
+        539
+      ],
+      "mean_color": [
+        82.4,
+        81.8,
+        79.0
+      ],
+      "start": [
+        1006,
+        539
+      ],
+      "end": [
+        1017,
+        471
+      ]
+    },
+    {
+      "segment_id": 55,
+      "num_pixels": 31,
+      "length_pixels": 34.97,
+      "direction_deg": 68.35,
+      "curvature": 0.622902,
+      "width_pixels": 16.33,
+      "bbox": [
+        94,
+        0,
+        124,
+        12
+      ],
+      "mean_color": [
+        71.5,
+        70.4,
+        66.0
+      ],
+      "start": [
+        94,
+        0
+      ],
+      "end": [
+        124,
+        12
+      ]
+    },
+    {
+      "segment_id": 56,
+      "num_pixels": 63,
+      "length_pixels": 81.47,
+      "direction_deg": 136.07,
+      "curvature": 0.33476,
+      "width_pixels": 12.57,
+      "bbox": [
+        157,
+        11,
+        209,
+        68
+      ],
+      "mean_color": [
+        100.6,
+        92.2,
+        85.7
+      ],
+      "start": [
+        157,
+        68
+      ],
+      "end": [
+        209,
+        11
+      ]
+    },
+    {
+      "segment_id": 57,
+      "num_pixels": 16,
+      "length_pixels": 16.66,
+      "direction_deg": 81.96,
+      "curvature": 0.336599,
+      "width_pixels": 7.5,
+      "bbox": [
+        170,
+        650,
+        185,
+        653
+      ],
+      "mean_color": [
+        116.3,
+        103.0,
+        84.0
+      ],
+      "start": [
+        170,
+        651
+      ],
+      "end": [
+        185,
+        653
+      ]
+    },
+    {
+      "segment_id": 58,
+      "num_pixels": 14,
+      "length_pixels": 14.24,
+      "direction_deg": 14.15,
+      "curvature": 0.392699,
+      "width_pixels": 31.98,
+      "bbox": [
+        157,
+        69,
+        160,
+        82
+      ],
+      "mean_color": [
+        30.6,
+        25.0,
+        31.4
+      ],
+      "start": [
+        160,
+        82
+      ],
+      "end": [
+        157,
+        69
+      ]
+    },
+    {
+      "segment_id": 59,
+      "num_pixels": 14,
+      "length_pixels": 15.07,
+      "direction_deg": 109.79,
+      "curvature": 0.589049,
+      "width_pixels": 8.66,
+      "bbox": [
+        101,
+        1018,
+        114,
+        1023
+      ],
+      "mean_color": [
+        145.2,
+        127.2,
+        106.0
+      ],
+      "start": [
+        114,
+        1018
+      ],
+      "end": [
+        101,
+        1023
+      ]
+    },
+    {
+      "segment_id": 60,
+      "num_pixels": 29,
+      "length_pixels": 31.73,
+      "direction_deg": 142.82,
+      "curvature": 0.49451,
+      "width_pixels": 7.33,
+      "bbox": [
+        1006,
+        1003,
+        1023,
+        1023
+      ],
+      "mean_color": [
+        135.4,
+        130.4,
+        118.4
+      ],
+      "start": [
+        1023,
+        1003
+      ],
+      "end": [
+        1006,
+        1023
+      ]
+    },
+    {
+      "segment_id": 61,
+      "num_pixels": 29,
+      "length_pixels": 28.0,
+      "direction_deg": 0.0,
+      "curvature": 0.0,
+      "width_pixels": 20.66,
+      "bbox": [
+        623,
+        92,
+        623,
+        120
+      ],
+      "mean_color": [
+        80.8,
+        76.2,
+        75.3
+      ],
+      "start": [
+        623,
+        120
+      ],
+      "end": [
+        623,
+        92
+      ]
+    },
+    {
+      "segment_id": 62,
+      "num_pixels": 31,
+      "length_pixels": 35.38,
+      "direction_deg": 134.58,
+      "curvature": 0.568737,
+      "width_pixels": 44.59,
+      "bbox": [
+        861,
+        674,
+        882,
+        696
+      ],
+      "mean_color": [
+        74.3,
+        74.8,
+        70.2
+      ],
+      "start": [
+        861,
+        696
+      ],
+      "end": [
+        882,
+        674
+      ]
+    },
+    {
+      "segment_id": 63,
+      "num_pixels": 21,
+      "length_pixels": 22.9,
+      "direction_deg": 109.69,
+      "curvature": 0.372031,
+      "width_pixels": 3.44,
+      "bbox": [
+        473,
+        267,
+        493,
+        274
+      ],
+      "mean_color": [
+        148.0,
+        144.6,
+        134.1
+      ],
+      "start": [
+        493,
+        267
+      ],
+      "end": [
+        473,
+        274
+      ]
+    },
+    {
+      "segment_id": 64,
+      "num_pixels": 47,
+      "length_pixels": 56.77,
+      "direction_deg": 67.65,
+      "curvature": 0.174533,
+      "width_pixels": 19.19,
+      "bbox": [
+        550,
+        973,
+        594,
+        994
+      ],
+      "mean_color": [
+        81.2,
+        77.0,
+        71.8
+      ],
+      "start": [
+        594,
+        987
+      ],
+      "end": [
+        550,
+        973
+      ]
+    },
+    {
+      "segment_id": 65,
+      "num_pixels": 44,
+      "length_pixels": 56.67,
+      "direction_deg": 51.39,
+      "curvature": 0.317899,
+      "width_pixels": 4.75,
+      "bbox": [
+        99,
+        693,
+        142,
+        726
+      ],
+      "mean_color": [
+        131.3,
+        122.6,
+        108.3
+      ],
+      "start": [
+        142,
+        726
+      ],
+      "end": [
+        99,
+        693
+      ]
+    },
+    {
+      "segment_id": 66,
+      "num_pixels": 20,
+      "length_pixels": 23.56,
+      "direction_deg": 60.04,
+      "curvature": 0.392699,
+      "width_pixels": 9.3,
+      "bbox": [
+        190,
+        0,
+        209,
+        11
+      ],
+      "mean_color": [
+        134.0,
+        117.6,
+        103.7
+      ],
+      "start": [
+        190,
+        0
+      ],
+      "end": [
+        209,
+        11
+      ]
+    },
+    {
+      "segment_id": 67,
+      "num_pixels": 40,
+      "length_pixels": 47.28,
+      "direction_deg": 119.44,
+      "curvature": 0.434036,
+      "width_pixels": 10.09,
+      "bbox": [
+        266,
+        314,
+        305,
+        334
+      ],
+      "mean_color": [
+        138.5,
+        134.4,
+        119.0
+      ],
+      "start": [
+        305,
+        314
+      ],
+      "end": [
+        266,
+        334
+      ]
+    },
+    {
+      "segment_id": 68,
+      "num_pixels": 60,
+      "length_pixels": 75.98,
+      "direction_deg": 138.4,
+      "curvature": 0.324992,
+      "width_pixels": 19.26,
+      "bbox": [
+        957,
+        272,
+        1002,
+        327
+      ],
+      "mean_color": [
+        35.6,
+        37.7,
+        45.4
+      ],
+      "start": [
+        1002,
+        272
+      ],
+      "end": [
+        957,
+        327
+      ]
+    },
+    {
+      "segment_id": 69,
+      "num_pixels": 89,
+      "length_pixels": 114.51,
+      "direction_deg": 126.06,
+      "curvature": 0.306937,
+      "width_pixels": 13.66,
+      "bbox": [
+        71,
+        83,
+        159,
+        147
+      ],
+      "mean_color": [
+        72.4,
+        71.6,
+        64.6
+      ],
+      "start": [
+        71,
+        147
+      ],
+      "end": [
+        159,
+        83
+      ]
+    },
+    {
+      "segment_id": 70,
+      "num_pixels": 233,
+      "length_pixels": 263.89,
+      "direction_deg": 11.71,
+      "curvature": 0.346799,
+      "width_pixels": 2.97,
+      "bbox": [
+        295,
+        410,
+        346,
+        642
+      ],
+      "mean_color": [
+        74.4,
+        75.0,
+        70.0
+      ],
+      "start": [
+        295,
+        410
+      ],
+      "end": [
+        320,
+        642
+      ]
+    },
+    {
+      "segment_id": 71,
+      "num_pixels": 11,
+      "length_pixels": 13.31,
+      "direction_deg": 47.55,
+      "curvature": 0.261799,
+      "width_pixels": 8.8,
+      "bbox": [
+        246,
+        8,
+        255,
+        17
+      ],
+      "mean_color": [
+        137.5,
+        133.2,
+        120.0
+      ],
+      "start": [
+        246,
+        8
+      ],
+      "end": [
+        255,
+        17
+      ]
+    },
+    {
+      "segment_id": 72,
+      "num_pixels": 64,
+      "length_pixels": 74.18,
+      "direction_deg": 134.12,
+      "curvature": 0.354696,
+      "width_pixels": 17.22,
+      "bbox": [
+        486,
+        432,
+        530,
+        478
+      ],
+      "mean_color": [
+        100.8,
+        100.0,
+        92.3
+      ],
+      "start": [
+        530,
+        432
+      ],
+      "end": [
+        486,
+        478
+      ]
+    },
+    {
+      "segment_id": 73,
+      "num_pixels": 20,
+      "length_pixels": 19.0,
+      "direction_deg": 0.0,
+      "curvature": 0.0,
+      "width_pixels": 19.99,
+      "bbox": [
+        1014,
+        782,
+        1014,
+        801
+      ],
+      "mean_color": [
+        104.3,
+        105.1,
+        93.6
+      ],
+      "start": [
+        1014,
+        801
+      ],
+      "end": [
+        1014,
+        782
+      ]
+    },
+    {
+      "segment_id": 74,
+      "num_pixels": 22,
+      "length_pixels": 24.73,
+      "direction_deg": 24.38,
+      "curvature": 0.667588,
+      "width_pixels": 2.16,
+      "bbox": [
+        266,
+        41,
+        275,
+        62
+      ],
+      "mean_color": [
+        114.8,
+        114.5,
+        107.8
+      ],
+      "start": [
+        275,
+        62
+      ],
+      "end": [
+        266,
+        41
+      ]
+    },
+    {
+      "segment_id": 75,
+      "num_pixels": 36,
+      "length_pixels": 47.84,
+      "direction_deg": 41.38,
+      "curvature": 0.1848,
+      "width_pixels": 22.68,
+      "bbox": [
+        782,
+        515,
+        813,
+        550
+      ],
+      "mean_color": [
+        68.3,
+        66.2,
+        63.2
+      ],
+      "start": [
+        782,
+        515
+      ],
+      "end": [
+        813,
+        550
+      ]
+    },
+    {
+      "segment_id": 76,
+      "num_pixels": 14,
+      "length_pixels": 15.07,
+      "direction_deg": 161.11,
+      "curvature": 0.523599,
+      "width_pixels": 9.59,
+      "bbox": [
+        1018,
+        340,
+        1023,
+        353
+      ],
+      "mean_color": [
+        114.4,
+        120.4,
+        109.8
+      ],
+      "start": [
+        1018,
+        353
+      ],
+      "end": [
+        1023,
+        340
+      ]
+    },
+    {
+      "segment_id": 77,
+      "num_pixels": 12,
+      "length_pixels": 13.49,
+      "direction_deg": 154.23,
+      "curvature": 0.471239,
+      "width_pixels": 6.93,
+      "bbox": [
+        1017,
+        459,
+        1023,
+        470
+      ],
+      "mean_color": [
+        98.8,
+        90.2,
+        80.8
+      ],
+      "start": [
+        1023,
+        459
+      ],
+      "end": [
+        1017,
+        470
+      ]
+    },
+    {
+      "segment_id": 78,
+      "num_pixels": 96,
+      "length_pixels": 111.57,
+      "direction_deg": 44.01,
+      "curvature": 0.350923,
+      "width_pixels": 5.84,
+      "bbox": [
+        185,
+        652,
+        252,
+        719
+      ],
+      "mean_color": [
+        106.9,
+        96.7,
+        82.7
+      ],
+      "start": [
+        185,
+        653
+      ],
+      "end": [
+        252,
+        719
+      ]
+    },
+    {
+      "segment_id": 79,
+      "num_pixels": 35,
+      "length_pixels": 38.97,
+      "direction_deg": 109.48,
+      "curvature": 0.1666,
+      "width_pixels": 14.28,
+      "bbox": [
+        898,
+        860,
+        931,
+        873
+      ],
+      "mean_color": [
+        75.8,
+        78.8,
+        70.3
+      ],
+      "start": [
+        898,
+        873
+      ],
+      "end": [
+        931,
+        860
+      ]
+    },
+    {
+      "segment_id": 80,
+      "num_pixels": 11,
+      "length_pixels": 11.66,
+      "direction_deg": 70.82,
+      "curvature": 0.523599,
+      "width_pixels": 7.06,
+      "bbox": [
+        685,
+        1019,
+        695,
+        1023
+      ],
+      "mean_color": [
+        100.0,
+        96.5,
+        96.2
+      ],
+      "start": [
+        695,
+        1023
+      ],
+      "end": [
+        685,
+        1019
+      ]
+    },
+    {
+      "segment_id": 81,
+      "num_pixels": 58,
+      "length_pixels": 72.33,
+      "direction_deg": 55.39,
+      "curvature": 0.462824,
+      "width_pixels": 4.53,
+      "bbox": [
+        156,
+        735,
+        211,
+        773
+      ],
+      "mean_color": [
+        105.3,
+        99.4,
+        84.7
+      ],
+      "start": [
+        156,
+        736
+      ],
+      "end": [
+        211,
+        773
+      ]
+    },
+    {
+      "segment_id": 82,
+      "num_pixels": 80,
+      "length_pixels": 101.78,
+      "direction_deg": 128.01,
+      "curvature": 0.312145,
+      "width_pixels": 19.79,
+      "bbox": [
+        934,
+        802,
+        1013,
+        857
+      ],
+      "mean_color": [
+        90.5,
+        90.6,
+        81.7
+      ],
+      "start": [
+        1013,
+        802
+      ],
+      "end": [
+        934,
+        857
+      ]
+    },
+    {
+      "segment_id": 83,
+      "num_pixels": 13,
+      "length_pixels": 13.66,
+      "direction_deg": 22.87,
+      "curvature": 0.499799,
+      "width_pixels": 5.46,
+      "bbox": [
+        379,
+        256,
+        384,
+        267
+      ],
+      "mean_color": [
+        53.8,
+        54.0,
+        60.2
+      ],
+      "start": [
+        379,
+        256
+      ],
+      "end": [
+        384,
+        267
+      ]
+    },
+    {
+      "segment_id": 84,
+      "num_pixels": 16,
+      "length_pixels": 21.21,
+      "direction_deg": 45.0,
+      "curvature": 0.0,
+      "width_pixels": 30.9,
+      "bbox": [
+        96,
+        954,
+        111,
+        969
+      ],
+      "mean_color": [
+        136.5,
+        121.0,
+        94.2
+      ],
+      "start": [
+        111,
+        969
+      ],
+      "end": [
+        96,
+        954
+      ]
+    },
+    {
+      "segment_id": 85,
+      "num_pixels": 21,
+      "length_pixels": 27.46,
+      "direction_deg": 46.66,
+      "curvature": 0.082673,
+      "width_pixels": 15.99,
+      "bbox": [
+        599,
+        893,
+        619,
+        911
+      ],
+      "mean_color": [
+        77.0,
+        76.4,
+        69.9
+      ],
+      "start": [
+        619,
+        911
+      ],
+      "end": [
+        599,
+        893
+      ]
+    },
+    {
+      "segment_id": 86,
+      "num_pixels": 211,
+      "length_pixels": 236.1,
+      "direction_deg": 16.14,
+      "curvature": 0.372031,
+      "width_pixels": 25.36,
+      "bbox": [
+        522,
+        208,
+        584,
+        418
+      ],
+      "mean_color": [
+        54.4,
+        53.6,
+        54.3
+      ],
+      "start": [
+        583,
+        418
+      ],
+      "end": [
+        522,
+        208
+      ]
+    },
+    {
+      "segment_id": 87,
+      "num_pixels": 28,
+      "length_pixels": 34.87,
+      "direction_deg": 41.51,
+      "curvature": 0.302076,
+      "width_pixels": 6.73,
+      "bbox": [
+        531,
+        432,
+        553,
+        456
+      ],
+      "mean_color": [
+        66.5,
+        68.4,
+        62.5
+      ],
+      "start": [
+        553,
+        456
+      ],
+      "end": [
+        531,
+        432
+      ]
+    },
+    {
+      "segment_id": 88,
+      "num_pixels": 29,
+      "length_pixels": 32.56,
+      "direction_deg": 152.12,
+      "curvature": 0.465421,
+      "width_pixels": 25.84,
+      "bbox": [
+        917,
+        861,
+        932,
+        885
+      ],
+      "mean_color": [
+        126.0,
+        124.3,
+        114.9
+      ],
+      "start": [
+        932,
+        861
+      ],
+      "end": [
+        917,
+        885
+      ]
+    },
+    {
+      "segment_id": 89,
+      "num_pixels": 85,
+      "length_pixels": 91.87,
+      "direction_deg": 88.32,
+      "curvature": 0.208178,
+      "width_pixels": 6.54,
+      "bbox": [
+        71,
+        643,
+        155,
+        654
+      ],
+      "mean_color": [
+        111.5,
+        97.5,
+        78.5
+      ],
+      "start": [
+        155,
+        651
+      ],
+      "end": [
+        71,
+        654
+      ]
+    },
+    {
+      "segment_id": 90,
+      "num_pixels": 19,
+      "length_pixels": 20.9,
+      "direction_deg": 45.55,
+      "curvature": 0.369599,
+      "width_pixels": 4.3,
+      "bbox": [
+        155,
+        651,
+        168,
+        663
+      ],
+      "mean_color": [
+        102.1,
+        93.0,
+        78.0
+      ],
+      "start": [
+        155,
+        651
+      ],
+      "end": [
+        168,
+        663
+      ]
+    },
+    {
+      "segment_id": 91,
+      "num_pixels": 14,
+      "length_pixels": 13.83,
+      "direction_deg": 90.0,
+      "curvature": 0.1309,
+      "width_pixels": 6.67,
+      "bbox": [
+        155,
+        650,
+        168,
+        651
+      ],
+      "mean_color": [
+        97.0,
+        88.8,
+        72.2
+      ],
+      "start": [
+        155,
+        651
+      ],
+      "end": [
+        168,
+        651
+      ]
+    },
+    {
+      "segment_id": 92,
+      "num_pixels": 26,
+      "length_pixels": 25.83,
+      "direction_deg": 94.64,
+      "curvature": 0.1309,
+      "width_pixels": 3.33,
+      "bbox": [
+        396,
+        992,
+        421,
+        994
+      ],
+      "mean_color": [
+        127.3,
+        117.6,
+        107.1
+      ],
+      "start": [
+        396,
+        994
+      ],
+      "end": [
+        421,
+        992
+      ]
+    },
+    {
+      "segment_id": 93,
+      "num_pixels": 248,
+      "length_pixels": 280.14,
+      "direction_deg": 108.47,
+      "curvature": 0.434204,
+      "width_pixels": 8.55,
+      "bbox": [
+        241,
+        59,
+        488,
+        132
+      ],
+      "mean_color": [
+        73.0,
+        75.4,
+        70.8
+      ],
+      "start": [
+        488,
+        64
+      ],
+      "end": [
+        241,
+        132
+      ]
+    },
+    {
+      "segment_id": 94,
+      "num_pixels": 12,
+      "length_pixels": 12.66,
+      "direction_deg": 109.01,
+      "curvature": 0.549779,
+      "width_pixels": 7.6,
+      "bbox": [
+        675,
+        0,
+        686,
+        4
+      ],
+      "mean_color": [
+        98.0,
+        94.2,
+        81.2
+      ],
+      "start": [
+        686,
+        0
+      ],
+      "end": [
+        675,
+        4
+      ]
+    },
+    {
+      "segment_id": 95,
+      "num_pixels": 42,
+      "length_pixels": 45.97,
+      "direction_deg": 103.93,
+      "curvature": 0.412334,
+      "width_pixels": 5.6,
+      "bbox": [
+        410,
+        301,
+        451,
+        313
+      ],
+      "mean_color": [
+        112.3,
+        115.6,
+        109.5
+      ],
+      "start": [
+        451,
+        301
+      ],
+      "end": [
+        410,
+        313
+      ]
+    },
+    {
+      "segment_id": 96,
+      "num_pixels": 143,
+      "length_pixels": 155.25,
+      "direction_deg": 13.72,
+      "curvature": 0.300791,
+      "width_pixels": 23.88,
+      "bbox": [
+        489,
+        65,
+        521,
+        207
+      ],
+      "mean_color": [
+        64.8,
+        64.9,
+        65.3
+      ],
+      "start": [
+        521,
+        207
+      ],
+      "end": [
+        489,
+        65
+      ]
+    },
+    {
+      "segment_id": 97,
+      "num_pixels": 15,
+      "length_pixels": 16.07,
+      "direction_deg": 108.8,
+      "curvature": 0.543737,
+      "width_pixels": 6.27,
+      "bbox": [
+        38,
+        1018,
+        52,
+        1023
+      ],
+      "mean_color": [
+        112.6,
+        97.2,
+        75.2
+      ],
+      "start": [
+        38,
+        1023
+      ],
+      "end": [
+        52,
+        1018
+      ]
+    },
+    {
+      "segment_id": 98,
+      "num_pixels": 3,
+      "length_pixels": 2.41,
+      "direction_deg": 28.15,
+      "curvature": 0.785398,
+      "width_pixels": 11.59,
+      "bbox": [
+        169,
+        664,
+        170,
+        666
+      ],
+      "mean_color": [
+        53.0,
+        57.0,
+        43.0
+      ],
+      "start": [
+        170,
+        666
+      ],
+      "end": [
+        169,
+        664
+      ]
+    },
+    {
+      "segment_id": 99,
+      "num_pixels": 10,
+      "length_pixels": 9.83,
+      "direction_deg": 81.16,
+      "curvature": 0.098175,
+      "width_pixels": 26.18,
+      "bbox": [
+        814,
+        555,
+        823,
+        557
+      ],
+      "mean_color": [
+        64.2,
+        59.8,
+        55.5
+      ],
+      "start": [
+        823,
+        557
+      ],
+      "end": [
+        814,
+        555
+      ]
+    },
+    {
+      "segment_id": 100,
+      "num_pixels": 16,
+      "length_pixels": 18.31,
+      "direction_deg": 27.47,
+      "curvature": 0.392699,
+      "width_pixels": 21.38,
+      "bbox": [
+        925,
+        842,
+        933,
+        857
+      ],
+      "mean_color": [
+        62.5,
+        64.2,
+        60.5
+      ],
+      "start": [
+        925,
+        842
+      ],
+      "end": [
+        933,
+        857
+      ]
+    },
+    {
+      "segment_id": 101,
+      "num_pixels": 25,
+      "length_pixels": 29.8,
+      "direction_deg": 151.1,
+      "curvature": 0.614659,
+      "width_pixels": 3.76,
+      "bbox": [
+        206,
+        224,
+        220,
+        248
+      ],
+      "mean_color": [
+        88.0,
+        101.6,
+        95.7
+      ],
+      "start": [
+        220,
+        224
+      ],
+      "end": [
+        206,
+        248
+      ]
+    },
+    {
+      "segment_id": 102,
+      "num_pixels": 27,
+      "length_pixels": 33.04,
+      "direction_deg": 33.51,
+      "curvature": 0.282743,
+      "width_pixels": 15.59,
+      "bbox": [
+        1006,
+        540,
+        1023,
+        566
+      ],
+      "mean_color": [
+        98.2,
+        93.6,
+        86.2
+      ],
+      "start": [
+        1023,
+        566
+      ],
+      "end": [
+        1006,
+        540
+      ]
+    },
+    {
+      "segment_id": 103,
+      "num_pixels": 186,
+      "length_pixels": 235.12,
+      "direction_deg": 35.34,
+      "curvature": 0.371357,
+      "width_pixels": 23.77,
+      "bbox": [
+        486,
+        480,
+        613,
+        659
+      ],
+      "mean_color": [
+        73.6,
+        70.9,
+        67.2
+      ],
+      "start": [
+        486,
+        480
+      ],
+      "end": [
+        613,
+        659
+      ]
+    },
+    {
+      "segment_id": 104,
+      "num_pixels": 52,
+      "length_pixels": 62.18,
+      "direction_deg": 57.81,
+      "curvature": 0.345575,
+      "width_pixels": 5.34,
+      "bbox": [
+        19,
+        627,
+        70,
+        654
+      ],
+      "mean_color": [
+        128.4,
+        112.8,
+        92.1
+      ],
+      "start": [
+        19,
+        627
+      ],
+      "end": [
+        70,
+        654
+      ]
+    },
+    {
+      "segment_id": 105,
+      "num_pixels": 69,
+      "length_pixels": 81.25,
+      "direction_deg": 117.25,
+      "curvature": 0.527506,
+      "width_pixels": 15.28,
+      "bbox": [
+        554,
+        121,
+        622,
+        153
+      ],
+      "mean_color": [
+        125.2,
+        125.6,
+        115.2
+      ],
+      "start": [
+        622,
+        121
+      ],
+      "end": [
+        554,
+        153
+      ]
+    },
+    {
+      "segment_id": 106,
+      "num_pixels": 40,
+      "length_pixels": 46.46,
+      "direction_deg": 112.84,
+      "curvature": 0.434036,
+      "width_pixels": 44.27,
+      "bbox": [
+        823,
+        697,
+        860,
+        717
+      ],
+      "mean_color": [
+        80.0,
+        79.5,
+        75.8
+      ],
+      "start": [
+        860,
+        697
+      ],
+      "end": [
+        823,
+        717
+      ]
+    },
+    {
+      "segment_id": 107,
+      "num_pixels": 160,
+      "length_pixels": 190.89,
+      "direction_deg": 26.68,
+      "curvature": 0.576621,
+      "width_pixels": 7.46,
+      "bbox": [
+        931,
+        629,
+        1014,
+        782
+      ],
+      "mean_color": [
+        118.8,
+        118.6,
+        109.3
+      ],
+      "start": [
+        931,
+        629
+      ],
+      "end": [
+        1014,
+        782
+      ]
+    },
+    {
+      "segment_id": 108,
+      "num_pixels": 16,
+      "length_pixels": 16.66,
+      "direction_deg": 104.24,
+      "curvature": 0.392699,
+      "width_pixels": 5.5,
+      "bbox": [
+        338,
+        344,
+        353,
+        348
+      ],
+      "mean_color": [
+        86.0,
+        82.2,
+        71.7
+      ],
+      "start": [
+        353,
+        344
+      ],
+      "end": [
+        338,
+        348
+      ]
+    },
+    {
+      "segment_id": 109,
+      "num_pixels": 246,
+      "length_pixels": 278.14,
+      "direction_deg": 18.53,
+      "curvature": 0.325103,
+      "width_pixels": 14.49,
+      "bbox": [
+        923,
+        26,
+        1002,
+        271
+      ],
+      "mean_color": [
+        46.5,
+        48.0,
+        53.0
+      ],
+      "start": [
+        1002,
+        271
+      ],
+      "end": [
+        924,
+        26
+      ]
+    },
+    {
+      "segment_id": 110,
+      "num_pixels": 23,
+      "length_pixels": 27.38,
+      "direction_deg": 122.14,
+      "curvature": 0.411399,
+      "width_pixels": 7.36,
+      "bbox": [
+        46,
+        198,
+        68,
+        211
+      ],
+      "mean_color": [
+        82.4,
+        80.8,
+        69.5
+      ],
+      "start": [
+        46,
+        211
+      ],
+      "end": [
+        68,
+        198
+      ]
+    },
+    {
+      "segment_id": 111,
+      "num_pixels": 12,
+      "length_pixels": 14.73,
+      "direction_deg": 139.76,
+      "curvature": 0.15708,
+      "width_pixels": 9.6,
+      "bbox": [
+        1014,
+        771,
+        1023,
+        782
+      ],
+      "mean_color": [
+        121.8,
+        117.2,
+        105.5
+      ],
+      "start": [
+        1014,
+        782
+      ],
+      "end": [
+        1023,
+        771
+      ]
+    },
+    {
+      "segment_id": 112,
+      "num_pixels": 15,
+      "length_pixels": 16.9,
+      "direction_deg": 114.53,
+      "curvature": 0.422907,
+      "width_pixels": 11.73,
+      "bbox": [
+        246,
+        0,
+        260,
+        7
+      ],
+      "mean_color": [
+        92.4,
+        84.4,
+        72.4
+      ],
+      "start": [
+        246,
+        7
+      ],
+      "end": [
+        260,
+        0
+      ]
+    },
+    {
+      "segment_id": 113,
+      "num_pixels": 13,
+      "length_pixels": 13.66,
+      "direction_deg": 71.67,
+      "curvature": 0.499799,
+      "width_pixels": 8.53,
+      "bbox": [
+        663,
+        0,
+        675,
+        4
+      ],
+      "mean_color": [
+        79.4,
+        75.4,
+        67.0
+      ],
+      "start": [
+        675,
+        4
+      ],
+      "end": [
+        663,
+        0
+      ]
+    },
+    {
+      "segment_id": 114,
+      "num_pixels": 15,
+      "length_pixels": 15.24,
+      "direction_deg": 12.8,
+      "curvature": 0.362491,
+      "width_pixels": 7.33,
+      "bbox": [
+        675,
+        4,
+        678,
+        18
+      ],
+      "mean_color": [
+        89.2,
+        85.2,
+        78.6
+      ],
+      "start": [
+        675,
+        4
+      ],
+      "end": [
+        678,
+        18
+      ]
+    },
+    {
+      "segment_id": 115,
+      "num_pixels": 52,
+      "length_pixels": 65.5,
+      "direction_deg": 127.49,
+      "curvature": 0.314159,
+      "width_pixels": 18.9,
+      "bbox": [
+        614,
+        622,
+        663,
+        659
+      ],
+      "mean_color": [
+        52.5,
+        51.0,
+        55.4
+      ],
+      "start": [
+        614,
+        659
+      ],
+      "end": [
+        663,
+        622
+      ]
+    },
+    {
+      "segment_id": 116,
+      "num_pixels": 31,
+      "length_pixels": 39.11,
+      "direction_deg": 140.21,
+      "curvature": 0.324992,
+      "width_pixels": 14.91,
+      "bbox": [
+        864,
+        912,
+        887,
+        941
+      ],
+      "mean_color": [
+        117.2,
+        116.5,
+        104.4
+      ],
+      "start": [
+        864,
+        941
+      ],
+      "end": [
+        887,
+        912
+      ]
+    },
+    {
+      "segment_id": 117,
+      "num_pixels": 40,
+      "length_pixels": 43.14,
+      "direction_deg": 6.09,
+      "curvature": 0.351362,
+      "width_pixels": 12.24,
+      "bbox": [
+        778,
+        475,
+        785,
+        514
+      ],
+      "mean_color": [
+        83.0,
+        79.7,
+        76.5
+      ],
+      "start": [
+        782,
+        514
+      ],
+      "end": [
+        778,
+        475
+      ]
+    },
+    {
+      "segment_id": 118,
+      "num_pixels": 65,
+      "length_pixels": 87.61,
+      "direction_deg": 134.59,
+      "curvature": 0.137133,
+      "width_pixels": 10.55,
+      "bbox": [
+        831,
+        474,
+        891,
+        535
+      ],
+      "mean_color": [
+        167.9,
+        159.8,
+        148.5
+      ],
+      "start": [
+        831,
+        535
+      ],
+      "end": [
+        891,
+        474
+      ]
+    },
+    {
+      "segment_id": 119,
+      "num_pixels": 24,
+      "length_pixels": 30.04,
+      "direction_deg": 52.76,
+      "curvature": 0.285599,
+      "width_pixels": 14.56,
+      "bbox": [
+        550,
+        1006,
+        573,
+        1023
+      ],
+      "mean_color": [
+        83.6,
+        79.6,
+        77.8
+      ],
+      "start": [
+        573,
+        1023
+      ],
+      "end": [
+        550,
+        1006
+      ]
+    },
+    {
+      "segment_id": 120,
+      "num_pixels": 69,
+      "length_pixels": 82.5,
+      "direction_deg": 58.08,
+      "curvature": 0.316504,
+      "width_pixels": 8.68,
+      "bbox": [
+        221,
+        806,
+        289,
+        839
+      ],
+      "mean_color": [
+        105.9,
+        96.0,
+        79.0
+      ],
+      "start": [
+        289,
+        837
+      ],
+      "end": [
+        221,
+        806
+      ]
+    },
+    {
+      "segment_id": 121,
+      "num_pixels": 14,
+      "length_pixels": 14.24,
+      "direction_deg": 169.35,
+      "curvature": 0.327249,
+      "width_pixels": 15.86,
+      "bbox": [
+        289,
+        824,
+        292,
+        837
+      ],
+      "mean_color": [
+        146.4,
+        131.0,
+        113.4
+      ],
+      "start": [
+        289,
+        837
+      ],
+      "end": [
+        292,
+        824
+      ]
+    },
+    {
+      "segment_id": 122,
+      "num_pixels": 8,
+      "length_pixels": 9.49,
+      "direction_deg": 40.85,
+      "curvature": 0.261799,
+      "width_pixels": 19.18,
+      "bbox": [
+        289,
+        837,
+        295,
+        844
+      ],
+      "mean_color": [
+        185.3,
+        174.3,
+        158.0
+      ],
+      "start": [
+        289,
+        837
+      ],
+      "end": [
+        295,
+        844
+      ]
+    },
+    {
+      "segment_id": 123,
+      "num_pixels": 167,
+      "length_pixels": 214.88,
+      "direction_deg": 146.18,
+      "curvature": 0.437919,
+      "width_pixels": 2.75,
+      "bbox": [
+        696,
+        555,
+        814,
+        721
+      ],
+      "mean_color": [
+        118.3,
+        115.9,
+        103.6
+      ],
+      "start": [
+        696,
+        721
+      ],
+      "end": [
+        814,
+        555
+      ]
+    },
+    {
+      "segment_id": 124,
+      "num_pixels": 19,
+      "length_pixels": 24.21,
+      "direction_deg": 41.34,
+      "curvature": 0.1386,
+      "width_pixels": 5.8,
+      "bbox": [
+        878,
+        969,
+        893,
+        987
+      ],
+      "mean_color": [
+        105.6,
+        98.6,
+        86.6
+      ],
+      "start": [
+        878,
+        969
+      ],
+      "end": [
+        893,
+        987
+      ]
+    },
+    {
+      "segment_id": 125,
+      "num_pixels": 16,
+      "length_pixels": 17.07,
+      "direction_deg": 19.29,
+      "curvature": 0.504899,
+      "width_pixels": 14.89,
+      "bbox": [
+        345,
+        188,
+        350,
+        203
+      ],
+      "mean_color": [
+        124.8,
+        128.3,
+        120.5
+      ],
+      "start": [
+        350,
+        203
+      ],
+      "end": [
+        345,
+        188
+      ]
+    },
+    {
+      "segment_id": 126,
+      "num_pixels": 26,
+      "length_pixels": 32.04,
+      "direction_deg": 124.99,
+      "curvature": 0.294524,
+      "width_pixels": 15.92,
+      "bbox": [
+        524,
+        1006,
+        549,
+        1023
+      ],
+      "mean_color": [
+        66.8,
+        63.2,
+        59.9
+      ],
+      "start": [
+        524,
+        1023
+      ],
+      "end": [
+        549,
+        1006
+      ]
+    },
+    {
+      "segment_id": 127,
+      "num_pixels": 14,
+      "length_pixels": 15.07,
+      "direction_deg": 71.11,
+      "curvature": 0.523599,
+      "width_pixels": 7.06,
+      "bbox": [
+        115,
+        1018,
+        128,
+        1023
+      ],
+      "mean_color": [
+        102.2,
+        95.4,
+        70.0
+      ],
+      "start": [
+        128,
+        1023
+      ],
+      "end": [
+        115,
+        1018
+      ]
+    },
+    {
+      "segment_id": 128,
+      "num_pixels": 42,
+      "length_pixels": 45.97,
+      "direction_deg": 89.36,
+      "curvature": 0.471239,
+      "width_pixels": 10.4,
+      "bbox": [
+        712,
+        0,
+        753,
+        6
+      ],
+      "mean_color": [
+        108.1,
+        109.2,
+        103.4
+      ],
+      "start": [
+        712,
+        0
+      ],
+      "end": [
+        753,
+        0
+      ]
+    },
+    {
+      "segment_id": 129,
+      "num_pixels": 12,
+      "length_pixels": 12.66,
+      "direction_deg": 19.01,
+      "curvature": 0.549779,
+      "width_pixels": 6.0,
+      "bbox": [
+        783,
+        42,
+        787,
+        53
+      ],
+      "mean_color": [
+        95.8,
+        94.2,
+        77.8
+      ],
+      "start": [
+        783,
+        42
+      ],
+      "end": [
+        787,
+        53
+      ]
+    },
+    {
+      "segment_id": 130,
+      "num_pixels": 23,
+      "length_pixels": 25.31,
+      "direction_deg": 21.5,
+      "curvature": 0.598399,
+      "width_pixels": 4.56,
+      "bbox": [
+        554,
+        457,
+        562,
+        479
+      ],
+      "mean_color": [
+        59.2,
+        70.8,
+        58.5
+      ],
+      "start": [
+        562,
+        479
+      ],
+      "end": [
+        554,
+        457
+      ]
+    },
+    {
+      "segment_id": 131,
+      "num_pixels": 5,
+      "length_pixels": 4.0,
+      "direction_deg": 0.0,
+      "curvature": 0.0,
+      "width_pixels": 30.39,
+      "bbox": [
+        814,
+        551,
+        814,
+        555
+      ],
+      "mean_color": [
+        89.5,
+        89.5,
+        84.5
+      ],
+      "start": [
+        814,
+        551
+      ],
+      "end": [
+        814,
+        555
+      ]
+    },
+    {
+      "segment_id": 132,
+      "num_pixels": 12,
+      "length_pixels": 12.66,
+      "direction_deg": 19.01,
+      "curvature": 0.549779,
+      "width_pixels": 6.27,
+      "bbox": [
+        1019,
+        970,
+        1023,
+        981
+      ],
+      "mean_color": [
+        147.0,
+        148.5,
+        140.0
+      ],
+      "start": [
+        1023,
+        981
+      ],
+      "end": [
+        1019,
+        970
+      ]
+    },
+    {
+      "segment_id": 133,
+      "num_pixels": 163,
+      "length_pixels": 205.08,
+      "direction_deg": 34.1,
+      "curvature": 0.487825,
+      "width_pixels": 21.34,
+      "bbox": [
+        583,
+        419,
+        699,
+        569
+      ],
+      "mean_color": [
+        51.7,
+        51.8,
+        53.9
+      ],
+      "start": [
+        583,
+        419
+      ],
+      "end": [
+        699,
+        569
+      ]
+    },
+    {
+      "segment_id": 134,
+      "num_pixels": 37,
+      "length_pixels": 40.97,
+      "direction_deg": 14.0,
+      "curvature": 0.17952,
+      "width_pixels": 19.04,
+      "bbox": [
+        876,
+        875,
+        887,
+        911
+      ],
+      "mean_color": [
+        78.7,
+        93.6,
+        78.8
+      ],
+      "start": [
+        877,
+        875
+      ],
+      "end": [
+        887,
+        911
+      ]
+    },
+    {
+      "segment_id": 135,
+      "num_pixels": 19,
+      "length_pixels": 22.14,
+      "direction_deg": 61.37,
+      "curvature": 0.415799,
+      "width_pixels": 9.3,
+      "bbox": [
+        542,
+        0,
+        560,
+        10
+      ],
+      "mean_color": [
+        116.3,
+        110.0,
+        104.1
+      ],
+      "start": [
+        542,
+        0
+      ],
+      "end": [
+        560,
+        10
+      ]
+    },
+    {
+      "segment_id": 136,
+      "num_pixels": 55,
+      "length_pixels": 67.25,
+      "direction_deg": 143.81,
+      "curvature": 0.237101,
+      "width_pixels": 17.74,
+      "bbox": [
+        664,
+        570,
+        699,
+        621
+      ],
+      "mean_color": [
+        46.4,
+        46.7,
+        52.6
+      ],
+      "start": [
+        664,
+        621
+      ],
+      "end": [
+        699,
+        570
+      ]
+    },
+    {
+      "segment_id": 137,
+      "num_pixels": 22,
+      "length_pixels": 25.97,
+      "direction_deg": 118.62,
+      "curvature": 0.431969,
+      "width_pixels": 13.27,
+      "bbox": [
+        125,
+        0,
+        146,
+        12
+      ],
+      "mean_color": [
+        86.2,
+        77.2,
+        72.8
+      ],
+      "start": [
+        146,
+        0
+      ],
+      "end": [
+        125,
+        12
+      ]
+    },
+    {
+      "segment_id": 138,
+      "num_pixels": 19,
+      "length_pixels": 24.21,
+      "direction_deg": 48.58,
+      "curvature": 0.277199,
+      "width_pixels": 6.2,
+      "bbox": [
+        938,
+        421,
+        955,
+        437
+      ],
+      "mean_color": [
+        142.4,
+        142.3,
+        134.6
+      ],
+      "start": [
+        955,
+        437
+      ],
+      "end": [
+        938,
+        421
+      ]
+    },
+    {
+      "segment_id": 139,
+      "num_pixels": 27,
+      "length_pixels": 31.38,
+      "direction_deg": 34.69,
+      "curvature": 0.345575,
+      "width_pixels": 6.33,
+      "bbox": [
+        266,
+        191,
+        281,
+        215
+      ],
+      "mean_color": [
+        127.2,
+        129.7,
+        129.3
+      ],
+      "start": [
+        281,
+        215
+      ],
+      "end": [
+        266,
+        191
+      ]
+    },
+    {
+      "segment_id": 140,
+      "num_pixels": 280,
+      "length_pixels": 306.34,
+      "direction_deg": 13.68,
+      "curvature": 0.307944,
+      "width_pixels": 12.6,
+      "bbox": [
+        29,
+        674,
+        95,
+        953
+      ],
+      "mean_color": [
+        124.9,
+        106.4,
+        83.4
+      ],
+      "start": [
+        29,
+        674
+      ],
+      "end": [
+        95,
+        953
+      ]
+    },
+    {
+      "segment_id": 141,
+      "num_pixels": 14,
+      "length_pixels": 14.66,
+      "direction_deg": 165.85,
+      "curvature": 0.392699,
+      "width_pixels": 5.6,
+      "bbox": [
+        1019,
+        956,
+        1023,
+        969
+      ],
+      "mean_color": [
+        95.4,
+        103.8,
+        94.4
+      ],
+      "start": [
+        1023,
+        956
+      ],
+      "end": [
+        1019,
+        969
+      ]
+    },
+    {
+      "segment_id": 142,
+      "num_pixels": 39,
+      "length_pixels": 45.04,
+      "direction_deg": 132.35,
+      "curvature": 0.403313,
+      "width_pixels": 18.64,
+      "bbox": [
+        888,
+        885,
+        917,
+        911
+      ],
+      "mean_color": [
+        98.1,
+        97.8,
+        90.1
+      ],
+      "start": [
+        888,
+        911
+      ],
+      "end": [
+        917,
+        885
+      ]
+    },
+    {
+      "segment_id": 143,
+      "num_pixels": 37,
+      "length_pixels": 37.24,
+      "direction_deg": 92.57,
+      "curvature": 0.1122,
+      "width_pixels": 20.65,
+      "bbox": [
+        209,
+        8,
+        245,
+        11
+      ],
+      "mean_color": [
+        97.4,
+        92.1,
+        82.4
+      ],
+      "start": [
+        245,
+        8
+      ],
+      "end": [
+        209,
+        11
+      ]
+    },
+    {
+      "segment_id": 144,
+      "num_pixels": 30,
+      "length_pixels": 34.8,
+      "direction_deg": 117.4,
+      "curvature": 0.364649,
+      "width_pixels": 33.52,
+      "bbox": [
+        644,
+        109,
+        673,
+        123
+      ],
+      "mean_color": [
+        60.3,
+        59.9,
+        58.3
+      ],
+      "start": [
+        644,
+        123
+      ],
+      "end": [
+        673,
+        109
+      ]
+    },
+    {
+      "segment_id": 145,
+      "num_pixels": 32,
+      "length_pixels": 36.38,
+      "direction_deg": 21.83,
+      "curvature": 0.314159,
+      "width_pixels": 6.0,
+      "bbox": [
+        374,
+        418,
+        387,
+        449
+      ],
+      "mean_color": [
+        103.7,
+        115.0,
+        113.9
+      ],
+      "start": [
+        374,
+        418
+      ],
+      "end": [
+        387,
+        449
+      ]
+    },
+    {
+      "segment_id": 146,
+      "num_pixels": 16,
+      "length_pixels": 15.83,
+      "direction_deg": 8.65,
+      "curvature": 0.224399,
+      "width_pixels": 9.0,
+      "bbox": [
+        71,
+        655,
+        73,
+        670
+      ],
+      "mean_color": [
+        126.7,
+        110.7,
+        85.5
+      ],
+      "start": [
+        71,
+        655
+      ],
+      "end": [
+        73,
+        670
+      ]
+    },
+    {
+      "segment_id": 147,
+      "num_pixels": 11,
+      "length_pixels": 10.0,
+      "direction_deg": 0.0,
+      "curvature": 0.0,
+      "width_pixels": 9.33,
+      "bbox": [
+        169,
+        652,
+        169,
+        662
+      ],
+      "mean_color": [
+        92.8,
+        83.8,
+        59.0
+      ],
+      "start": [
+        169,
+        662
+      ],
+      "end": [
+        169,
+        652
+      ]
+    },
+    {
+      "segment_id": 148,
+      "num_pixels": 17,
+      "length_pixels": 21.8,
+      "direction_deg": 133.0,
+      "curvature": 0.15708,
+      "width_pixels": 15.59,
+      "bbox": [
+        814,
+        536,
+        830,
+        550
+      ],
+      "mean_color": [
+        93.2,
+        90.2,
+        85.5
+      ],
+      "start": [
+        830,
+        536
+      ],
+      "end": [
+        814,
+        550
+      ]
+    },
+    {
+      "segment_id": 149,
+      "num_pixels": 9,
+      "length_pixels": 10.07,
+      "direction_deg": 32.6,
+      "curvature": 0.560999,
+      "width_pixels": 6.4,
+      "bbox": [
+        295,
+        845,
+        300,
+        853
+      ],
+      "mean_color": [
+        103.3,
+        98.0,
+        74.7
+      ],
+      "start": [
+        300,
+        853
+      ],
+      "end": [
+        295,
+        845
+      ]
+    },
+    {
+      "segment_id": 150,
+      "num_pixels": 63,
+      "length_pixels": 66.97,
+      "direction_deg": 10.08,
+      "curvature": 0.309009,
+      "width_pixels": 17.13,
+      "bbox": [
+        612,
+        660,
+        623,
+        722
+      ],
+      "mean_color": [
+        65.7,
+        65.8,
+        62.3
+      ],
+      "start": [
+        623,
+        722
+      ],
+      "end": [
+        613,
+        660
+      ]
+    },
+    {
+      "segment_id": 151,
+      "num_pixels": 17,
+      "length_pixels": 18.49,
+      "direction_deg": 7.86,
+      "curvature": 0.575959,
+      "width_pixels": 29.28,
+      "bbox": [
+        330,
+        140,
+        334,
+        156
+      ],
+      "mean_color": [
+        112.2,
+        108.2,
+        100.0
+      ],
+      "start": [
+        332,
+        140
+      ],
+      "end": [
+        334,
+        156
+      ]
+    },
+    {
+      "segment_id": 152,
+      "num_pixels": 69,
+      "length_pixels": 78.36,
+      "direction_deg": 133.63,
+      "curvature": 0.19928,
+      "width_pixels": 48.32,
+      "bbox": [
+        882,
+        629,
+        930,
+        674
+      ],
+      "mean_color": [
+        64.3,
+        65.5,
+        64.2
+      ],
+      "start": [
+        930,
+        629
+      ],
+      "end": [
+        882,
+        674
+      ]
+    },
+    {
+      "segment_id": 153,
+      "num_pixels": 117,
+      "length_pixels": 136.71,
+      "direction_deg": 114.25,
+      "curvature": 0.327818,
+      "width_pixels": 20.02,
+      "bbox": [
+        674,
+        55,
+        787,
+        108
+      ],
+      "mean_color": [
+        45.0,
+        48.2,
+        45.8
+      ],
+      "start": [
+        787,
+        55
+      ],
+      "end": [
+        674,
+        108
+      ]
+    },
+    {
+      "segment_id": 154,
+      "num_pixels": 35,
+      "length_pixels": 41.46,
+      "direction_deg": 29.83,
+      "curvature": 0.214199,
+      "width_pixels": 15.99,
+      "bbox": [
+        824,
+        558,
+        843,
+        591
+      ],
+      "mean_color": [
+        54.8,
+        53.3,
+        56.7
+      ],
+      "start": [
+        843,
+        591
+      ],
+      "end": [
+        824,
+        558
+      ]
+    },
+    {
+      "segment_id": 155,
+      "num_pixels": 18,
+      "length_pixels": 20.31,
+      "direction_deg": 115.5,
+      "curvature": 0.343612,
+      "width_pixels": 38.2,
+      "bbox": [
+        550,
+        964,
+        567,
+        972
+      ],
+      "mean_color": [
+        61.7,
+        57.8,
+        57.0
+      ],
+      "start": [
+        567,
+        964
+      ],
+      "end": [
+        550,
+        972
+      ]
+    },
+    {
+      "segment_id": 156,
+      "num_pixels": 19,
+      "length_pixels": 20.9,
+      "direction_deg": 107.6,
+      "curvature": 0.554399,
+      "width_pixels": 7.0,
+      "bbox": [
+        925,
+        19,
+        943,
+        25
+      ],
+      "mean_color": [
+        141.3,
+        149.0,
+        138.6
+      ],
+      "start": [
+        925,
+        25
+      ],
+      "end": [
+        943,
+        20
+      ]
+    },
+    {
+      "segment_id": 157,
+      "num_pixels": 83,
+      "length_pixels": 103.95,
+      "direction_deg": 127.13,
+      "curvature": 0.387851,
+      "width_pixels": 13.9,
+      "bbox": [
+        700,
+        515,
+        781,
+        569
+      ],
+      "mean_color": [
+        46.6,
+        48.8,
+        50.9
+      ],
+      "start": [
+        781,
+        515
+      ],
+      "end": [
+        700,
+        569
+      ]
+    },
+    {
+      "segment_id": 158,
+      "num_pixels": 37,
+      "length_pixels": 40.14,
+      "direction_deg": 165.07,
+      "curvature": 0.224399,
+      "width_pixels": 6.9,
+      "bbox": [
+        600,
+        178,
+        608,
+        214
+      ],
+      "mean_color": [
+        132.7,
+        130.6,
+        114.8
+      ],
+      "start": [
+        608,
+        178
+      ],
+      "end": [
+        602,
+        214
+      ]
+    },
+    {
+      "segment_id": 159,
+      "num_pixels": 21,
+      "length_pixels": 27.87,
+      "direction_deg": 133.51,
+      "curvature": 0.082673,
+      "width_pixels": 5.52,
+      "bbox": [
+        329,
+        204,
+        349,
+        223
+      ],
+      "mean_color": [
+        141.3,
+        145.6,
+        140.0
+      ],
+      "start": [
+        349,
+        204
+      ],
+      "end": [
+        329,
+        223
+      ]
+    },
+    {
+      "segment_id": 160,
+      "num_pixels": 13,
+      "length_pixels": 14.9,
+      "direction_deg": 56.74,
+      "curvature": 0.713998,
+      "width_pixels": 6.13,
+      "bbox": [
+        913,
+        17,
+        924,
+        25
+      ],
+      "mean_color": [
+        118.4,
+        120.6,
+        109.8
+      ],
+      "start": [
+        913,
+        17
+      ],
+      "end": [
+        924,
+        25
+      ]
+    },
+    {
+      "segment_id": 161,
+      "num_pixels": 93,
+      "length_pixels": 104.43,
+      "direction_deg": 146.11,
+      "curvature": 0.379753,
+      "width_pixels": 10.04,
+      "bbox": [
+        44,
+        954,
+        94,
+        1018
+      ],
+      "mean_color": [
+        157.4,
+        135.0,
+        113.6
+      ],
+      "start": [
+        52,
+        1018
+      ],
+      "end": [
+        94,
+        954
+      ]
+    },
+    {
+      "segment_id": 162,
+      "num_pixels": 32,
+      "length_pixels": 32.24,
+      "direction_deg": 7.72,
+      "curvature": 0.15708,
+      "width_pixels": 48.77,
+      "bbox": [
+        547,
+        974,
+        550,
+        1005
+      ],
+      "mean_color": [
+        78.5,
+        78.4,
+        76.5
+      ],
+      "start": [
+        550,
+        1005
+      ],
+      "end": [
+        547,
+        974
+      ]
+    },
+    {
+      "segment_id": 163,
+      "num_pixels": 147,
+      "length_pixels": 170.44,
+      "direction_deg": 158.75,
+      "curvature": 0.514571,
+      "width_pixels": 3.52,
+      "bbox": [
+        204,
+        335,
+        265,
+        479
+      ],
+      "mean_color": [
+        113.3,
+        111.8,
+        102.8
+      ],
+      "start": [
+        265,
+        335
+      ],
+      "end": [
+        204,
+        479
+      ]
+    },
+    {
+      "segment_id": 164,
+      "num_pixels": 29,
+      "length_pixels": 30.49,
+      "direction_deg": 169.36,
+      "curvature": 0.261799,
+      "width_pixels": 15.26,
+      "bbox": [
+        554,
+        428,
+        560,
+        456
+      ],
+      "mean_color": [
+        154.3,
+        139.7,
+        127.4
+      ],
+      "start": [
+        554,
+        456
+      ],
+      "end": [
+        560,
+        428
+      ]
+    },
+    {
+      "segment_id": 165,
+      "num_pixels": 32,
+      "length_pixels": 35.14,
+      "direction_deg": 16.07,
+      "curvature": 0.497419,
+      "width_pixels": 10.34,
+      "bbox": [
+        211,
+        774,
+        220,
+        805
+      ],
+      "mean_color": [
+        112.2,
+        100.6,
+        82.5
+      ],
+      "start": [
+        212,
+        774
+      ],
+      "end": [
+        220,
+        805
+      ]
+    },
+    {
+      "segment_id": 166,
+      "num_pixels": 266,
+      "length_pixels": 299.38,
+      "direction_deg": 120.12,
+      "curvature": 0.324274,
+      "width_pixels": 7.01,
+      "bbox": [
+        151,
+        844,
+        332,
+        968
+      ],
+      "mean_color": [
+        122.9,
+        111.8,
+        92.3
+      ],
+      "start": [
+        296,
+        844
+      ],
+      "end": [
+        151,
+        961
+      ]
+    },
+    {
+      "segment_id": 167,
+      "num_pixels": 30,
+      "length_pixels": 41.01,
+      "direction_deg": 45.0,
+      "curvature": 0.0,
+      "width_pixels": 4.6,
+      "bbox": [
+        634,
+        592,
+        663,
+        621
+      ],
+      "mean_color": [
+        95.4,
+        96.6,
+        88.6
+      ],
+      "start": [
+        634,
+        592
+      ],
+      "end": [
+        663,
+        621
+      ]
+    },
+    {
+      "segment_id": 168,
+      "num_pixels": 171,
+      "length_pixels": 214.74,
+      "direction_deg": 35.53,
+      "curvature": 0.450791,
+      "width_pixels": 33.12,
+      "bbox": [
+        204,
+        480,
+        319,
+        643
+      ],
+      "mean_color": [
+        97.8,
+        96.4,
+        93.9
+      ],
+      "start": [
+        204,
+        480
+      ],
+      "end": [
+        319,
+        643
+      ]
+    },
+    {
+      "segment_id": 169,
+      "num_pixels": 10,
+      "length_pixels": 9.0,
+      "direction_deg": 90.0,
+      "curvature": 0.0,
+      "width_pixels": 8.4,
+      "bbox": [
+        253,
+        720,
+        262,
+        720
+      ],
+      "mean_color": [
+        109.5,
+        103.8,
+        87.0
+      ],
+      "start": [
+        262,
+        720
+      ],
+      "end": [
+        253,
+        720
+      ]
+    },
+    {
+      "segment_id": 170,
+      "num_pixels": 36,
+      "length_pixels": 39.97,
+      "direction_deg": 18.71,
+      "curvature": 0.2079,
+      "width_pixels": 15.75,
+      "bbox": [
+        864,
+        840,
+        877,
+        874
+      ],
+      "mean_color": [
+        85.8,
+        89.9,
+        76.6
+      ],
+      "start": [
+        877,
+        874
+      ],
+      "end": [
+        864,
+        840
+      ]
+    },
+    {
+      "segment_id": 171,
+      "num_pixels": 28,
+      "length_pixels": 29.49,
+      "direction_deg": 99.58,
+      "curvature": 0.332284,
+      "width_pixels": 20.05,
+      "bbox": [
+        532,
+        426,
+        559,
+        431
+      ],
+      "mean_color": [
+        45.5,
+        49.2,
+        50.8
+      ],
+      "start": [
+        559,
+        427
+      ],
+      "end": [
+        532,
+        431
+      ]
+    },
+    {
+      "segment_id": 172,
+      "num_pixels": 22,
+      "length_pixels": 24.31,
+      "direction_deg": 109.01,
+      "curvature": 0.549779,
+      "width_pixels": 33.19,
+      "bbox": [
+        561,
+        419,
+        582,
+        427
+      ],
+      "mean_color": [
+        111.9,
+        103.1,
+        92.9
+      ],
+      "start": [
+        582,
+        419
+      ],
+      "end": [
+        561,
+        427
+      ]
+    },
+    {
+      "segment_id": 173,
+      "num_pixels": 25,
+      "length_pixels": 31.87,
+      "direction_deg": 38.47,
+      "curvature": 0.239034,
+      "width_pixels": 10.08,
+      "bbox": [
+        891,
+        474,
+        910,
+        498
+      ],
+      "mean_color": [
+        171.0,
+        154.4,
+        144.7
+      ],
+      "start": [
+        910,
+        498
+      ],
+      "end": [
+        891,
+        474
+      ]
+    },
+    {
+      "segment_id": 174,
+      "num_pixels": 24,
+      "length_pixels": 26.31,
+      "direction_deg": 108.58,
+      "curvature": 0.535499,
+      "width_pixels": 18.71,
+      "bbox": [
+        462,
+        479,
+        485,
+        487
+      ],
+      "mean_color": [
+        79.0,
+        76.0,
+        72.9
+      ],
+      "start": [
+        462,
+        487
+      ],
+      "end": [
+        485,
+        479
+      ]
+    },
+    {
+      "segment_id": 175,
+      "num_pixels": 269,
+      "length_pixels": 328.89,
+      "direction_deg": 119.06,
+      "curvature": 0.661852,
+      "width_pixels": 1.0,
+      "bbox": [
+        595,
+        840,
+        863,
+        987
+      ],
+      "mean_color": [
+        103.0,
+        99.3,
+        89.8
+      ],
+      "start": [
+        863,
+        840
+      ],
+      "end": [
+        595,
+        987
+      ]
+    },
+    {
+      "segment_id": 176,
+      "num_pixels": 65,
+      "length_pixels": 89.68,
+      "direction_deg": 44.42,
+      "curvature": 0.049867,
+      "width_pixels": 10.14,
+      "bbox": [
+        823,
+        717,
+        886,
+        780
+      ],
+      "mean_color": [
+        124.9,
+        121.2,
+        113.0
+      ],
+      "start": [
+        886,
+        780
+      ],
+      "end": [
+        823,
+        717
+      ]
+    },
+    {
+      "segment_id": 177,
+      "num_pixels": 7,
+      "length_pixels": 6.0,
+      "direction_deg": 90.0,
+      "curvature": 0.0,
+      "width_pixels": 28.59,
+      "bbox": [
+        13,
+        254,
+        19,
+        254
+      ],
+      "mean_color": [
+        53.0,
+        46.3,
+        52.3
+      ],
+      "start": [
+        13,
+        254
+      ],
+      "end": [
+        19,
+        254
+      ]
+    },
+    {
+      "segment_id": 178,
+      "num_pixels": 37,
+      "length_pixels": 43.46,
+      "direction_deg": 23.23,
+      "curvature": 0.246839,
+      "width_pixels": 13.24,
+      "bbox": [
+        335,
+        157,
+        352,
+        187
+      ],
+      "mean_color": [
+        108.6,
+        109.8,
+        100.8
+      ],
+      "start": [
+        345,
+        187
+      ],
+      "end": [
+        335,
+        157
+      ]
+    },
+    {
+      "segment_id": 179,
+      "num_pixels": 43,
+      "length_pixels": 51.94,
+      "direction_deg": 147.94,
+      "curvature": 0.268185,
+      "width_pixels": 13.59,
+      "bbox": [
+        20,
+        212,
+        45,
+        253
+      ],
+      "mean_color": [
+        105.8,
+        96.3,
+        82.0
+      ],
+      "start": [
+        45,
+        212
+      ],
+      "end": [
+        20,
+        253
+      ]
+    },
+    {
+      "segment_id": 180,
+      "num_pixels": 26,
+      "length_pixels": 31.21,
+      "direction_deg": 27.47,
+      "curvature": 0.19635,
+      "width_pixels": 11.52,
+      "bbox": [
+        596,
+        894,
+        609,
+        919
+      ],
+      "mean_color": [
+        80.8,
+        80.4,
+        73.3
+      ],
+      "start": [
+        609,
+        919
+      ],
+      "end": [
+        598,
+        894
+      ]
+    },
+    {
+      "segment_id": 181,
+      "num_pixels": 15,
+      "length_pixels": 15.66,
+      "direction_deg": 18.83,
+      "curvature": 0.483322,
+      "width_pixels": 2.93,
+      "bbox": [
+        774,
+        435,
+        778,
+        449
+      ],
+      "mean_color": [
+        126.0,
+        108.6,
+        93.2
+      ],
+      "start": [
+        778,
+        449
+      ],
+      "end": [
+        774,
+        435
+      ]
+    },
+    {
+      "segment_id": 182,
+      "num_pixels": 43,
+      "length_pixels": 51.53,
+      "direction_deg": 29.65,
+      "curvature": 0.517213,
+      "width_pixels": 5.2,
+      "bbox": [
+        425,
+        191,
+        450,
+        231
+      ],
+      "mean_color": [
+        103.9,
+        100.4,
+        98.4
+      ],
+      "start": [
+        425,
+        191
+      ],
+      "end": [
+        450,
+        231
+      ]
+    },
+    {
+      "segment_id": 183,
+      "num_pixels": 156,
+      "length_pixels": 183.99,
+      "direction_deg": 151.75,
+      "curvature": 0.244799,
+      "width_pixels": 6.3,
+      "bbox": [
+        151,
+        807,
+        220,
+        961
+      ],
+      "mean_color": [
+        122.9,
+        112.1,
+        94.3
+      ],
+      "start": [
+        151,
+        961
+      ],
+      "end": [
+        220,
+        807
+      ]
+    },
+    {
+      "segment_id": 184,
+      "num_pixels": 41,
+      "length_pixels": 49.94,
+      "direction_deg": 137.36,
+      "curvature": 0.281938,
+      "width_pixels": 4.71,
+      "bbox": [
+        745,
+        638,
+        773,
+        674
+      ],
+      "mean_color": [
+        115.3,
+        115.8,
+        108.1
+      ],
+      "start": [
+        745,
+        674
+      ],
+      "end": [
+        773,
+        638
+      ]
+    },
+    {
+      "segment_id": 185,
+      "num_pixels": 243,
+      "length_pixels": 310.76,
+      "direction_deg": 37.28,
+      "curvature": 0.387811,
+      "width_pixels": 24.61,
+      "bbox": [
+        20,
+        254,
+        203,
+        479
+      ],
+      "mean_color": [
+        54.6,
+        51.6,
+        55.8
+      ],
+      "start": [
+        20,
+        254
+      ],
+      "end": [
+        203,
+        479
+      ]
+    },
+    {
+      "segment_id": 186,
+      "num_pixels": 62,
+      "length_pixels": 77.15,
+      "direction_deg": 139.48,
+      "curvature": 0.15708,
+      "width_pixels": 19.81,
+      "bbox": [
+        861,
+        674,
+        896,
+        711
+      ],
+      "mean_color": [
+        114.9,
+        115.5,
+        109.2
+      ],
+      "start": [
+        882,
+        674
+      ],
+      "end": [
+        861,
+        697
+      ]
+    },
+    {
+      "segment_id": 187,
+      "num_pixels": 20,
+      "length_pixels": 23.14,
+      "direction_deg": 66.35,
+      "curvature": 0.523599,
+      "width_pixels": 13.0,
+      "bbox": [
+        898,
+        875,
+        917,
+        885
+      ],
+      "mean_color": [
+        91.0,
+        84.3,
+        75.6
+      ],
+      "start": [
+        898,
+        875
+      ],
+      "end": [
+        917,
+        885
+      ]
+    },
+    {
+      "segment_id": 188,
+      "num_pixels": 17,
+      "length_pixels": 18.49,
+      "direction_deg": 69.88,
+      "curvature": 0.575959,
+      "width_pixels": 8.1,
+      "bbox": [
+        390,
+        307,
+        406,
+        313
+      ],
+      "mean_color": [
+        103.5,
+        113.2,
+        110.8
+      ],
+      "start": [
+        406,
+        313
+      ],
+      "end": [
+        390,
+        307
+      ]
+    }
+  ]
+}

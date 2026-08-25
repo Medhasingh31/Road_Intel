@@ -189,21 +189,23 @@ def predict_mask_with_model(
     else:
         prediction = pred_global_up
 
-    # Apply Hysteresis thresholding to preserve continuous road corridors through shadows and tree cover
-    if getattr(config, "use_hysteresis", True):
-        high_thresh = config.threshold
-        low_thresh = config.threshold * getattr(config, "hysteresis_low_ratio", 0.50)
-        strong = (prediction >= high_thresh).astype(np.uint8)
-        weak = (prediction >= low_thresh).astype(np.uint8)
-        num_labels, labels = cv2.connectedComponents(weak, connectivity=8)
-        mask = np.zeros_like(strong)
-        for label in range(1, num_labels):
-            component_mask = (labels == label)
-            if np.any(strong[component_mask]):
-                mask[component_mask] = 1
-        return mask
+    # Dynamic threshold adaptation for rural/dirt/unpaved scenes where model confidence is low
+    pos_preds = prediction[prediction > 0.005]
+    if len(pos_preds) > 0 and np.percentile(pos_preds, 95) < config.threshold:
+        high_thresh = max(0.12, float(np.percentile(pos_preds, 90)))
     else:
-        return (prediction >= config.threshold).astype(np.uint8)
+        high_thresh = config.threshold
+
+    low_thresh = high_thresh * getattr(config, "hysteresis_low_ratio", 0.50)
+    strong = (prediction >= high_thresh).astype(np.uint8)
+    weak = (prediction >= low_thresh).astype(np.uint8)
+    num_labels, labels = cv2.connectedComponents(weak, connectivity=8)
+    mask = np.zeros_like(strong)
+    for label in range(1, num_labels):
+        component_mask = (labels == label)
+        if np.any(strong[component_mask]):
+            mask[component_mask] = 1
+    return mask
 
 
 def extract_roads(
@@ -222,7 +224,7 @@ def extract_roads(
     progress_path = output_dir / "progress.txt"
     if weights_path:
         model_mask = predict_mask_with_model(image, weights_path, config, progress_file_path=str(progress_path))
-        if getattr(config, "use_classical_ensemble", True):
+        if getattr(config, "use_classical_ensemble", True) or model_mask.sum() < 10000:
             classical_mask = classical_road_candidate_mask(image)
             raw_mask = cv2.bitwise_or(model_mask.astype(np.uint8), classical_mask.astype(np.uint8))
         else:

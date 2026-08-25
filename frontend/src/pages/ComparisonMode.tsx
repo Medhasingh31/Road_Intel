@@ -336,10 +336,10 @@ export default function ComparisonMode() {
             />
           </div>
 
-          {/* Epoch A Configuration (Before/Baseline) */}
+          {/* Image A Configuration (Before/Baseline) */}
           <div className="space-y-2.5 border-t border-gray-800/60 pt-3">
             <label className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider font-mono flex items-center justify-between">
-              <span>2. Epoch A (Baseline)</span>
+              <span>2. Image A (Baseline)</span>
               <span className="text-gray-500 text-[9px]">Project Image</span>
             </label>
             <div className="space-y-1">
@@ -374,11 +374,11 @@ export default function ComparisonMode() {
             />
           </div>
 
-          {/* Epoch B Configuration (After/Current) */}
+          {/* Image B Configuration (After/Current) */}
           <div className="space-y-2.5 border-t border-gray-800/60 pt-3">
             <div className="flex items-center justify-between">
               <label className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider font-mono">
-                3. Epoch B (Current)
+                3. Image B (Current)
               </label>
               <div className="flex gap-1 bg-gray-900 p-0.5 rounded border border-[#1f242c] text-[9px] font-mono">
                 <button
@@ -649,16 +649,16 @@ export default function ComparisonMode() {
 
                 {viewMode === 'side-by-side' ? (
                   <div className="flex w-full h-full divide-x divide-[#1f242c]">
-                    {/* Viewport Epoch A (Left) */}
+                    {/* Viewport Image A (Left) */}
                     <div className="flex-1 h-full relative overflow-hidden comparison-viewport">
                       <div className="absolute top-4 left-4 z-20 bg-[#0b0f14]/80 border border-[#1f242c] px-3 py-1.5 rounded text-xs font-mono font-semibold text-white">
-                        EPOCH A: {yearA} Baseline
+                        IMAGE A: {yearA} Baseline
                       </div>
                       <div className="absolute inset-0 gis-grid opacity-20 pointer-events-none" />
                       
                       <img 
                         src={comparisonResult.imageAUrl}
-                        alt={`Epoch A: ${yearA}`}
+                        alt={`Image A: ${yearA}`}
                         className="absolute inset-0 w-full h-full object-contain pointer-events-none"
                         style={{
                           transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
@@ -666,7 +666,7 @@ export default function ComparisonMode() {
                         }}
                       />
 
-                      {/* SVG overlay Epoch A: Unchanged + Removed */}
+                      {/* SVG overlay Image A: Unchanged + Removed */}
                       <svg 
                         className="absolute inset-0 w-full h-full pointer-events-none"
                         viewBox={`0 0 ${comparisonResult?.imageWidth || 1024} ${comparisonResult?.imageHeight || 1024}`}
@@ -705,10 +705,10 @@ export default function ComparisonMode() {
                       </svg>
                     </div>
 
-                    {/* Viewport Epoch B (Right) */}
+                    {/* Viewport Image B (Right) */}
                     <div className="flex-1 h-full relative overflow-hidden comparison-viewport">
                       <div className="absolute top-4 left-4 z-20 bg-[#0b0f14]/80 border border-[#1f242c] px-3 py-1.5 rounded text-xs font-mono font-semibold text-white">
-                        EPOCH B: {yearB} Extraction
+                        IMAGE B: {yearB} Extraction
                       </div>
                       <div className="absolute inset-0 gis-grid opacity-20 pointer-events-none" />
 

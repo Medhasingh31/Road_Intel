@@ -50,6 +50,10 @@ export default function NetworkIntelligence() {
   const [isPanning, setIsPanning] = useState(false);
   const [panStart, setPanStart] = useState({ x: 0, y: 0 });
 
+  // Background satellite imagery layer controls
+  const [showBgImage, setShowBgImage] = useState(true);
+  const [bgOpacity, setBgOpacity] = useState(0.7);
+
   const svgRef = useRef<SVGSVGElement>(null);
 
   // Pre-select project images when project changes
@@ -90,9 +94,9 @@ export default function NetworkIntelligence() {
       return { nodes: [], links: [] };
     }
 
-    const w = 600;
-    const h = 400;
-    const padding = 40;
+    const w = 1024;
+    const h = 1024;
+    const padding = 20;
 
     let minX = Infinity, maxX = -Infinity;
     let minY = Infinity, maxY = -Infinity;
@@ -104,12 +108,18 @@ export default function NetworkIntelligence() {
       if (n.y > maxY) maxY = n.y;
     });
 
-    const rangeX = maxX - minX || 1.0;
-    const rangeY = maxY - minY || 1.0;
+    // If nodes are already in 0..1024 space (or 0..W), preserve them directly or scale cleanly
+    const isPixelSpace = maxX > 2.0 && maxY > 2.0;
 
     const scaledNodes = d3Graph.nodes.map((n: any) => {
-      const sx = padding + ((n.x - minX) / rangeX) * (w - 2 * padding);
-      const sy = h - (padding + ((n.y - minY) / rangeY) * (h - 2 * padding));
+      let sx = n.x;
+      let sy = n.y;
+      if (!isPixelSpace) {
+        const rangeX = maxX - minX || 1.0;
+        const rangeY = maxY - minY || 1.0;
+        sx = padding + ((n.x - minX) / rangeX) * (w - 2 * padding);
+        sy = padding + ((n.y - minY) / rangeY) * (h - 2 * padding);
+      }
       return {
         ...n,
         x: sx,
@@ -409,14 +419,27 @@ export default function NetworkIntelligence() {
           {activeScene ? (
             <svg 
               ref={svgRef}
-              viewBox="0 0 600 400"
+              viewBox="0 0 1024 1024"
               className="w-full h-full"
             >
               <g 
                 transform={`translate(${pan.x}, ${pan.y}) scale(${zoom})`}
                 style={{ transformOrigin: 'center center', transition: isPanning ? 'none' : 'transform 0.1s ease-out' }}
               >
-                {/* Edges / Links */}
+                {/* Background Satellite Imagery Layer */}
+                {showBgImage && activeScene?.jobId && (
+                  <image
+                    href={`/static/outputs/${activeScene.jobId}/original_rgb.png`}
+                    x="0"
+                    y="0"
+                    width="1024"
+                    height="1024"
+                    opacity={bgOpacity}
+                    preserveAspectRatio="none"
+                  />
+                )}
+
+                {/* High-Contrast Edges / Links */}
                 {links.map((link: any, idx: number) => {
                   const sourceNode = nodes[link.source] || nodes.find(n => n.id === link.source);
                   const targetNode = nodes[link.target] || nodes.find(n => n.id === link.target);
@@ -429,14 +452,15 @@ export default function NetworkIntelligence() {
                       y1={sourceNode.y}
                       x2={targetNode.x}
                       y2={targetNode.y}
-                      stroke="#1e293b"
-                      strokeWidth={1.5}
-                      strokeOpacity={0.8}
+                      stroke="#10b981"
+                      strokeWidth={3}
+                      strokeOpacity={0.9}
+                      strokeLinecap="round"
                     />
                   );
                 })}
 
-                {/* Nodes */}
+                {/* Nodes with High-Contrast Outer Glow */}
                 {nodes.map((node: any) => {
                   const isHovered = hoveredNode?.id === node.id;
                   const isSelected = selectedNode?.id === node.id;
@@ -457,10 +481,10 @@ export default function NetworkIntelligence() {
                       <circle
                         cx={node.x}
                         cy={node.y}
-                        r={isSelected ? 6 : isHovered ? 5 : node.degree >= 3 ? 4 : 3}
+                        r={isSelected ? 9 : isHovered ? 7 : node.degree >= 3 ? 6 : 4.5}
                         fill={color}
                         stroke={isSelected ? '#ffffff' : '#070a0e'}
-                        strokeWidth={1.5}
+                        strokeWidth={2}
                       />
                     </g>
                   );
@@ -477,8 +501,18 @@ export default function NetworkIntelligence() {
             </div>
           )}
 
-          {/* Zoom Controls */}
-          <div className="absolute top-4 right-4 flex flex-col gap-1 bg-[#0b0f14]/80 backdrop-blur border border-[#1f242c] p-1 rounded-lg z-20">
+          {/* Controls: Zoom & Background Image Toggle */}
+          <div className="absolute top-4 right-4 flex flex-col gap-1 bg-[#0b0f14]/90 backdrop-blur border border-[#1f242c] p-1.5 rounded-lg z-20 shadow-lg">
+            <button 
+              onClick={() => setShowBgImage(prev => !prev)} 
+              title={showBgImage ? "Hide Background Imagery" : "Show Background Imagery"}
+              className={`p-2 rounded text-xs font-bold font-mono transition-colors flex items-center justify-center ${
+                showBgImage ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'hover:bg-gray-800 text-gray-400'
+              }`}
+            >
+              <ImageIcon className="h-4 w-4" />
+            </button>
+            <div className="h-px bg-gray-800 my-0.5" />
             <button onClick={() => handleZoom('in')} className="p-2 hover:bg-gray-800 rounded text-gray-300">
               <ZoomIn className="h-4 w-4" />
             </button>

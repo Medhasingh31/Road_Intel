@@ -548,9 +548,9 @@ export default function AnalysisWorkspace() {
                         }`}
                       >
                         <div className="flex items-center justify-between font-semibold">
-                          <span>{issue.category}</span>
+                          <span>TOPOLOGY</span>
                           <span className="font-mono text-[9px] text-amber-400">
-                            {(issue.confidence * 100).toFixed(0)}%
+                            {(issue.confidence > 1 ? issue.confidence : issue.confidence * 100).toFixed(0)}%
                           </span>
                         </div>
                         <p className="text-[10px] text-gray-400 truncate mt-0.5">{issue.description}</p>

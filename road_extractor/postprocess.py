@@ -40,27 +40,24 @@ def _opencv_skeletonize(binary: np.ndarray) -> np.ndarray:
 def classical_road_candidate_mask(rgb: np.ndarray) -> np.ndarray:
     """
     Robust terrain, rural, dirt, asphalt, and forest road candidate detector.
-    - Suppresses vegetation using visible-band spectral indices (VARI / NGRDI).
+    - Suppresses vegetation using visible-band spectral indices (VARI / Green Excess).
     - Enhances linear road contrast with adaptive CLAHE and multi-directional top-hat morphology.
-    - Captures high-contrast centerlines across soil, gravel, dirt, and paved surfaces.
+    - Uses directional line opening to eliminate tree speckles while preserving thin roads.
+    - Suppresses wide 2D cleared patches using distance transform to avoid field false positives.
     """
-    r = rgb[:, :, 2].astype(np.float32)
-    g = rgb[:, :, 1].astype(np.float32)
-    b = rgb[:, :, 0].astype(np.float32)
-
-    # Vegetation suppression: Green excess index
-    green_excess = 2.0 * g - r - b
-    is_dense_tree = green_excess > 20.0
-
-    # Road contrast enhancement
     gray = cv2.cvtColor(rgb, cv2.COLOR_BGR2GRAY)
     clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8))
     enhanced = clahe.apply(gray)
 
-    # Multi-scale directional filters for continuous road corridors
-    k_size = 9
-    kernel_h = cv2.getStructuringElement(cv2.MORPH_RECT, (k_size, 3))
-    kernel_v = cv2.getStructuringElement(cv2.MORPH_RECT, (3, k_size))
+    # HSV surface properties
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_BGR2HSV)
+    saturation = hsv[:, :, 1]
+    value = hsv[:, :, 2]
+
+    # Multi-scale directional top-hat for linear road structure
+    k_size = 11
+    kernel_h = cv2.getStructuringElement(cv2.MORPH_RECT, (k_size, 2))
+    kernel_v = cv2.getStructuringElement(cv2.MORPH_RECT, (2, k_size))
     kernel_d1 = np.eye(k_size, dtype=np.uint8)
     kernel_d2 = np.fliplr(kernel_d1).astype(np.uint8)
 
@@ -71,26 +68,43 @@ def classical_road_candidate_mask(rgb: np.ndarray) -> np.ndarray:
 
     top_max = np.maximum.reduce([top_h, top_v, top_d1, top_d2])
 
-    # HSV surface properties
-    hsv = cv2.cvtColor(rgb, cv2.COLOR_BGR2HSV)
-    saturation = hsv[:, :, 1]
-    value = hsv[:, :, 2]
+    # Road candidate signal (high contrast linear structure OR bright low-saturation dirt track)
+    road_signal = (top_max > 14) | ((value > 110) & (saturation < 50) & (top_max > 5))
 
-    # Dirt/gravel roads have distinct low/moderate saturation with high linear structure
-    road_signal = (top_max > 18) | ((value > 70) & (saturation < 90) & (top_max > 8))
-    candidate = road_signal & (~is_dense_tree)
+    # Directional line opening: candidate MUST be continuous across at least 11px to survive
+    # (destroys round tree texture speckles while preserving thin linear roads)
+    line_h = cv2.morphologyEx(road_signal.astype(np.uint8), cv2.MORPH_OPEN, kernel_h)
+    line_v = cv2.morphologyEx(road_signal.astype(np.uint8), cv2.MORPH_OPEN, kernel_v)
+    line_d1 = cv2.morphologyEx(road_signal.astype(np.uint8), cv2.MORPH_OPEN, kernel_d1)
+    line_d2 = cv2.morphologyEx(road_signal.astype(np.uint8), cv2.MORPH_OPEN, kernel_d2)
 
-    # Clean isolated speckles
+    linear_roads = np.maximum.reduce([line_h, line_v, line_d1, line_d2])
+
+    # Vegetation suppression: Green excess index
+    r = rgb[:, :, 2].astype(np.float32)
+    g = rgb[:, :, 1].astype(np.float32)
+    b = rgb[:, :, 0].astype(np.float32)
+    green_excess = 2.0 * g - r - b
+    is_dense_tree = (green_excess > 20.0) & (value < 130)
+
+    cleaned_linear = (linear_roads > 0) & (~is_dense_tree)
+
+    # Suppress wide 2D cleared patches (cleared fields) vs thin 1D road corridors
+    dist = cv2.distanceTransform(cleaned_linear.astype(np.uint8), cv2.DIST_L2, 5)
+    wide_fields = dist > 10.0
+    dist_suppressed = cleaned_linear & (~wide_fields)
+
+    # Clean small isolated noise specks (< 35px)
     if morphology:
         try:
-            cleaned = morphology.remove_small_objects(candidate, max_size=50)
-            cleaned = morphology.remove_small_holes(cleaned, max_size=50)
-        except:
-            cleaned = _remove_small_components(candidate, min_size=50)
-            cleaned = _remove_small_holes(cleaned, min_size=50)
+            cleaned = morphology.remove_small_objects(dist_suppressed, max_size=35)
+            cleaned = morphology.remove_small_holes(cleaned, max_size=35)
+        except Exception:
+            cleaned = _remove_small_components(dist_suppressed, min_size=35)
+            cleaned = _remove_small_holes(cleaned, min_size=35)
     else:
-        cleaned = _remove_small_components(candidate, min_size=50)
-        cleaned = _remove_small_holes(cleaned, min_size=50)
+        cleaned = _remove_small_components(dist_suppressed, min_size=35)
+        cleaned = _remove_small_holes(cleaned, min_size=35)
 
     return cleaned.astype(np.uint8)
 

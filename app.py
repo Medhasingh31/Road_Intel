@@ -30,10 +30,20 @@ def format_analysis_results(result, job_id, name, study_area, image_year, filena
     segments = result.get("segments", 0)
     avg_segment_m = round(total_length_m / segments, 1) if segments > 0 else 0.0
     
-    # Connectivity calculation
-    disconnected_segs = result.get("suspicious_disconnected_segments", [])
-    disconnected_count = len(disconnected_segs)
-    connectivity_val = round(100.0 * (1.0 - (disconnected_count / segments)), 1) if segments > 0 else 100.0
+    # Connectivity calculation — component-based metric
+    # A network with 1 component = 100% connected.
+    # We measure: how many topology nodes are NOT isolated in their own component
+    # i.e.  (total_nodes - (component_count - 1)) / total_nodes
+    # which equals 1.0 when every node is in one large component and approaches
+    # 0.0 when every node is its own isolated component.
+    component_count = result.get("topology_connected_components", 1)
+    node_count = result.get("topology_nodes", 0)
+    if node_count <= 0 or component_count <= 1:
+        connectivity_val = 100.0
+    else:
+        connectivity_val = round(
+            100.0 * max(0.0, (node_count - (component_count - 1)) / node_count), 1
+        )
     
     # Confidence breakdown
     conf_summary = result.get("confidence_summary", {})
@@ -131,7 +141,7 @@ def format_analysis_results(result, job_id, name, study_area, image_year, filena
             "id": issue_id,
             "description": flag.get("message"),
             "reference": ref_str,
-            "category": "TOPOLOGY" if "TOPOLOGY" in flag.get("kind", "") or nid is not None else "GEOMETRY",
+            "category": "TOPOLOGY",
             "coords": { "x": x_pct, "y": y_pct },
             "latLng": lat_lng_str,
             "confidence": confidence_val
@@ -202,7 +212,7 @@ def format_analysis_results(result, job_id, name, study_area, image_year, filena
             "intersections": result.get("topology_intersections", 0),
             "deadEnds": result.get("topology_endpoints", 0),
             "connectedComponents": result.get("topology_connected_components", 1),
-            "disconnectedSegments": disconnected_count,
+            "disconnectedSegments": len(result.get("suspicious_disconnected_segments", [])),
             "topologyIssues": len([f for f in flagged_issues if f["category"] == "TOPOLOGY"])
         },
         "healthMetrics": {
