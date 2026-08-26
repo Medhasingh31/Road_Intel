@@ -528,38 +528,7 @@ export default function AnalysisWorkspace() {
               </div>
             </div>
 
-            {/* Flagged Issues List */}
-            {currentResult.flaggedIssues && currentResult.flaggedIssues.length > 0 && (
-              <div className="space-y-2">
-                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block font-mono">
-                  Flagged Topology Warnings ({currentResult.flaggedIssues.length})
-                </span>
-                <div className="space-y-1 max-h-36 overflow-y-auto pr-1">
-                  {currentResult.flaggedIssues.map((issue) => {
-                    const isSelected = selectedIssue?.id === issue.id;
-                    return (
-                      <div
-                        key={issue.id}
-                        onClick={() => setSelectedIssue(isSelected ? null : issue)}
-                        className={`p-2 rounded border text-[11px] cursor-pointer transition-colors ${
-                          isSelected 
-                            ? 'bg-amber-500/20 border-amber-500 text-amber-200' 
-                            : 'bg-gray-900/40 border-[#1f242c] text-gray-300 hover:border-gray-700'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between font-semibold">
-                          <span>TOPOLOGY</span>
-                          <span className="font-mono text-[9px] text-amber-400">
-                            {(issue.confidence > 1 ? issue.confidence : issue.confidence * 100).toFixed(0)}%
-                          </span>
-                        </div>
-                        <p className="text-[10px] text-gray-400 truncate mt-0.5">{issue.description}</p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+
           </div>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-center p-4 text-gray-500 text-xs">

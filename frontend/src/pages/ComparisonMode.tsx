@@ -651,9 +651,6 @@ export default function ComparisonMode() {
                   <div className="flex w-full h-full divide-x divide-[#1f242c]">
                     {/* Viewport Image A (Left) */}
                     <div className="flex-1 h-full relative overflow-hidden comparison-viewport">
-                      <div className="absolute top-4 left-4 z-20 bg-[#0b0f14]/80 border border-[#1f242c] px-3 py-1.5 rounded text-xs font-mono font-semibold text-white">
-                        IMAGE A: {yearA} Baseline
-                      </div>
                       <div className="absolute inset-0 gis-grid opacity-20 pointer-events-none" />
                       
                       <img 
@@ -707,9 +704,6 @@ export default function ComparisonMode() {
 
                     {/* Viewport Image B (Right) */}
                     <div className="flex-1 h-full relative overflow-hidden comparison-viewport">
-                      <div className="absolute top-4 left-4 z-20 bg-[#0b0f14]/80 border border-[#1f242c] px-3 py-1.5 rounded text-xs font-mono font-semibold text-white">
-                        IMAGE B: {yearB} Extraction
-                      </div>
                       <div className="absolute inset-0 gis-grid opacity-20 pointer-events-none" />
 
                       <img 
@@ -862,12 +856,7 @@ export default function ComparisonMode() {
                       </svg>
                     </div>
 
-                    {/* Viewport Labels */}
-                    <div className="absolute top-4 left-4 z-20 flex gap-2">
-                      <div className="bg-[#0b0f14]/80 border border-[#1f242c] px-3 py-1.5 rounded text-xs font-mono font-semibold text-white">
-                        Swipe Viewport: {yearA} (Left) vs {yearB} (Right)
-                      </div>
-                    </div>
+
 
                     {/* Draggable vertical divider */}
                     <div 

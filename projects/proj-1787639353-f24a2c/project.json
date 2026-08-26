@@ -4,7 +4,7 @@
   "studyArea": "Regional Area",
   "description": "",
   "created_at": "2026-08-25T11:59:13.239101",
-  "updated_at": "2026-08-25T12:25:11.804925",
+  "updated_at": "2026-08-26T19:17:47.825788",
   "images": [
     {
       "id": "img-1787639547-3faa43",
@@ -16,8 +16,22 @@
       "height": 1024,
       "fileSize": "421.4 KB",
       "uploaded_at": "2026-08-25T12:02:28.040214",
-      "analysis_job_id": "job-1787640895-178763",
-      "analysis_date": "2026-08-25T12:25:11.804558",
+      "analysis_job_id": "job-1787752047-178763",
+      "analysis_date": "2026-08-26T19:17:47.825384",
+      "has_analysis": true
+    },
+    {
+      "id": "img-1787750423-e5c207",
+      "name": "Developed Road",
+      "filename": "Developed_Road.png",
+      "url": "/api/projects/proj-1787639353-f24a2c/images/img-1787750423-e5c207/file",
+      "local_path": "D:\\Major_project\\projects\\proj-1787639353-f24a2c\\images\\img-1787750423-e5c207\\Developed_Road.png",
+      "width": 1024,
+      "height": 1024,
+      "fileSize": "2.06 MB",
+      "uploaded_at": "2026-08-26T18:50:23.700201",
+      "analysis_job_id": "job-1787750497-178775",
+      "analysis_date": "2026-08-26T18:52:11.040372",
       "has_analysis": true
     }
   ]
