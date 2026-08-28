@@ -1,0 +1,47 @@
+.roadintel-intro {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+
+  background: #000;
+
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roadintel-intro video {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+.skip-intro {
+  position: absolute;
+  right: 30px;
+  bottom: 25px;
+
+  padding: 9px 18px;
+
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+
+  font-size: 13px;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.skip-intro:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+}

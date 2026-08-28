@@ -1,0 +1,73 @@
+.roadintel-login-page { position: relative; min-height: 100vh; display: flex; background: #080d15; color: #c9d1d9; overflow: hidden; }
+.roadintel-branding-panel { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: hidden; background: transparent; pointer-events: none; }
+.roadintel-branding-image, .roadintel-branding-overlay, .roadintel-branding-video { position: absolute; inset: 0; }
+.roadintel-branding-image { background: url('../../assets/hero.png') center / cover; opacity: .33; filter: saturate(.65) contrast(1.1); }
+.roadintel-branding-video { width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; filter: saturate(1.25) contrast(1.2) brightness(1.1); }
+.roadintel-branding-overlay { background: linear-gradient(105deg, rgba(11,17,32,.82) 0%, rgba(11,17,32,.52) 48%, rgba(11,17,32,.22) 100%), linear-gradient(0deg, rgba(11,17,32,.5), transparent 60%); }
+
+.roadintel-branding-content { position: relative; z-index: 2; width: 60%; min-height: 100vh; padding: 42px 56px 46px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; pointer-events: auto; }
+.roadintel-branding-mark, .roadintel-wordmark { display: flex; align-items: center; gap: 10px; font: 700 13px/1 var(--font-mono); letter-spacing: .18em; color: #f4f7fa; }
+.roadintel-branding-mark svg { color: #55e0c1; }.roadintel-branding-copy { margin-top: auto; margin-bottom: 100px; }.roadintel-eyebrow { color: #58dbc3; font: 600 10px/1.4 var(--font-mono); letter-spacing: .15em; }.roadintel-branding-copy h1 { color: #f5f8fb; font-size: clamp(38px, 4.2vw, 66px); line-height: 1.05; letter-spacing: -.045em; margin: 18px 0 0; font-weight: 500; }.roadintel-branding-copy em { color: #8fa5b1; font-style: normal; }.roadintel-tagline { margin: 0; color: #9aabb4; font-size: 13px; }
+.roadintel-form-panel {
+  position: relative;
+  z-index: 2;
+  width: 40%;
+  margin-left: 60%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  box-sizing: border-box;
+  padding: 24px;
+}
+.roadintel-form-wrap {
+  width: min(100%, 440px);
+  height: 640px;
+  box-sizing: border-box;
+  padding: 40px 36px;
+  background: rgba(6, 9, 15, 0.85);
+  border: 1px solid rgba(85, 224, 193, 0.4);
+  box-shadow: 0 0 35px rgba(85, 224, 193, 0.35), inset 0 0 20px rgba(85, 224, 193, 0.15);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.roadintel-wordmark { color: #f4f7fa; margin-bottom: 20px; }
+.roadintel-wordmark-icon { width: 22px; height: 22px; display: flex; align-items: center; gap: 3px; transform: skew(-15deg); }
+.roadintel-wordmark-icon span { display: block; width: 4px; background: #55e0c1; border-radius: 2px; }
+.roadintel-wordmark-icon span:nth-child(1) { height: 12px; }
+.roadintel-wordmark-icon span:nth-child(2) { height: 19px; }
+.roadintel-wordmark-icon span:nth-child(3) { height: 15px; }
+.roadintel-form-heading h2 { margin: 10px 0 6px; color: #f6f8fa; font-size: 28px; font-weight: 500; letter-spacing: -.03em; }
+.roadintel-form-heading p { margin: 0 0 15px; color: #72808b; font-size: 13px; line-height: 1.5; }
+.roadintel-login-form { display: grid; gap: 24px; }
+.roadintel-field label, .roadintel-password-label label { display: block; color: #92a2ad; font: 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.roadintel-field input { box-sizing: border-box; width: 100%; margin-top: 6px; padding: 8px 0 9px; border: 0; border-bottom: 1px solid #29343d; outline: 0; background: transparent; color: #eef4f5; font: 14px var(--font-sans); transition: border-color .2s ease; }
+.roadintel-field input::placeholder { color: #46535d; }
+.roadintel-field input:focus { border-bottom-color: #55e0c1; box-shadow: 0 1px 0 #55e0c1; }
+.roadintel-password-label { display: flex; align-items: center; justify-content: space-between; }
+.roadintel-muted-link { color: #70818a; font-size: 11px; text-decoration: none; }
+.roadintel-muted-link:hover, .roadintel-muted-link:focus { color: #55e0c1; text-decoration: underline; }
+.roadintel-login-error { margin: -7px 0 -9px; color: #ff8a86; font-size: 12px; line-height: 1.5; }
+.roadintel-submit { min-height: 40px; border: 1px solid #55e0c1; border-radius: 3px; background: #55e0c1; color: #071218; cursor: pointer; font: 700 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; transition: background .2s ease, transform .2s ease; }
+.roadintel-submit:hover:not(:disabled), .roadintel-submit:focus-visible { background: #7cebd7; }
+.roadintel-submit:focus-visible { outline: 2px solid #d1fff5; outline-offset: 3px; }
+.roadintel-submit:active:not(:disabled) { transform: translateY(1px); }
+.roadintel-submit:disabled { opacity: .75; cursor: wait; }
+.roadintel-spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(7,18,24,.3); border-top-color: #071218; border-radius: 50%; animation: roadintel-spin .7s linear infinite; vertical-align: -3px; }
+.roadintel-form-footer { margin: 15px 0 0; color: #4d5a64; font: 10px var(--font-mono); text-align: center; }
+.roadintel-form-footer span { margin: 0 6px; color: #55e0c1; }
+@keyframes roadintel-spin { to { transform: rotate(360deg); } }
+@media (max-width: 900px) {
+  .roadintel-branding-content { display: none; }
+  .roadintel-form-panel { width: 100%; margin-left: 0; padding: 20px; }
+  .roadintel-form-wrap { width: min(100%, 420px); height: auto; min-height: auto; padding: 36px 28px; }
+  .roadintel-wordmark { margin-bottom: 40px; }
+  .roadintel-form-footer { margin-top: 30px; }
+}
+.roadintel-form-heading .roadintel-login-subtitle { margin: -10px 0 20px; color: #55e0c1; font: 9px var(--font-mono); letter-spacing: .12em; }
+@media (prefers-reduced-motion: reduce) { .roadintel-spinner { animation: none; } }
