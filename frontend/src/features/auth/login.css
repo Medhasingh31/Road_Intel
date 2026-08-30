@@ -53,7 +53,29 @@
 .roadintel-muted-link { color: #70818a; font-size: 11px; text-decoration: none; }
 .roadintel-muted-link:hover, .roadintel-muted-link:focus { color: #55e0c1; text-decoration: underline; }
 .roadintel-login-error { margin: -7px 0 -9px; color: #ff8a86; font-size: 12px; line-height: 1.5; }
-.roadintel-submit { min-height: 40px; border: 1px solid #55e0c1; border-radius: 3px; background: #55e0c1; color: #071218; cursor: pointer; font: 700 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; transition: background .2s ease, transform .2s ease; }
+.roadintel-submit { min-height: 40px; border: 1px solid #55e0c1; border-radius: 3px; background: #55e0c1; color: #071218; cursor: pointer; font: 700 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; width: 100%; transition: background .2s ease, transform .2s ease, width 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), border-radius 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), color 0.3s ease, padding 0.5s ease, margin 0.5s ease; }
+.roadintel-login-page.state-button-transforming .roadintel-submit,
+.roadintel-login-page.state-revealing-gradual-init .roadintel-submit,
+.roadintel-login-page.state-revealing-gradual .roadintel-submit,
+.roadintel-login-page.state-revealing-rapid .roadintel-submit,
+.roadintel-login-page.state-playing-fullscreen .roadintel-submit,
+.roadintel-login-page.state-completed .roadintel-submit {
+  width: 40px;
+  border-radius: 50%;
+  color: transparent;
+  padding: 0;
+  margin: 0 auto;
+  pointer-events: none;
+}
+.roadintel-login-page.state-button-transforming .roadintel-spinner,
+.roadintel-login-page.state-revealing-gradual-init .roadintel-spinner,
+.roadintel-login-page.state-revealing-gradual .roadintel-spinner,
+.roadintel-login-page.state-revealing-rapid .roadintel-spinner,
+.roadintel-login-page.state-playing-fullscreen .roadintel-spinner,
+.roadintel-login-page.state-completed .roadintel-spinner {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
 .roadintel-submit:hover:not(:disabled), .roadintel-submit:focus-visible { background: #7cebd7; }
 .roadintel-submit:focus-visible { outline: 2px solid #d1fff5; outline-offset: 3px; }
 .roadintel-submit:active:not(:disabled) { transform: translateY(1px); }

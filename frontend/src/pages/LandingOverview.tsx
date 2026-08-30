@@ -1,340 +1,474 @@
-import React, { useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { 
-  ArrowRight, 
-  MapPin, 
-  Clock, 
-  Cpu, 
-  GitBranch, 
-  Hash, 
-  Database,
-  Calendar,
-  FolderOpen,
-  Plus,
-  Image as ImageIcon,
-  Compass,
-  Tag,
-  Layers,
-  UploadCloud,
-  CheckCircle2,
-  Trash2
-} from 'lucide-react';
-import { useProject } from '../context/ProjectContext';
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import './LandingOverview.css';
+import rawScene from '../assets/raw-scene.jpeg';
+import classifiedRoad from '../assets/classified-road.jpeg';
+import networkGraph from '../assets/network-graph.png';
+import frontVideo from '../assets/front_video.mp4';
 
 export default function LandingOverview() {
-  const { 
-    projects, 
-    activeProject, 
-    selectProject, 
-    createProject, 
-    deleteProject, 
-    addImagesToActiveProject,
-    deleteImageFromActiveProject,
-    refreshActiveProject 
-  } = useProject();
+  const navigate = useNavigate();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const [isUploading, setIsUploading] = useState(false);
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [projName, setProjName] = useState('');
-  const [projArea, setProjArea] = useState('');
-  const [projDesc, setProjDesc] = useState('');
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    // Scroll reveal triggers
+    const revealEls = containerRef.current?.querySelectorAll('.reveal');
+    if (!revealEls) return;
 
-  const handleCreateSubmit = async (e: React.FormEvent) => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    revealEls.forEach((el) => io.observe(el));
+    return () => {
+      revealEls.forEach((el) => io.unobserve(el));
+      io.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    // Count-up stats
+    const counters = containerRef.current?.querySelectorAll('[data-count]');
+    if (!counters) return;
+
+    const countIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          const target = parseFloat(el.getAttribute('data-count') || '0');
+          const suffix = el.getAttribute('data-suffix') || '';
+          const isBig = target >= 1000;
+          let start: number | null = null;
+          const dur = 1400;
+
+          function step(ts: number) {
+            if (!start) start = ts;
+            const p = Math.min((ts - start) / dur, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = target * eased;
+            el.textContent =
+              (isBig ? Math.round(val).toLocaleString() : Math.round(val)) + suffix;
+            if (p < 1) requestAnimationFrame(step);
+          }
+
+          requestAnimationFrame(step);
+          countIO.unobserve(el);
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    counters.forEach((el) => countIO.observe(el));
+    return () => {
+      counters.forEach((el) => countIO.unobserve(el));
+      countIO.disconnect();
+    };
+  }, []);
+
+  const handleCreateProjectClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (!projName.trim()) return;
-    try {
-      await createProject(projName.trim(), projArea.trim() || 'Regional Area', projDesc.trim());
-      setIsCreateModalOpen(false);
-      setProjName('');
-      setProjArea('');
-      setProjDesc('');
-    } catch (err: any) {
-      alert(err.message || 'Failed to create project');
-    }
+    navigate('/project/new');
   };
 
-  const handleFilesSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files || e.target.files.length === 0) return;
-    const files = Array.from(e.target.files);
-    setIsUploading(true);
-    try {
-      await addImagesToActiveProject(files);
-      await refreshActiveProject();
-    } catch (err: any) {
-      alert(err.message || 'Failed to upload images.');
-    } finally {
-      setIsUploading(false);
-    }
+  const handleModuleClick = (path: string) => {
+    navigate(path);
   };
 
   return (
-    <div className="h-full overflow-y-auto p-8 space-y-8 bg-[#070a0e]">
-      <input 
-        type="file" 
-        ref={fileInputRef} 
-        onChange={handleFilesSelected} 
-        multiple 
-        accept="image/*,.tif,.tiff" 
-        className="hidden" 
-      />
-
-      {/* Active Project Hero Banner */}
-      <div className="bg-gradient-to-r from-emerald-950/40 via-gray-900/60 to-blue-950/30 border border-[#1f242c] p-8 rounded-xl relative overflow-hidden">
-        <div className="max-w-4xl space-y-4 relative z-10">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 uppercase">
-              Project Hub
-            </span>
-            <span className="text-xs text-gray-400 font-mono">
-              ID: {activeProject?.id || 'none'}
-            </span>
+    <div className="landing-overview-root" ref={containerRef}>
+      {/* ---------- nav ---------- */}
+      <nav id="nav" className={isScrolled ? 'scrolled' : ''}>
+        <div className="wrap nav-inner">
+          <div className="brand">
+            <div className="brand-mark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M2 14 L7 14 L9 7 L13 19 L16 10 L18 14 L22 14"
+                  stroke="#17E97A"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+            <div className="brand-text">
+              <div className="name">ROADINTEL</div>
+              <div className="tag">GEOAI ENGINE</div>
+            </div>
           </div>
+          <div className="nav-links">
+            <a href="#capabilities">Platform</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#gallery">Extraction</a>
+          </div>
+          <div className="nav-cta">
+            <a href="#access" className="btn btn-primary" onClick={handleCreateProjectClick}>
+              Create Project →
+            </a>
+          </div>
+        </div>
+      </nav>
 
+      {/* ---------- hero ---------- */}
+      <header className="hero">
+        <div className="grid-tex"></div>
+        <div className="wrap hero-grid">
           <div>
-            <h1 className="text-2xl font-bold text-white tracking-tight">
-              {activeProject?.name || 'Regional Road Network Project'}
+            <div className="eyebrow">SATELLITE-DERIVED ROAD NETWORK EXTRACTION</div>
+            <h1>
+              Every satellite scene
+              <br />
+              hides a <em>road network.</em>
+              <br />
+              We pull it out.
             </h1>
-            <p className="text-sm text-gray-400 mt-1">
-              Study Region: <span className="text-emerald-400 font-semibold">{activeProject?.studyArea || 'Regional Area'}</span>
-              {activeProject?.description ? ` • ${activeProject.description}` : ''}
+            <p className="lead">
+              RoadIntel classifies, vectorizes, and graphs road infrastructure directly from raw
+              satellite imagery — turning a static scene into a routable, queryable network in
+              seconds.
             </p>
+            <div className="hero-actions">
+              <a href="#access" className="btn btn-primary" onClick={handleCreateProjectClick}>
+                Create Project →
+              </a>
+              <a href="#workflow" className="btn btn-ghost">
+                See how it works
+              </a>
+            </div>
+            <div className="hero-proof">
+              <span>
+                <b>117</b> nodes
+              </span>
+              <span className="dot-sep"></span>
+              <span>
+                <b>96</b> edges extracted
+              </span>
+              <span className="dot-sep"></span>
+              <span>
+                from one 1024×1024 scene in <b>4.2s</b>
+              </span>
+            </div>
+          </div>
+
+          <div className="scene reveal in">
+            <div className="scene-canvas" id="heroCanvas">
+              <div className="scanline"></div>
+              <div className="hud-brackets">
+                <span className="bracket-tl" />
+                <span className="bracket-tr" />
+                <span className="bracket-bl" />
+                <span className="bracket-br" />
+              </div>
+              <video 
+                src={frontVideo} 
+                autoPlay 
+                loop 
+                muted 
+                playsInline 
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+              />
+            </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Project Images Gallery */}
-      <div className="border border-[#1f242c] bg-[#0b0f14]/80 rounded-xl p-6 space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
-              <ImageIcon className="h-4 w-4 text-emerald-400" />
-              Project Imagery Library ({activeProject?.images.length || 0})
-            </h2>
-            <p className="text-xs text-gray-400 mt-0.5">
-              These images are stored locally and accessible across all feature modules.
+      {/* ---------- stats strip ---------- */}
+      <section className="stats">
+        <div className="wrap stats-grid">
+          <div className="stat-cell reveal">
+            <div className="stat-label">Scenes processed</div>
+            <div className="stat-value" data-count="48200">
+              0
+            </div>
+          </div>
+          <div className="stat-cell reveal">
+            <div className="stat-label">Road km extracted</div>
+            <div className="stat-value" data-count="212000">
+              0
+            </div>
+          </div>
+          <div className="stat-cell reveal">
+            <div className="stat-label">Extraction accuracy</div>
+            <div className="stat-value">
+              <span data-count="97" data-suffix="%">
+                0%
+              </span>
+            </div>
+          </div>
+          <div className="stat-cell reveal">
+            <div className="stat-label">Avg. scene processing</div>
+            <div className="stat-value">
+              <span data-count="4" data-suffix="s">
+                0s
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- capabilities ---------- */}
+      <section id="capabilities">
+        <div className="wrap">
+          <div className="section-head reveal">
+            <div className="eyebrow">PLATFORM MODULES</div>
+            <h2>One console, from raw tile to routable graph.</h2>
+            <p>
+              Six modules, each mapped to a stage of turning pixels into infrastructure intelligence
+              — no separate tools, no manual digitizing.
             </p>
           </div>
-
-          <button
-            onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs font-semibold cursor-pointer transition-colors"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span>Upload Image</span>
-          </button>
+          <div className="cap-grid reveal">
+            <div className="cap-card" onClick={() => handleModuleClick('/analysis')}>
+              <div className="cap-icon">
+                <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M3 9h18" />
+                </svg>
+              </div>
+              <h3>Analysis Workspace</h3>
+              <p>
+                Load, tile, and inspect satellite imagery in one workspace shared across every
+                downstream module.
+              </p>
+              <span className="cap-tag">Module 02</span>
+            </div>
+            <div className="cap-card" onClick={() => handleModuleClick('/routes')}>
+              <div className="cap-icon">
+                <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 3v4M21 12h-4M12 21v-4M3 12h4" />
+                </svg>
+              </div>
+              <h3>New Route Discovery</h3>
+              <p>
+                Drop a start and destination pin and get feasible routes scored against terrain,
+                canopy, and obstacle penalties.
+              </p>
+              <span className="cap-tag">Module 03</span>
+            </div>
+            <div className="cap-card" onClick={() => handleModuleClick('/classification')}>
+              <div className="cap-icon">
+                <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8">
+                  <path d="M20.5 8.5l-8.5-5-8.5 5v7l8.5 5 8.5-5v-7z" />
+                  <path d="M3.5 8.5l8.5 5 8.5-5" />
+                </svg>
+              </div>
+              <h3>Road Classification</h3>
+              <p>
+                Segments are tiered — arterial, collector, local, minor — with surface-quality
+                confidence for each.
+              </p>
+              <span className="cap-tag">Module 04</span>
+            </div>
+            <div className="cap-card" onClick={() => handleModuleClick('/network')}>
+              <div className="cap-icon">
+                <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8">
+                  <circle cx="5" cy="6" r="2" />
+                  <circle cx="19" cy="6" r="2" />
+                  <circle cx="12" cy="18" r="2" />
+                  <path d="M5 8v3a3 3 0 003 3h1M19 8v3a3 3 0 01-3 3h-1" />
+                </svg>
+              </div>
+              <h3>Network Intelligence</h3>
+              <p>
+                Converts extracted roads into a topological graph — nodes, edges, junctions, gamma
+                index, dead ends.
+              </p>
+              <span className="cap-tag">Module 05</span>
+            </div>
+            <div className="cap-card" onClick={() => handleModuleClick('/comparison')}>
+              <div className="cap-icon">
+                <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8">
+                  <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
+                  <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+                </svg>
+              </div>
+              <h3>Comparison Mode</h3>
+              <p>
+                Run two epochs of the same region side by side to surface what infrastructure
+                changed, and where.
+              </p>
+              <span className="cap-tag">Module 06</span>
+            </div>
+          </div>
         </div>
+      </section>
 
-        {activeProject && activeProject.images.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {activeProject.images.map((img) => (
-              <div 
-                key={img.id}
-                className="bg-gray-900/60 border border-[#1f242c] hover:border-emerald-500/40 rounded-lg overflow-hidden group transition-all"
-              >
-                <div className="h-40 bg-black/60 relative overflow-hidden flex items-center justify-center">
-                  <img 
-                    src={img.url} 
-                    alt={img.name} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    onError={(e) => {
-                      (e.target as HTMLElement).style.display = 'none';
-                    }}
+      {/* ---------- workflow ---------- */}
+      <section id="workflow">
+        <div className="wrap">
+          <div className="section-head reveal">
+            <div className="eyebrow">THE PIPELINE</div>
+            <h2>Five steps, one continuous pipeline.</h2>
+            <p>
+              Each stage feeds the next automatically — no re-uploading, no exporting between
+              tools.
+            </p>
+          </div>
+          <div className="flow reveal">
+            <div className="flow-line"></div>
+            <div className="flow-steps">
+              <div className="flow-step">
+                <div className="num">01</div>
+                <h4>Upload scene</h4>
+                <p>Add a satellite tile to the project's imagery library.</p>
+              </div>
+              <div className="flow-step">
+                <div className="num">02</div>
+                <h4>Classify roads</h4>
+                <p>Segments are tiered by class and surface quality.</p>
+              </div>
+              <div className="flow-step">
+                <div className="num">03</div>
+                <h4>Discover routes</h4>
+                <p>Set waypoints, get ranked feasible paths.</p>
+              </div>
+              <div className="flow-step">
+                <div className="num">04</div>
+                <h4>Analyze network</h4>
+                <p>Build the graph — nodes, edges, junctions.</p>
+              </div>
+              <div className="flow-step">
+                <div className="num">05</div>
+                <h4>Compare epochs</h4>
+                <p>Diff two dates of the same region over time.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- gallery ---------- */}
+      <section id="gallery">
+        <div className="wrap">
+          <div className="section-head reveal">
+            <div className="eyebrow">FROM PIXELS TO GRAPH</div>
+            <h2>Watch a scene get read.</h2>
+            <p>The same 1024×1024 tile at three stages of the pipeline.</p>
+          </div>
+          <div className="gal-grid reveal">
+            <div className="gal-card">
+              <div className="gal-canvas">
+                <img src={rawScene} alt="Raw scene satellite imagery" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              </div>
+              <div className="gal-caption">
+                <span className="n">Raw scene</span>
+                <span className="t">206_SAT.TIF</span>
+              </div>
+            </div>
+
+            <div className="gal-card">
+              <div className="gal-canvas">
+                <img src={classifiedRoad} alt="Classified road network" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              </div>
+              <div className="gal-caption">
+                <span className="n">Classified</span>
+                <span className="t">4 TIERS</span>
+              </div>
+            </div>
+
+            <div className="gal-card">
+              <div className="gal-canvas">
+                <img src={networkGraph} alt="Extracted road network graph" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              </div>
+              <div className="gal-caption">
+                <span className="n">Network graph</span>
+                <span className="t">2 JUNCTIONS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- cta band ---------- */}
+      <section className="cta-band" id="access">
+        <div className="grid-tex"></div>
+        <div className="wrap reveal">
+          <div className="eyebrow" style={{ justifyContent: 'center' }}>
+            READY WHEN YOU ARE
+          </div>
+          <h2>
+            Point it at a scene.
+            <br />
+            Get back a network.
+          </h2>
+          <p>No manual digitizing, no GIS pipeline to stitch together yourself.</p>
+          <div className="cta-actions">
+            <a href="#" className="btn btn-primary" onClick={handleCreateProjectClick}>
+              Create Project →
+            </a>
+            <a href="#" className="btn btn-ghost">
+              Request access
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- footer ---------- */}
+      <footer>
+        <div className="wrap">
+          <div className="foot-grid">
+            <div className="brand">
+              <div className="brand-mark">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M2 14 L7 14 L9 7 L13 19 L16 10 L18 14 L22 14"
+                    stroke="#17E97A"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   />
-                  <div className="absolute top-2 right-2 flex gap-1">
-                    {img.has_analysis ? (
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/90 text-[#070a0e] text-[9px] font-bold font-mono">
-                        Analyzed
-                      </span>
-                    ) : (
-                      <span className="px-2 py-0.5 rounded bg-gray-800/90 text-gray-300 text-[9px] font-mono border border-gray-700">
-                        Raw
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="p-3.5 space-y-2">
-                  <div className="flex items-start justify-between">
-                    <div className="truncate pr-2">
-                      <h4 className="text-xs font-bold text-white truncate" title={img.name}>{img.name}</h4>
-                      <p className="text-[10px] text-gray-500 font-mono mt-0.5">{img.width}×{img.height} • {img.fileSize}</p>
-                    </div>
-                    <button
-                      onClick={() => deleteImageFromActiveProject(img.id)}
-                      className="text-gray-600 hover:text-red-400 p-1 transition-colors"
-                      title="Delete Image"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-
-                  <div className="pt-2 border-t border-gray-800/60 flex gap-2">
-                    <Link
-                      to="/workspace"
-                      className="flex-1 text-center py-1.5 rounded bg-gray-800 hover:bg-emerald-500/20 text-gray-300 hover:text-emerald-300 text-[10px] font-semibold transition-colors"
-                    >
-                      Analyze →
-                    </Link>
-                    <Link
-                      to="/discovery"
-                      className="flex-1 text-center py-1.5 rounded bg-gray-800 hover:bg-cyan-500/20 text-gray-300 hover:text-cyan-300 text-[10px] font-semibold transition-colors"
-                    >
-                      Route →
-                    </Link>
-                  </div>
-                </div>
+                </svg>
               </div>
-            ))}
-          </div>
-        ) : (
-          <div 
-            onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-[#1f242c] hover:border-emerald-500/40 rounded-xl p-12 text-center cursor-pointer transition-all bg-gray-900/20 group space-y-3"
-          >
-            <div className="h-12 w-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
-              <UploadCloud className="h-6 w-6 text-emerald-400" />
+              <div className="brand-text">
+                <div className="name">ROADINTEL</div>
+                <div className="tag">GEOAI ENGINE</div>
+              </div>
             </div>
-            <div>
-              <h3 className="text-sm font-bold text-white">No images in this project yet</h3>
-              <p className="text-xs text-gray-500 mt-1">Click to select and upload satellite imagery (JPG, PNG, TIFF).</p>
+            <div className="foot-cols">
+              <div className="foot-col">
+                <h5>Platform</h5>
+                <a href="#capabilities">Modules</a>
+                <a href="#workflow">Pipeline</a>
+                <a href="#gallery">Extraction</a>
+              </div>
+              <div className="foot-col">
+                <h5>Resources</h5>
+                <a href="#">Changelog</a>
+              </div>
+              <div className="foot-col">
+                <h5>Company</h5>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+              </div>
             </div>
           </div>
-        )}
-      </div>
-
-      {/* Projects Directory & Management */}
-      <div className="border border-[#1f242c] bg-[#0b0f14]/80 rounded-xl p-6 space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono flex items-center gap-2">
-              <FolderOpen className="h-4 w-4 text-emerald-400" />
-              Saved Local Projects ({projects.length})
-            </h2>
-            <p className="text-xs text-gray-400 mt-0.5">
-              Switch between local projects or create new project directories.
-            </p>
-          </div>
-
-          <button
-            onClick={() => setIsCreateModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-[#070a0e] rounded text-xs font-bold cursor-pointer transition-colors shadow-sm"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span>Create Project</span>
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {projects.map((proj) => {
-            const isActive = proj.id === activeProject?.id;
-            return (
-              <div 
-                key={proj.id}
-                className={`p-4 rounded-lg border transition-all ${
-                  isActive 
-                    ? 'bg-emerald-500/10 border-emerald-500/50 shadow-md shadow-emerald-500/5' 
-                    : 'bg-gray-900/40 border-[#1f242c] hover:border-gray-700'
-                }`}
-              >
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3 className="text-sm font-bold text-white truncate max-w-[200px]">{proj.name}</h3>
-                    <p className="text-xs text-gray-400 mt-0.5">{proj.studyArea}</p>
-                  </div>
-                  {isActive ? (
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold font-mono">
-                      Active
-                    </span>
-                  ) : (
-                    <button
-                      onClick={() => deleteProject(proj.id)}
-                      className="text-gray-600 hover:text-red-400 p-1"
-                      title="Delete Project"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  )}
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-gray-800/60 flex items-center justify-between text-xs">
-                  <span className="text-gray-500 font-mono text-[10px]">{proj.images?.length || 0} images</span>
-                  {!isActive && (
-                    <button
-                      onClick={() => selectProject(proj.id)}
-                      className="text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer text-xs"
-                    >
-                      Switch to Project →
-                    </button>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* CREATE PROJECT MODAL */}
-      {isCreateModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-[#0b0f14] border border-[#1f242c] rounded-xl w-full max-w-md p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-[#1f242c] pb-3">
-              <h3 className="font-bold text-white text-sm uppercase tracking-wide">Create New Project</h3>
-              <button onClick={() => setIsCreateModalOpen(false)} className="text-gray-500 hover:text-white">✕</button>
-            </div>
-            <form onSubmit={handleCreateSubmit} className="space-y-3 text-xs">
-              <div>
-                <label className="block text-gray-400 font-bold uppercase tracking-wider text-[10px] mb-1">Project Name *</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g., Highland Corridor Study"
-                  value={projName}
-                  onChange={(e) => setProjName(e.target.value)}
-                  className="w-full bg-gray-900 border border-[#1f242c] rounded px-3 py-2 text-white outline-none focus:border-emerald-500"
-                />
-              </div>
-              <div>
-                <label className="block text-gray-400 font-bold uppercase tracking-wider text-[10px] mb-1">Study Area</label>
-                <input
-                  type="text"
-                  placeholder="e.g., Sector 4 North"
-                  value={projArea}
-                  onChange={(e) => setProjArea(e.target.value)}
-                  className="w-full bg-gray-900 border border-[#1f242c] rounded px-3 py-2 text-white outline-none focus:border-emerald-500"
-                />
-              </div>
-              <div>
-                <label className="block text-gray-400 font-bold uppercase tracking-wider text-[10px] mb-1">Description</label>
-                <textarea
-                  rows={2}
-                  placeholder="Optional description..."
-                  value={projDesc}
-                  onChange={(e) => setProjDesc(e.target.value)}
-                  className="w-full bg-gray-900 border border-[#1f242c] rounded px-3 py-2 text-white outline-none focus:border-emerald-500"
-                />
-              </div>
-              <div className="pt-2 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsCreateModalOpen(false)}
-                  className="px-4 py-2 rounded bg-gray-800 text-gray-300 font-bold text-xs"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={!projName.trim()}
-                  className="px-4 py-2 rounded bg-emerald-500 text-[#070a0e] font-bold text-xs"
-                >
-                  Create Project
-                </button>
-              </div>
-            </form>
+          <div className="foot-bottom">
+            <span>© 2026 ROADINTEL — GEOAI ENGINE</span>
+            <span>
+              BUILD 1.0.0 · STATUS:{' '}
+              <span style={{ color: 'var(--green)' }}>OPERATIONAL</span>
+            </span>
           </div>
         </div>
-      )}
+      </footer>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Compass, 
   Upload, 
@@ -34,6 +35,7 @@ const DEFAULT_CONFIG: ExtractionConfig = {
 };
 
 export default function NewRouteDiscovery() {
+  const navigate = useNavigate();
   const { activeProject, addImagesToActiveProject, refreshActiveProject } = useProject();
 
   // Inputs & Metadata
@@ -393,10 +395,17 @@ export default function NewRouteDiscovery() {
   const ecoNewRoute = discoveredRoutes.find(r => r.route_type === 'eco_new');
 
   return (
-    <div className="h-full flex overflow-hidden bg-[#070a0e]">
+    <div className="h-screen overflow-hidden flex bg-[#070a0e]">
       {/* Left Sidebar: Setup & Routing Controls */}
       <div className="w-88 border-r border-[#1f242c] bg-[#0b0f14]/60 flex flex-col justify-between overflow-y-auto shrink-0 p-5 space-y-6">
         <div className="space-y-5">
+          <button 
+            onClick={() => navigate('/overview')}
+            className="flex items-center gap-1.5 text-gray-400 hover:text-white text-xs font-semibold font-mono mb-2 transition-colors cursor-pointer self-start"
+          >
+            ← BACK TO HOME
+          </button>
+
           {/* Header */}
           <div className="space-y-1">
             <div className="flex items-center gap-2">

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Layers, 
   ArrowRight, 
@@ -29,6 +30,7 @@ const DEFAULT_CONFIG: ExtractionConfig = {
 };
 
 export default function ComparisonMode() {
+  const navigate = useNavigate();
   const { activeProject, addImagesToActiveProject, refreshActiveProject } = useProject();
 
   // Config & Metadata states
@@ -313,10 +315,16 @@ export default function ComparisonMode() {
   const unchangedNodes = unchangedGeojson?.features?.filter((f: any) => f.geometry?.type === 'Point') || [];
 
   return (
-    <div className="h-full flex overflow-hidden bg-[#070a0e]">
+    <div className="h-screen overflow-hidden flex bg-[#070a0e]">
       {/* Left panel: configurations, uploads, and selectors */}
       <div className="w-80 border-r border-[#1f242c] bg-[#0b0f14]/40 flex flex-col justify-between overflow-y-auto shrink-0 p-5 space-y-6">
         <div className="space-y-5">
+          <button 
+            onClick={() => navigate('/overview')}
+            className="flex items-center gap-1.5 text-gray-400 hover:text-white text-xs font-semibold font-mono mb-2 transition-colors cursor-pointer self-start"
+          >
+            ← BACK TO HOME
+          </button>
           {/* Metadata section */}
           <div className="space-y-2">
             <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-mono">1. Metadata</label>

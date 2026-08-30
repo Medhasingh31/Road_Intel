@@ -1,0 +1,20 @@
+{
+    "network_score": 0.0,
+    "segment_count": 0,
+    "high_confidence": 0,
+    "low_confidence": 0,
+    "flag_count": 0,
+    "flags": [],
+    "segments": {},
+    "dimension_weights": {
+        "mask_coverage": 0.3,
+        "color_contrast": 0.2,
+        "straightness": 0.15,
+        "connectivity": 0.25,
+        "length_score": 0.1
+    },
+    "thresholds": {
+        "min_segment_length_px": 10.0,
+        "max_curvature_rad_per_px": 0.5
+    }
+}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import { 
   Play, 
   Upload, 
@@ -44,6 +44,7 @@ const INITIAL_STAGES: PipelineStage[] = [
 ];
 
 export default function AnalysisWorkspace() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const runIdParam = searchParams.get('runId');
   const { activeProject, addImagesToActiveProject, refreshActiveProject } = useProject();
@@ -262,7 +263,7 @@ export default function AnalysisWorkspace() {
   };
 
   return (
-    <div className="flex h-full bg-[#070a0e] text-[#c9d1d9] font-sans">
+    <div className="flex h-screen overflow-hidden bg-[#070a0e] text-[#c9d1d9] font-sans">
       <input 
         type="file" 
         ref={fileInputRef} 
@@ -275,6 +276,13 @@ export default function AnalysisWorkspace() {
       {/* LEFT PANEL: Project Images & Batch Extraction Setup */}
       <div className="w-84 border-r border-[#1f242c] bg-[#0b0f14] flex flex-col justify-between p-5 shrink-0 overflow-y-auto z-10 space-y-4">
         <div className="space-y-4">
+          <button 
+            onClick={() => navigate('/overview')}
+            className="flex items-center gap-1.5 text-gray-400 hover:text-white text-xs font-semibold font-mono mb-2 transition-colors cursor-pointer self-start"
+          >
+            ← BACK TO HOME
+          </button>
+
           {/* Project Header */}
           <div className="space-y-1">
             <span className="text-[10px] font-bold tracking-widest text-emerald-400 font-mono uppercase">

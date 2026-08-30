@@ -4,7 +4,7 @@
   "studyArea": "Regional Area",
   "description": "",
   "created_at": "2026-08-23T17:07:41.644129",
-  "updated_at": "2026-08-25T11:42:45.738032",
+  "updated_at": "2026-08-30T19:56:06.304343",
   "images": [
     {
       "id": "img-1787485067-86d3fe",
@@ -32,6 +32,20 @@
       "uploaded_at": "2026-08-23T17:07:54.505340",
       "analysis_job_id": "job-1787637201-178748",
       "analysis_date": "2026-08-25T11:23:29.401562",
+      "has_analysis": true
+    },
+    {
+      "id": "img-1788099952-49ef69",
+      "name": "206 Sat",
+      "filename": "206_sat.jpg",
+      "url": "/api/projects/proj-1787485061-9b380c/images/img-1788099952-49ef69/file",
+      "local_path": "D:\\abh ye final hai\\Major_project_final\\projects\\proj-1787485061-9b380c\\images\\img-1788099952-49ef69\\206_sat.jpg",
+      "width": 1024,
+      "height": 1024,
+      "fileSize": "447.1 KB",
+      "uploaded_at": "2026-08-30T19:55:52.915796",
+      "analysis_job_id": "job-1788099956-178809",
+      "analysis_date": "2026-08-30T19:56:06.304144",
       "has_analysis": true
     }
   ]

@@ -1,8 +1,87 @@
 .roadintel-video-intro { position: fixed; inset: 0; z-index: 9999; overflow: hidden; background: #080d15; animation: roadintel-intro-in .2s ease both; }
+.roadintel-video-intro.transitioning { animation: none; }
+.roadintel-video-intro.fade-init { opacity: 0; transition: none; }
+.roadintel-video-intro.fade-expand { opacity: 1; transition: opacity 0.3s ease; }
 .roadintel-intro-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; background: #080d15; }
-.roadintel-video-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5,10,18,.12), rgba(5,10,18,.2)); }
-.roadintel-video-skip { position: absolute; z-index: 2; right: 30px; bottom: 28px; border: 1px solid rgba(85,224,193,.45); border-radius: 3px; padding: 9px 13px; background: rgba(8,13,21,.68); color: #b1d6d0; cursor: pointer; font: 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.roadintel-video-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5,10,18,.12), rgba(5,10,18,.2)); transition: opacity 0.5s ease; }
+.roadintel-video-skip { position: absolute; z-index: 2; right: 30px; bottom: 28px; border: 1px solid rgba(85,224,193,.45); border-radius: 3px; padding: 9px 13px; background: rgba(8,13,21,.68); color: #b1d6d0; cursor: pointer; font: 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; transition: border-color .2s ease, color .2s ease, opacity 0.5s ease; }
+.roadintel-video-intro.transitioning .roadintel-video-skip,
+.roadintel-video-intro.transitioning .roadintel-video-shade {
+  opacity: 0;
+  pointer-events: none;
+}
 .roadintel-video-skip:hover, .roadintel-video-skip:focus-visible { border-color: #55e0c1; color: #effffb; outline: none; }
 @keyframes roadintel-intro-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .roadintel-video-intro { animation: none; } }
+
+@keyframes intro-simple-crossfade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Final Intro Frame -> Main Application Transition keyframes */
+@media (prefers-reduced-motion: no-preference) {
+  /* Application content panel slide-reveal from the right starting at 0s and ending at 1.2s */
+  .transition-active .flex-1.flex.flex-col {
+    animation: reveal-app-main 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+  }
+  
+  /* Sidebar slides in from left starting at 0.3s and ending at 1.7s */
+  .transition-active aside {
+    animation: reveal-sidebar 1.7s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+  }
+  
+  /* Stylized road network background fades in starting at 0s */
+  .transition-active .landing-hero-network {
+    animation: reveal-network 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+  }
+  
+  /* Cards fade in at the very end (from 1.7s to 2.2s) */
+  .transition-active .landing-gallery,
+  .transition-active .landing-projects {
+    animation: reveal-cards 2.2s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+  }
+}
+
+@keyframes reveal-app-main {
+  0% {
+    transform: translateX(15%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-sidebar {
+  0%, 18% { /* Delay until 0.3s: 0.3s / 1.7s = ~18% */
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-network {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes reveal-cards {
+  0%, 77% { /* Delay until 1.7s: 1.7s / 2.2s = ~77% */
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
