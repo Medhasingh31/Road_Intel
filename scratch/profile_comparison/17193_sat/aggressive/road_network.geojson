@@ -1,0 +1,6402 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          188,
+          0
+        ]
+      },
+      "properties": {
+        "id": 0,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          197,
+          63
+        ]
+      },
+      "properties": {
+        "id": 1,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          200,
+          67
+        ]
+      },
+      "properties": {
+        "id": 2,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          498,
+          90
+        ]
+      },
+      "properties": {
+        "id": 3,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          523,
+          114
+        ]
+      },
+      "properties": {
+        "id": 4,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          552,
+          187
+        ]
+      },
+      "properties": {
+        "id": 5,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          564,
+          189
+        ]
+      },
+      "properties": {
+        "id": 6,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124,
+          263
+        ]
+      },
+      "properties": {
+        "id": 7,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          323,
+          274
+        ]
+      },
+      "properties": {
+        "id": 8,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          383,
+          281
+        ]
+      },
+      "properties": {
+        "id": 9,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120,
+          284
+        ]
+      },
+      "properties": {
+        "id": 10,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          770,
+          473
+        ]
+      },
+      "properties": {
+        "id": 11,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          797,
+          478
+        ]
+      },
+      "properties": {
+        "id": 12,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          836,
+          598
+        ]
+      },
+      "properties": {
+        "id": 13,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          879,
+          605
+        ]
+      },
+      "properties": {
+        "id": 14,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          287,
+          621
+        ]
+      },
+      "properties": {
+        "id": 15,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53,
+          704
+        ]
+      },
+      "properties": {
+        "id": 16,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          357,
+          706
+        ]
+      },
+      "properties": {
+        "id": 17,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          349,
+          744
+        ]
+      },
+      "properties": {
+        "id": 18,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50,
+          882
+        ]
+      },
+      "properties": {
+        "id": 19,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          180,
+          47
+        ]
+      },
+      "properties": {
+        "id": 20,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          178,
+          66
+        ]
+      },
+      "properties": {
+        "id": 21,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          197,
+          66
+        ]
+      },
+      "properties": {
+        "id": 22,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          512,
+          105
+        ]
+      },
+      "properties": {
+        "id": 23,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          553,
+          184
+        ]
+      },
+      "properties": {
+        "id": 24,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121,
+          264
+        ]
+      },
+      "properties": {
+        "id": 25,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118,
+          285
+        ]
+      },
+      "properties": {
+        "id": 26,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          89,
+          474
+        ]
+      },
+      "properties": {
+        "id": 27,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          65,
+          843
+        ]
+      },
+      "properties": {
+        "id": 28,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            188,
+            0
+          ],
+          [
+            187,
+            1
+          ],
+          [
+            186,
+            2
+          ],
+          [
+            185,
+            3
+          ],
+          [
+            184,
+            4
+          ],
+          [
+            183,
+            5
+          ],
+          [
+            183,
+            6
+          ],
+          [
+            183,
+            7
+          ],
+          [
+            183,
+            8
+          ],
+          [
+            183,
+            9
+          ],
+          [
+            183,
+            10
+          ],
+          [
+            183,
+            11
+          ],
+          [
+            183,
+            12
+          ],
+          [
+            183,
+            13
+          ],
+          [
+            183,
+            14
+          ],
+          [
+            183,
+            15
+          ],
+          [
+            183,
+            16
+          ],
+          [
+            182,
+            17
+          ],
+          [
+            182,
+            18
+          ],
+          [
+            182,
+            19
+          ],
+          [
+            182,
+            20
+          ],
+          [
+            182,
+            21
+          ],
+          [
+            182,
+            22
+          ],
+          [
+            181,
+            23
+          ],
+          [
+            181,
+            24
+          ],
+          [
+            181,
+            25
+          ],
+          [
+            181,
+            26
+          ],
+          [
+            181,
+            27
+          ],
+          [
+            181,
+            28
+          ],
+          [
+            181,
+            29
+          ],
+          [
+            181,
+            30
+          ],
+          [
+            180,
+            31
+          ],
+          [
+            180,
+            32
+          ],
+          [
+            180,
+            33
+          ],
+          [
+            179,
+            34
+          ],
+          [
+            179,
+            35
+          ],
+          [
+            179,
+            36
+          ],
+          [
+            179,
+            37
+          ],
+          [
+            179,
+            38
+          ],
+          [
+            179,
+            39
+          ],
+          [
+            179,
+            40
+          ],
+          [
+            179,
+            41
+          ],
+          [
+            179,
+            42
+          ],
+          [
+            178,
+            43
+          ],
+          [
+            178,
+            44
+          ],
+          [
+            178,
+            45
+          ],
+          [
+            179,
+            46
+          ]
+        ]
+      },
+      "properties": {
+        "source": 0,
+        "target": 20,
+        "length_pixels": 51,
+        "kind": "road_segment",
+        "mean_prob": 0.576292,
+        "width_std": 1.9385,
+        "straightness": 0.927127,
+        "ridge_score": 0.941226,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 50.5563,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.663851,
+        "width_mean": 4.2719,
+        "min_prob": 0.001761,
+        "road_confidence": 0.442122,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            197,
+            63
+          ],
+          [
+            197,
+            64
+          ],
+          [
+            197,
+            65
+          ],
+          [
+            197,
+            66
+          ]
+        ]
+      },
+      "properties": {
+        "source": 1,
+        "target": 22,
+        "length_pixels": 3,
+        "kind": "road_segment",
+        "mean_prob": 0.333116,
+        "width_std": 1.0,
+        "straightness": 1.0,
+        "ridge_score": 0.413974,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 3.0,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.915549,
+        "width_mean": 1.0,
+        "min_prob": 0.236673,
+        "road_confidence": 0.136762,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            197,
+            66
+          ],
+          [
+            198,
+            67
+          ],
+          [
+            199,
+            67
+          ],
+          [
+            200,
+            67
+          ]
+        ]
+      },
+      "properties": {
+        "source": 2,
+        "target": 22,
+        "length_pixels": 3,
+        "kind": "road_segment",
+        "mean_prob": 0.602276,
+        "width_std": 0.4,
+        "straightness": 0.92621,
+        "ridge_score": 0.97715,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 3.4142,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.918718,
+        "width_mean": 2.4,
+        "min_prob": 0.52251,
+        "road_confidence": 0.426362,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            498,
+            90
+          ],
+          [
+            499,
+            90
+          ],
+          [
+            500,
+            90
+          ],
+          [
+            501,
+            91
+          ],
+          [
+            502,
+            91
+          ],
+          [
+            503,
+            91
+          ],
+          [
+            504,
+            91
+          ],
+          [
+            505,
+            92
+          ],
+          [
+            506,
+            92
+          ],
+          [
+            507,
+            93
+          ],
+          [
+            508,
+            94
+          ],
+          [
+            508,
+            95
+          ],
+          [
+            509,
+            96
+          ],
+          [
+            509,
+            97
+          ],
+          [
+            509,
+            98
+          ],
+          [
+            509,
+            99
+          ],
+          [
+            510,
+            100
+          ],
+          [
+            511,
+            101
+          ],
+          [
+            511,
+            102
+          ],
+          [
+            511,
+            103
+          ],
+          [
+            512,
+            104
+          ]
+        ]
+      },
+      "properties": {
+        "source": 3,
+        "target": 23,
+        "length_pixels": 23,
+        "kind": "road_segment",
+        "mean_prob": 0.334373,
+        "width_std": 3.9649,
+        "straightness": 0.849242,
+        "ridge_score": 0.354581,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 23.3137,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.425421,
+        "width_mean": 9.3271,
+        "min_prob": 0.255419,
+        "road_confidence": 0.193029,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            513,
+            105
+          ],
+          [
+            514,
+            106
+          ],
+          [
+            515,
+            107
+          ],
+          [
+            515,
+            108
+          ],
+          [
+            516,
+            109
+          ],
+          [
+            517,
+            110
+          ],
+          [
+            518,
+            111
+          ],
+          [
+            519,
+            112
+          ],
+          [
+            520,
+            113
+          ],
+          [
+            521,
+            113
+          ],
+          [
+            522,
+            114
+          ],
+          [
+            523,
+            114
+          ]
+        ]
+      },
+      "properties": {
+        "source": 4,
+        "target": 23,
+        "length_pixels": 14,
+        "kind": "road_segment",
+        "mean_prob": 0.358495,
+        "width_std": 1.4135,
+        "straightness": 0.939912,
+        "ridge_score": 0.570226,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 14.3137,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.570368,
+        "width_mean": 12.7959,
+        "min_prob": 0.252649,
+        "road_confidence": 0.246835,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            553,
+            185
+          ],
+          [
+            553,
+            186
+          ],
+          [
+            552,
+            187
+          ]
+        ]
+      },
+      "properties": {
+        "source": 5,
+        "target": 24,
+        "length_pixels": 2,
+        "kind": "road_segment",
+        "mean_prob": 0.269605,
+        "width_std": 0.5686,
+        "straightness": 0.92621,
+        "ridge_score": 0.524987,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 2.4142,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.567121,
+        "width_mean": 4.7959,
+        "min_prob": 0.261189,
+        "road_confidence": 0.19375,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            554,
+            184
+          ],
+          [
+            555,
+            185
+          ],
+          [
+            556,
+            185
+          ],
+          [
+            557,
+            185
+          ],
+          [
+            558,
+            186
+          ],
+          [
+            559,
+            186
+          ],
+          [
+            560,
+            187
+          ],
+          [
+            561,
+            188
+          ],
+          [
+            562,
+            188
+          ],
+          [
+            563,
+            189
+          ],
+          [
+            564,
+            189
+          ]
+        ]
+      },
+      "properties": {
+        "source": 6,
+        "target": 24,
+        "length_pixels": 12,
+        "kind": "road_segment",
+        "mean_prob": 0.330104,
+        "width_std": 1.4808,
+        "straightness": 0.92621,
+        "ridge_score": 0.508954,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 12.0711,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.466979,
+        "width_mean": 4.3625,
+        "min_prob": 0.255055,
+        "road_confidence": 0.231186,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            124,
+            263
+          ],
+          [
+            123,
+            264
+          ],
+          [
+            122,
+            264
+          ]
+        ]
+      },
+      "properties": {
+        "source": 7,
+        "target": 25,
+        "length_pixels": 2,
+        "kind": "road_segment",
+        "mean_prob": 0.349056,
+        "width_std": 1.048,
+        "straightness": 0.92621,
+        "ridge_score": 0.311096,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 2.4142,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.857547,
+        "width_mean": 3.4646,
+        "min_prob": 0.137984,
+        "road_confidence": 0.121772,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            124,
+            263
+          ],
+          [
+            124,
+            264
+          ],
+          [
+            124,
+            265
+          ],
+          [
+            123,
+            266
+          ],
+          [
+            123,
+            267
+          ],
+          [
+            123,
+            268
+          ],
+          [
+            123,
+            269
+          ],
+          [
+            123,
+            270
+          ],
+          [
+            122,
+            271
+          ],
+          [
+            122,
+            272
+          ],
+          [
+            122,
+            273
+          ],
+          [
+            122,
+            274
+          ],
+          [
+            122,
+            275
+          ],
+          [
+            122,
+            276
+          ],
+          [
+            121,
+            277
+          ],
+          [
+            121,
+            278
+          ],
+          [
+            121,
+            279
+          ],
+          [
+            121,
+            280
+          ],
+          [
+            121,
+            281
+          ],
+          [
+            120,
+            282
+          ],
+          [
+            120,
+            283
+          ],
+          [
+            120,
+            284
+          ]
+        ]
+      },
+      "properties": {
+        "source": 7,
+        "target": 10,
+        "length_pixels": 23,
+        "kind": "road_segment",
+        "mean_prob": 0.138996,
+        "width_std": 0.9791,
+        "straightness": 0.943536,
+        "ridge_score": 0.555947,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 22.6569,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.800939,
+        "width_mean": 0.3636,
+        "min_prob": 0.072349,
+        "road_confidence": 0.109191,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            323,
+            274
+          ],
+          [
+            324,
+            273
+          ],
+          [
+            325,
+            273
+          ],
+          [
+            326,
+            273
+          ],
+          [
+            327,
+            273
+          ],
+          [
+            328,
+            273
+          ],
+          [
+            329,
+            273
+          ],
+          [
+            330,
+            273
+          ],
+          [
+            331,
+            273
+          ],
+          [
+            332,
+            273
+          ],
+          [
+            333,
+            273
+          ],
+          [
+            334,
+            273
+          ],
+          [
+            335,
+            273
+          ],
+          [
+            336,
+            274
+          ],
+          [
+            337,
+            274
+          ],
+          [
+            338,
+            274
+          ],
+          [
+            339,
+            274
+          ],
+          [
+            340,
+            275
+          ],
+          [
+            341,
+            275
+          ],
+          [
+            342,
+            275
+          ],
+          [
+            343,
+            275
+          ],
+          [
+            344,
+            276
+          ],
+          [
+            345,
+            276
+          ],
+          [
+            346,
+            276
+          ],
+          [
+            347,
+            276
+          ],
+          [
+            348,
+            276
+          ],
+          [
+            349,
+            276
+          ],
+          [
+            350,
+            276
+          ],
+          [
+            351,
+            276
+          ],
+          [
+            352,
+            276
+          ],
+          [
+            353,
+            277
+          ],
+          [
+            354,
+            277
+          ],
+          [
+            355,
+            277
+          ],
+          [
+            356,
+            278
+          ],
+          [
+            357,
+            278
+          ],
+          [
+            358,
+            278
+          ],
+          [
+            359,
+            278
+          ],
+          [
+            360,
+            278
+          ],
+          [
+            361,
+            278
+          ],
+          [
+            362,
+            278
+          ],
+          [
+            363,
+            279
+          ],
+          [
+            364,
+            279
+          ],
+          [
+            365,
+            279
+          ],
+          [
+            366,
+            279
+          ],
+          [
+            367,
+            280
+          ],
+          [
+            368,
+            280
+          ],
+          [
+            369,
+            280
+          ],
+          [
+            370,
+            280
+          ],
+          [
+            371,
+            280
+          ],
+          [
+            372,
+            280
+          ],
+          [
+            373,
+            280
+          ],
+          [
+            374,
+            280
+          ],
+          [
+            375,
+            281
+          ],
+          [
+            376,
+            281
+          ],
+          [
+            377,
+            281
+          ],
+          [
+            378,
+            281
+          ],
+          [
+            379,
+            281
+          ],
+          [
+            380,
+            281
+          ],
+          [
+            381,
+            282
+          ],
+          [
+            382,
+            282
+          ],
+          [
+            383,
+            281
+          ]
+        ]
+      },
+      "properties": {
+        "source": 8,
+        "target": 9,
+        "length_pixels": 65,
+        "kind": "road_segment",
+        "mean_prob": 0.709093,
+        "width_std": 1.0067,
+        "straightness": 0.935724,
+        "ridge_score": 0.901694,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 64.5563,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.850176,
+        "width_mean": 4.9436,
+        "min_prob": 0.337415,
+        "road_confidence": 0.462074,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120,
+            284
+          ],
+          [
+            119,
+            285
+          ]
+        ]
+      },
+      "properties": {
+        "source": 10,
+        "target": 26,
+        "length_pixels": 1,
+        "kind": "road_segment",
+        "mean_prob": 0.137529,
+        "width_std": 1.0,
+        "straightness": 1.0,
+        "ridge_score": 0.364739,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 1.4142,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.870794,
+        "width_mean": 1.0,
+        "min_prob": 0.105039,
+        "road_confidence": 0.040691,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            770,
+            473
+          ],
+          [
+            771,
+            473
+          ],
+          [
+            772,
+            473
+          ],
+          [
+            773,
+            473
+          ],
+          [
+            774,
+            473
+          ],
+          [
+            775,
+            473
+          ],
+          [
+            776,
+            473
+          ],
+          [
+            777,
+            474
+          ],
+          [
+            778,
+            474
+          ],
+          [
+            779,
+            474
+          ],
+          [
+            780,
+            474
+          ],
+          [
+            781,
+            474
+          ],
+          [
+            782,
+            475
+          ],
+          [
+            783,
+            475
+          ],
+          [
+            784,
+            475
+          ],
+          [
+            785,
+            475
+          ],
+          [
+            786,
+            475
+          ],
+          [
+            787,
+            475
+          ],
+          [
+            788,
+            475
+          ],
+          [
+            789,
+            476
+          ],
+          [
+            790,
+            476
+          ],
+          [
+            791,
+            476
+          ],
+          [
+            792,
+            476
+          ],
+          [
+            793,
+            477
+          ],
+          [
+            794,
+            477
+          ],
+          [
+            795,
+            477
+          ],
+          [
+            796,
+            478
+          ],
+          [
+            797,
+            478
+          ]
+        ]
+      },
+      "properties": {
+        "source": 11,
+        "target": 12,
+        "length_pixels": 29,
+        "kind": "road_segment",
+        "mean_prob": 0.520411,
+        "width_std": 0.9471,
+        "straightness": 0.944549,
+        "ridge_score": 0.085403,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 29.0711,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.986286,
+        "width_mean": 3.0143,
+        "min_prob": 0.209603,
+        "road_confidence": 0.111863,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836,
+            598
+          ],
+          [
+            837,
+            598
+          ],
+          [
+            838,
+            598
+          ],
+          [
+            839,
+            598
+          ],
+          [
+            840,
+            598
+          ],
+          [
+            841,
+            598
+          ],
+          [
+            842,
+            598
+          ],
+          [
+            843,
+            599
+          ],
+          [
+            844,
+            599
+          ],
+          [
+            845,
+            599
+          ],
+          [
+            846,
+            599
+          ],
+          [
+            847,
+            599
+          ],
+          [
+            848,
+            599
+          ],
+          [
+            849,
+            600
+          ],
+          [
+            850,
+            600
+          ],
+          [
+            851,
+            600
+          ],
+          [
+            852,
+            600
+          ],
+          [
+            853,
+            600
+          ],
+          [
+            854,
+            601
+          ],
+          [
+            855,
+            601
+          ],
+          [
+            856,
+            601
+          ],
+          [
+            857,
+            601
+          ],
+          [
+            858,
+            601
+          ],
+          [
+            859,
+            601
+          ],
+          [
+            860,
+            601
+          ],
+          [
+            861,
+            601
+          ],
+          [
+            862,
+            602
+          ],
+          [
+            863,
+            602
+          ],
+          [
+            864,
+            602
+          ],
+          [
+            865,
+            602
+          ],
+          [
+            866,
+            602
+          ],
+          [
+            867,
+            602
+          ],
+          [
+            868,
+            603
+          ],
+          [
+            869,
+            603
+          ],
+          [
+            870,
+            603
+          ],
+          [
+            871,
+            603
+          ],
+          [
+            872,
+            603
+          ],
+          [
+            873,
+            603
+          ],
+          [
+            874,
+            604
+          ],
+          [
+            875,
+            604
+          ],
+          [
+            876,
+            604
+          ],
+          [
+            877,
+            604
+          ],
+          [
+            878,
+            604
+          ],
+          [
+            879,
+            605
+          ]
+        ]
+      },
+      "properties": {
+        "source": 13,
+        "target": 14,
+        "length_pixels": 46,
+        "kind": "road_segment",
+        "mean_prob": 0.565823,
+        "width_std": 0.0,
+        "straightness": 0.949162,
+        "ridge_score": 0.992896,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 45.8995,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.842963,
+        "width_mean": 2.0,
+        "min_prob": 0.319788,
+        "road_confidence": 0.426045,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            287,
+            621
+          ],
+          [
+            286,
+            621
+          ],
+          [
+            285,
+            622
+          ],
+          [
+            284,
+            623
+          ],
+          [
+            283,
+            624
+          ],
+          [
+            282,
+            624
+          ],
+          [
+            281,
+            625
+          ],
+          [
+            280,
+            626
+          ],
+          [
+            279,
+            626
+          ],
+          [
+            278,
+            627
+          ],
+          [
+            277,
+            628
+          ],
+          [
+            276,
+            629
+          ],
+          [
+            275,
+            629
+          ],
+          [
+            274,
+            630
+          ],
+          [
+            273,
+            631
+          ],
+          [
+            272,
+            632
+          ],
+          [
+            271,
+            632
+          ],
+          [
+            270,
+            633
+          ],
+          [
+            269,
+            633
+          ],
+          [
+            268,
+            634
+          ],
+          [
+            267,
+            635
+          ],
+          [
+            266,
+            636
+          ],
+          [
+            265,
+            636
+          ],
+          [
+            264,
+            637
+          ],
+          [
+            263,
+            638
+          ],
+          [
+            262,
+            639
+          ],
+          [
+            261,
+            639
+          ],
+          [
+            260,
+            640
+          ],
+          [
+            259,
+            641
+          ],
+          [
+            258,
+            641
+          ],
+          [
+            257,
+            642
+          ],
+          [
+            256,
+            642
+          ],
+          [
+            255,
+            643
+          ],
+          [
+            254,
+            644
+          ],
+          [
+            253,
+            645
+          ],
+          [
+            252,
+            645
+          ],
+          [
+            251,
+            646
+          ],
+          [
+            250,
+            647
+          ],
+          [
+            249,
+            648
+          ],
+          [
+            248,
+            648
+          ],
+          [
+            247,
+            649
+          ],
+          [
+            246,
+            650
+          ],
+          [
+            245,
+            650
+          ],
+          [
+            244,
+            651
+          ],
+          [
+            243,
+            652
+          ],
+          [
+            242,
+            653
+          ],
+          [
+            241,
+            654
+          ],
+          [
+            240,
+            655
+          ],
+          [
+            239,
+            656
+          ],
+          [
+            238,
+            656
+          ],
+          [
+            237,
+            656
+          ],
+          [
+            236,
+            657
+          ],
+          [
+            235,
+            658
+          ],
+          [
+            234,
+            659
+          ],
+          [
+            233,
+            660
+          ],
+          [
+            232,
+            661
+          ],
+          [
+            231,
+            662
+          ],
+          [
+            230,
+            663
+          ],
+          [
+            229,
+            664
+          ],
+          [
+            228,
+            665
+          ],
+          [
+            227,
+            666
+          ],
+          [
+            226,
+            667
+          ],
+          [
+            225,
+            668
+          ],
+          [
+            224,
+            669
+          ],
+          [
+            223,
+            670
+          ],
+          [
+            222,
+            671
+          ],
+          [
+            221,
+            672
+          ],
+          [
+            220,
+            673
+          ],
+          [
+            219,
+            674
+          ],
+          [
+            218,
+            675
+          ],
+          [
+            217,
+            676
+          ],
+          [
+            216,
+            677
+          ],
+          [
+            215,
+            678
+          ],
+          [
+            214,
+            679
+          ],
+          [
+            213,
+            680
+          ],
+          [
+            212,
+            681
+          ],
+          [
+            211,
+            682
+          ],
+          [
+            210,
+            683
+          ],
+          [
+            209,
+            684
+          ],
+          [
+            208,
+            685
+          ],
+          [
+            207,
+            686
+          ],
+          [
+            206,
+            687
+          ],
+          [
+            205,
+            688
+          ],
+          [
+            204,
+            689
+          ],
+          [
+            203,
+            690
+          ],
+          [
+            202,
+            691
+          ],
+          [
+            201,
+            692
+          ],
+          [
+            200,
+            693
+          ],
+          [
+            199,
+            694
+          ],
+          [
+            198,
+            695
+          ],
+          [
+            197,
+            696
+          ],
+          [
+            196,
+            697
+          ],
+          [
+            195,
+            698
+          ],
+          [
+            194,
+            699
+          ],
+          [
+            193,
+            700
+          ],
+          [
+            192,
+            701
+          ],
+          [
+            191,
+            702
+          ],
+          [
+            190,
+            703
+          ],
+          [
+            189,
+            704
+          ],
+          [
+            188,
+            705
+          ],
+          [
+            187,
+            706
+          ],
+          [
+            186,
+            707
+          ],
+          [
+            185,
+            708
+          ],
+          [
+            184,
+            709
+          ],
+          [
+            183,
+            710
+          ],
+          [
+            182,
+            711
+          ],
+          [
+            181,
+            712
+          ],
+          [
+            180,
+            713
+          ],
+          [
+            179,
+            714
+          ],
+          [
+            178,
+            715
+          ],
+          [
+            177,
+            716
+          ],
+          [
+            176,
+            717
+          ],
+          [
+            175,
+            718
+          ],
+          [
+            174,
+            719
+          ],
+          [
+            173,
+            720
+          ],
+          [
+            172,
+            721
+          ],
+          [
+            171,
+            722
+          ],
+          [
+            170,
+            723
+          ],
+          [
+            169,
+            724
+          ],
+          [
+            168,
+            725
+          ],
+          [
+            167,
+            726
+          ],
+          [
+            166,
+            727
+          ],
+          [
+            165,
+            728
+          ],
+          [
+            164,
+            729
+          ],
+          [
+            163,
+            730
+          ],
+          [
+            162,
+            731
+          ],
+          [
+            161,
+            732
+          ],
+          [
+            160,
+            733
+          ],
+          [
+            159,
+            734
+          ],
+          [
+            158,
+            734
+          ],
+          [
+            157,
+            735
+          ],
+          [
+            156,
+            736
+          ],
+          [
+            155,
+            737
+          ],
+          [
+            154,
+            738
+          ],
+          [
+            153,
+            739
+          ],
+          [
+            152,
+            740
+          ],
+          [
+            151,
+            741
+          ],
+          [
+            151,
+            742
+          ],
+          [
+            150,
+            743
+          ],
+          [
+            149,
+            744
+          ],
+          [
+            148,
+            744
+          ],
+          [
+            147,
+            745
+          ],
+          [
+            146,
+            745
+          ],
+          [
+            145,
+            746
+          ],
+          [
+            144,
+            746
+          ],
+          [
+            143,
+            747
+          ],
+          [
+            142,
+            748
+          ],
+          [
+            142,
+            749
+          ],
+          [
+            141,
+            750
+          ],
+          [
+            141,
+            751
+          ],
+          [
+            141,
+            752
+          ],
+          [
+            140,
+            753
+          ],
+          [
+            139,
+            754
+          ],
+          [
+            138,
+            755
+          ],
+          [
+            137,
+            756
+          ],
+          [
+            137,
+            757
+          ],
+          [
+            136,
+            758
+          ],
+          [
+            135,
+            758
+          ],
+          [
+            134,
+            758
+          ],
+          [
+            133,
+            759
+          ],
+          [
+            132,
+            760
+          ],
+          [
+            131,
+            761
+          ],
+          [
+            130,
+            762
+          ],
+          [
+            129,
+            763
+          ],
+          [
+            128,
+            764
+          ],
+          [
+            127,
+            765
+          ],
+          [
+            126,
+            766
+          ],
+          [
+            125,
+            767
+          ],
+          [
+            124,
+            768
+          ],
+          [
+            123,
+            769
+          ],
+          [
+            122,
+            770
+          ],
+          [
+            121,
+            771
+          ],
+          [
+            120,
+            772
+          ],
+          [
+            119,
+            773
+          ],
+          [
+            118,
+            774
+          ],
+          [
+            117,
+            775
+          ],
+          [
+            116,
+            776
+          ],
+          [
+            115,
+            776
+          ],
+          [
+            114,
+            777
+          ],
+          [
+            113,
+            778
+          ],
+          [
+            113,
+            779
+          ],
+          [
+            112,
+            780
+          ],
+          [
+            112,
+            781
+          ],
+          [
+            112,
+            782
+          ],
+          [
+            112,
+            783
+          ],
+          [
+            112,
+            784
+          ],
+          [
+            112,
+            785
+          ],
+          [
+            112,
+            786
+          ],
+          [
+            111,
+            787
+          ],
+          [
+            110,
+            788
+          ],
+          [
+            109,
+            789
+          ],
+          [
+            108,
+            790
+          ],
+          [
+            107,
+            791
+          ],
+          [
+            106,
+            791
+          ],
+          [
+            105,
+            791
+          ],
+          [
+            104,
+            791
+          ],
+          [
+            103,
+            791
+          ],
+          [
+            102,
+            792
+          ],
+          [
+            101,
+            793
+          ],
+          [
+            100,
+            793
+          ],
+          [
+            99,
+            794
+          ],
+          [
+            98,
+            795
+          ],
+          [
+            97,
+            796
+          ],
+          [
+            96,
+            797
+          ],
+          [
+            95,
+            798
+          ],
+          [
+            94,
+            799
+          ],
+          [
+            93,
+            800
+          ],
+          [
+            92,
+            801
+          ],
+          [
+            91,
+            802
+          ],
+          [
+            90,
+            803
+          ],
+          [
+            89,
+            804
+          ],
+          [
+            88,
+            805
+          ],
+          [
+            88,
+            806
+          ],
+          [
+            88,
+            807
+          ],
+          [
+            88,
+            808
+          ],
+          [
+            88,
+            809
+          ],
+          [
+            88,
+            810
+          ],
+          [
+            88,
+            811
+          ],
+          [
+            88,
+            812
+          ],
+          [
+            87,
+            813
+          ],
+          [
+            86,
+            814
+          ],
+          [
+            85,
+            815
+          ],
+          [
+            85,
+            816
+          ],
+          [
+            84,
+            817
+          ],
+          [
+            83,
+            818
+          ],
+          [
+            82,
+            819
+          ],
+          [
+            82,
+            820
+          ],
+          [
+            81,
+            821
+          ],
+          [
+            81,
+            822
+          ],
+          [
+            80,
+            823
+          ],
+          [
+            79,
+            824
+          ],
+          [
+            78,
+            825
+          ],
+          [
+            77,
+            826
+          ],
+          [
+            77,
+            827
+          ],
+          [
+            77,
+            828
+          ],
+          [
+            76,
+            829
+          ],
+          [
+            75,
+            830
+          ],
+          [
+            74,
+            831
+          ],
+          [
+            74,
+            832
+          ],
+          [
+            73,
+            833
+          ],
+          [
+            73,
+            834
+          ],
+          [
+            72,
+            835
+          ],
+          [
+            71,
+            836
+          ],
+          [
+            70,
+            836
+          ],
+          [
+            69,
+            837
+          ],
+          [
+            68,
+            837
+          ]
+        ]
+      },
+      "properties": {
+        "source": 15,
+        "target": 28,
+        "length_pixels": 324,
+        "kind": "road_segment",
+        "is_bridge": true,
+        "mean_prob": 0.491055,
+        "width_std": 3.4697,
+        "straightness": 0.950257,
+        "ridge_score": 0.564659,
+        "low_class_confidence": false,
+        "length_px": 323.7006,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.55487,
+        "width_mean": 2.8958,
+        "min_prob": 0.248054,
+        "road_confidence": 0.307142,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            88,
+            475
+          ],
+          [
+            87,
+            476
+          ],
+          [
+            87,
+            477
+          ],
+          [
+            87,
+            478
+          ],
+          [
+            87,
+            479
+          ],
+          [
+            87,
+            480
+          ],
+          [
+            87,
+            481
+          ],
+          [
+            86,
+            482
+          ],
+          [
+            86,
+            483
+          ],
+          [
+            86,
+            484
+          ],
+          [
+            86,
+            485
+          ],
+          [
+            86,
+            486
+          ],
+          [
+            86,
+            487
+          ],
+          [
+            86,
+            488
+          ],
+          [
+            86,
+            489
+          ],
+          [
+            85,
+            490
+          ],
+          [
+            85,
+            491
+          ],
+          [
+            85,
+            492
+          ],
+          [
+            85,
+            493
+          ],
+          [
+            85,
+            494
+          ],
+          [
+            84,
+            495
+          ],
+          [
+            84,
+            496
+          ],
+          [
+            84,
+            497
+          ],
+          [
+            84,
+            498
+          ],
+          [
+            84,
+            499
+          ],
+          [
+            84,
+            500
+          ],
+          [
+            84,
+            501
+          ],
+          [
+            83,
+            502
+          ],
+          [
+            83,
+            503
+          ],
+          [
+            83,
+            504
+          ],
+          [
+            82,
+            505
+          ],
+          [
+            82,
+            506
+          ],
+          [
+            82,
+            507
+          ],
+          [
+            82,
+            508
+          ],
+          [
+            81,
+            509
+          ],
+          [
+            81,
+            510
+          ],
+          [
+            81,
+            511
+          ],
+          [
+            81,
+            512
+          ],
+          [
+            81,
+            513
+          ],
+          [
+            81,
+            514
+          ],
+          [
+            81,
+            515
+          ],
+          [
+            80,
+            516
+          ],
+          [
+            80,
+            517
+          ],
+          [
+            80,
+            518
+          ],
+          [
+            80,
+            519
+          ],
+          [
+            80,
+            520
+          ],
+          [
+            79,
+            521
+          ],
+          [
+            79,
+            522
+          ],
+          [
+            79,
+            523
+          ],
+          [
+            78,
+            524
+          ],
+          [
+            78,
+            525
+          ],
+          [
+            78,
+            526
+          ],
+          [
+            78,
+            527
+          ],
+          [
+            78,
+            528
+          ],
+          [
+            77,
+            529
+          ],
+          [
+            77,
+            530
+          ],
+          [
+            77,
+            531
+          ],
+          [
+            77,
+            532
+          ],
+          [
+            77,
+            533
+          ],
+          [
+            77,
+            534
+          ],
+          [
+            77,
+            535
+          ],
+          [
+            76,
+            536
+          ],
+          [
+            76,
+            537
+          ],
+          [
+            76,
+            538
+          ],
+          [
+            76,
+            539
+          ],
+          [
+            76,
+            540
+          ],
+          [
+            76,
+            541
+          ],
+          [
+            75,
+            542
+          ],
+          [
+            75,
+            543
+          ],
+          [
+            75,
+            544
+          ],
+          [
+            75,
+            545
+          ],
+          [
+            75,
+            546
+          ],
+          [
+            75,
+            547
+          ],
+          [
+            74,
+            548
+          ],
+          [
+            74,
+            549
+          ],
+          [
+            74,
+            550
+          ],
+          [
+            74,
+            551
+          ],
+          [
+            74,
+            552
+          ],
+          [
+            74,
+            553
+          ],
+          [
+            74,
+            554
+          ],
+          [
+            74,
+            555
+          ],
+          [
+            73,
+            556
+          ],
+          [
+            73,
+            557
+          ],
+          [
+            73,
+            558
+          ],
+          [
+            73,
+            559
+          ],
+          [
+            73,
+            560
+          ],
+          [
+            72,
+            561
+          ],
+          [
+            72,
+            562
+          ],
+          [
+            72,
+            563
+          ],
+          [
+            72,
+            564
+          ],
+          [
+            72,
+            565
+          ],
+          [
+            72,
+            566
+          ],
+          [
+            71,
+            567
+          ],
+          [
+            71,
+            568
+          ],
+          [
+            71,
+            569
+          ],
+          [
+            71,
+            570
+          ],
+          [
+            71,
+            571
+          ],
+          [
+            71,
+            572
+          ],
+          [
+            70,
+            573
+          ],
+          [
+            70,
+            574
+          ],
+          [
+            70,
+            575
+          ],
+          [
+            70,
+            576
+          ],
+          [
+            70,
+            577
+          ],
+          [
+            70,
+            578
+          ],
+          [
+            69,
+            579
+          ],
+          [
+            69,
+            580
+          ],
+          [
+            69,
+            581
+          ],
+          [
+            69,
+            582
+          ],
+          [
+            69,
+            583
+          ],
+          [
+            68,
+            584
+          ],
+          [
+            68,
+            585
+          ],
+          [
+            68,
+            586
+          ],
+          [
+            68,
+            587
+          ],
+          [
+            68,
+            588
+          ],
+          [
+            67,
+            589
+          ],
+          [
+            67,
+            590
+          ],
+          [
+            67,
+            591
+          ],
+          [
+            67,
+            592
+          ],
+          [
+            66,
+            593
+          ],
+          [
+            66,
+            594
+          ],
+          [
+            66,
+            595
+          ],
+          [
+            66,
+            596
+          ],
+          [
+            66,
+            597
+          ],
+          [
+            66,
+            598
+          ],
+          [
+            65,
+            599
+          ],
+          [
+            65,
+            600
+          ],
+          [
+            65,
+            601
+          ],
+          [
+            65,
+            602
+          ],
+          [
+            64,
+            603
+          ],
+          [
+            64,
+            604
+          ],
+          [
+            64,
+            605
+          ],
+          [
+            64,
+            606
+          ],
+          [
+            64,
+            607
+          ],
+          [
+            63,
+            608
+          ],
+          [
+            63,
+            609
+          ],
+          [
+            63,
+            610
+          ],
+          [
+            63,
+            611
+          ],
+          [
+            63,
+            612
+          ],
+          [
+            62,
+            613
+          ],
+          [
+            62,
+            614
+          ],
+          [
+            62,
+            615
+          ],
+          [
+            62,
+            616
+          ],
+          [
+            62,
+            617
+          ],
+          [
+            61,
+            618
+          ],
+          [
+            61,
+            619
+          ],
+          [
+            61,
+            620
+          ],
+          [
+            61,
+            621
+          ],
+          [
+            61,
+            622
+          ],
+          [
+            61,
+            623
+          ],
+          [
+            61,
+            624
+          ],
+          [
+            60,
+            625
+          ],
+          [
+            60,
+            626
+          ],
+          [
+            60,
+            627
+          ],
+          [
+            60,
+            628
+          ],
+          [
+            60,
+            629
+          ],
+          [
+            60,
+            630
+          ],
+          [
+            60,
+            631
+          ],
+          [
+            60,
+            632
+          ],
+          [
+            59,
+            633
+          ],
+          [
+            59,
+            634
+          ],
+          [
+            59,
+            635
+          ],
+          [
+            58,
+            636
+          ],
+          [
+            58,
+            637
+          ],
+          [
+            58,
+            638
+          ],
+          [
+            58,
+            639
+          ],
+          [
+            58,
+            640
+          ],
+          [
+            58,
+            641
+          ],
+          [
+            58,
+            642
+          ],
+          [
+            58,
+            643
+          ],
+          [
+            58,
+            644
+          ],
+          [
+            57,
+            645
+          ],
+          [
+            57,
+            646
+          ],
+          [
+            57,
+            647
+          ],
+          [
+            57,
+            648
+          ],
+          [
+            57,
+            649
+          ],
+          [
+            56,
+            650
+          ],
+          [
+            56,
+            651
+          ],
+          [
+            56,
+            652
+          ],
+          [
+            56,
+            653
+          ],
+          [
+            55,
+            654
+          ],
+          [
+            55,
+            655
+          ],
+          [
+            55,
+            656
+          ],
+          [
+            55,
+            657
+          ],
+          [
+            55,
+            658
+          ],
+          [
+            54,
+            659
+          ],
+          [
+            54,
+            660
+          ],
+          [
+            54,
+            661
+          ],
+          [
+            54,
+            662
+          ],
+          [
+            54,
+            663
+          ],
+          [
+            54,
+            664
+          ],
+          [
+            54,
+            665
+          ],
+          [
+            54,
+            666
+          ],
+          [
+            53,
+            667
+          ],
+          [
+            53,
+            668
+          ],
+          [
+            53,
+            669
+          ],
+          [
+            53,
+            670
+          ],
+          [
+            53,
+            671
+          ],
+          [
+            53,
+            672
+          ],
+          [
+            52,
+            673
+          ],
+          [
+            52,
+            674
+          ],
+          [
+            52,
+            675
+          ],
+          [
+            52,
+            676
+          ],
+          [
+            52,
+            677
+          ],
+          [
+            51,
+            678
+          ],
+          [
+            51,
+            679
+          ],
+          [
+            51,
+            680
+          ],
+          [
+            51,
+            681
+          ],
+          [
+            51,
+            682
+          ],
+          [
+            51,
+            683
+          ],
+          [
+            51,
+            684
+          ],
+          [
+            51,
+            685
+          ],
+          [
+            51,
+            686
+          ],
+          [
+            51,
+            687
+          ],
+          [
+            51,
+            688
+          ],
+          [
+            51,
+            689
+          ],
+          [
+            51,
+            690
+          ],
+          [
+            51,
+            691
+          ],
+          [
+            51,
+            692
+          ],
+          [
+            51,
+            693
+          ],
+          [
+            51,
+            694
+          ],
+          [
+            51,
+            695
+          ],
+          [
+            51,
+            696
+          ],
+          [
+            52,
+            697
+          ],
+          [
+            52,
+            698
+          ],
+          [
+            53,
+            699
+          ],
+          [
+            52,
+            700
+          ],
+          [
+            52,
+            701
+          ],
+          [
+            52,
+            702
+          ],
+          [
+            52,
+            703
+          ],
+          [
+            53,
+            704
+          ]
+        ]
+      },
+      "properties": {
+        "source": 16,
+        "target": 27,
+        "length_pixels": 246,
+        "kind": "road_segment",
+        "mean_prob": 0.671864,
+        "width_std": 1.3247,
+        "straightness": 0.94177,
+        "ridge_score": 0.821659,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 245.9828,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.517653,
+        "width_mean": 3.6015,
+        "min_prob": 0.126638,
+        "road_confidence": 0.471189,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            357,
+            706
+          ],
+          [
+            356,
+            707
+          ],
+          [
+            356,
+            708
+          ],
+          [
+            355,
+            709
+          ],
+          [
+            355,
+            710
+          ],
+          [
+            355,
+            711
+          ],
+          [
+            354,
+            712
+          ],
+          [
+            354,
+            713
+          ],
+          [
+            354,
+            714
+          ],
+          [
+            354,
+            715
+          ],
+          [
+            354,
+            716
+          ],
+          [
+            354,
+            717
+          ],
+          [
+            353,
+            718
+          ],
+          [
+            353,
+            719
+          ],
+          [
+            353,
+            720
+          ],
+          [
+            353,
+            721
+          ],
+          [
+            352,
+            722
+          ],
+          [
+            352,
+            723
+          ],
+          [
+            352,
+            724
+          ],
+          [
+            352,
+            725
+          ],
+          [
+            351,
+            726
+          ],
+          [
+            351,
+            727
+          ],
+          [
+            351,
+            728
+          ],
+          [
+            351,
+            729
+          ],
+          [
+            351,
+            730
+          ],
+          [
+            351,
+            731
+          ],
+          [
+            350,
+            732
+          ],
+          [
+            350,
+            733
+          ],
+          [
+            350,
+            734
+          ],
+          [
+            350,
+            735
+          ],
+          [
+            350,
+            736
+          ],
+          [
+            350,
+            737
+          ],
+          [
+            349,
+            738
+          ],
+          [
+            349,
+            739
+          ],
+          [
+            349,
+            740
+          ],
+          [
+            349,
+            741
+          ],
+          [
+            349,
+            742
+          ],
+          [
+            349,
+            743
+          ],
+          [
+            349,
+            744
+          ]
+        ]
+      },
+      "properties": {
+        "source": 17,
+        "target": 18,
+        "length_pixels": 41,
+        "kind": "road_segment",
+        "mean_prob": 0.623822,
+        "width_std": 0.8592,
+        "straightness": 0.939954,
+        "ridge_score": 0.939521,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 41.3137,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.992722,
+        "width_mean": 3.5998,
+        "min_prob": 0.023265,
+        "road_confidence": 0.413668,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            63,
+            849
+          ],
+          [
+            62,
+            850
+          ],
+          [
+            62,
+            851
+          ],
+          [
+            61,
+            852
+          ],
+          [
+            61,
+            853
+          ],
+          [
+            60,
+            854
+          ],
+          [
+            60,
+            855
+          ],
+          [
+            59,
+            856
+          ],
+          [
+            59,
+            857
+          ],
+          [
+            58,
+            858
+          ],
+          [
+            58,
+            859
+          ],
+          [
+            58,
+            860
+          ],
+          [
+            58,
+            861
+          ],
+          [
+            57,
+            862
+          ],
+          [
+            57,
+            863
+          ],
+          [
+            57,
+            864
+          ],
+          [
+            57,
+            865
+          ],
+          [
+            57,
+            866
+          ],
+          [
+            57,
+            867
+          ],
+          [
+            57,
+            868
+          ],
+          [
+            56,
+            869
+          ],
+          [
+            55,
+            870
+          ],
+          [
+            55,
+            871
+          ],
+          [
+            54,
+            872
+          ],
+          [
+            54,
+            873
+          ],
+          [
+            53,
+            874
+          ],
+          [
+            53,
+            875
+          ],
+          [
+            52,
+            876
+          ],
+          [
+            52,
+            877
+          ],
+          [
+            51,
+            878
+          ],
+          [
+            51,
+            879
+          ],
+          [
+            51,
+            880
+          ],
+          [
+            51,
+            881
+          ],
+          [
+            50,
+            882
+          ]
+        ]
+      },
+      "properties": {
+        "source": 19,
+        "target": 28,
+        "length_pixels": 38,
+        "kind": "road_segment",
+        "mean_prob": 0.577683,
+        "width_std": 1.3758,
+        "straightness": 0.92402,
+        "ridge_score": 0.277353,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 38.3848,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.641906,
+        "width_mean": 7.6666,
+        "min_prob": 0.289118,
+        "road_confidence": 0.246877,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            180,
+            47
+          ],
+          [
+            180,
+            48
+          ],
+          [
+            180,
+            49
+          ],
+          [
+            180,
+            50
+          ],
+          [
+            180,
+            51
+          ],
+          [
+            180,
+            52
+          ],
+          [
+            180,
+            53
+          ],
+          [
+            180,
+            54
+          ],
+          [
+            180,
+            55
+          ],
+          [
+            180,
+            56
+          ],
+          [
+            180,
+            57
+          ],
+          [
+            180,
+            58
+          ],
+          [
+            179,
+            59
+          ],
+          [
+            178,
+            60
+          ],
+          [
+            178,
+            61
+          ],
+          [
+            178,
+            62
+          ],
+          [
+            178,
+            63
+          ],
+          [
+            178,
+            64
+          ],
+          [
+            178,
+            65
+          ]
+        ]
+      },
+      "properties": {
+        "source": 20,
+        "target": 21,
+        "length_pixels": 19,
+        "kind": "road_segment",
+        "is_bridge": true,
+        "mean_prob": 0.284381,
+        "width_std": 2.2886,
+        "straightness": 0.961884,
+        "ridge_score": 0.576004,
+        "low_class_confidence": false,
+        "length_px": 18.8284,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.89461,
+        "width_mean": 1.4309,
+        "min_prob": 0.113652,
+        "road_confidence": 0.166581,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            178,
+            66
+          ],
+          [
+            177,
+            67
+          ],
+          [
+            176,
+            68
+          ],
+          [
+            175,
+            69
+          ],
+          [
+            175,
+            70
+          ],
+          [
+            175,
+            71
+          ],
+          [
+            175,
+            72
+          ],
+          [
+            175,
+            73
+          ],
+          [
+            174,
+            74
+          ],
+          [
+            174,
+            75
+          ],
+          [
+            174,
+            76
+          ],
+          [
+            174,
+            77
+          ],
+          [
+            174,
+            78
+          ],
+          [
+            174,
+            79
+          ],
+          [
+            174,
+            80
+          ],
+          [
+            174,
+            81
+          ],
+          [
+            173,
+            82
+          ],
+          [
+            173,
+            83
+          ],
+          [
+            173,
+            84
+          ],
+          [
+            173,
+            85
+          ],
+          [
+            173,
+            86
+          ],
+          [
+            173,
+            87
+          ],
+          [
+            172,
+            88
+          ],
+          [
+            172,
+            89
+          ],
+          [
+            171,
+            90
+          ],
+          [
+            171,
+            91
+          ],
+          [
+            171,
+            92
+          ],
+          [
+            171,
+            93
+          ],
+          [
+            170,
+            94
+          ],
+          [
+            170,
+            95
+          ],
+          [
+            170,
+            96
+          ],
+          [
+            170,
+            97
+          ],
+          [
+            170,
+            98
+          ],
+          [
+            170,
+            99
+          ],
+          [
+            170,
+            100
+          ],
+          [
+            170,
+            101
+          ],
+          [
+            169,
+            102
+          ],
+          [
+            169,
+            103
+          ],
+          [
+            169,
+            104
+          ],
+          [
+            169,
+            105
+          ],
+          [
+            169,
+            106
+          ],
+          [
+            169,
+            107
+          ],
+          [
+            168,
+            108
+          ],
+          [
+            168,
+            109
+          ],
+          [
+            168,
+            110
+          ],
+          [
+            168,
+            111
+          ],
+          [
+            168,
+            112
+          ],
+          [
+            168,
+            113
+          ],
+          [
+            167,
+            114
+          ],
+          [
+            167,
+            115
+          ],
+          [
+            167,
+            116
+          ],
+          [
+            167,
+            117
+          ],
+          [
+            167,
+            118
+          ],
+          [
+            167,
+            119
+          ],
+          [
+            166,
+            120
+          ],
+          [
+            166,
+            121
+          ],
+          [
+            166,
+            122
+          ],
+          [
+            166,
+            123
+          ],
+          [
+            165,
+            124
+          ],
+          [
+            165,
+            125
+          ],
+          [
+            165,
+            126
+          ],
+          [
+            165,
+            127
+          ],
+          [
+            165,
+            128
+          ],
+          [
+            165,
+            129
+          ],
+          [
+            164,
+            130
+          ],
+          [
+            164,
+            131
+          ],
+          [
+            164,
+            132
+          ],
+          [
+            164,
+            133
+          ],
+          [
+            164,
+            134
+          ],
+          [
+            164,
+            135
+          ],
+          [
+            164,
+            136
+          ],
+          [
+            163,
+            137
+          ],
+          [
+            163,
+            138
+          ],
+          [
+            163,
+            139
+          ],
+          [
+            162,
+            140
+          ],
+          [
+            162,
+            141
+          ],
+          [
+            162,
+            142
+          ],
+          [
+            162,
+            143
+          ],
+          [
+            161,
+            144
+          ],
+          [
+            161,
+            145
+          ],
+          [
+            161,
+            146
+          ],
+          [
+            161,
+            147
+          ],
+          [
+            161,
+            148
+          ],
+          [
+            161,
+            149
+          ],
+          [
+            161,
+            150
+          ],
+          [
+            160,
+            151
+          ],
+          [
+            160,
+            152
+          ],
+          [
+            160,
+            153
+          ],
+          [
+            160,
+            154
+          ],
+          [
+            160,
+            155
+          ],
+          [
+            160,
+            156
+          ],
+          [
+            160,
+            157
+          ],
+          [
+            160,
+            158
+          ],
+          [
+            160,
+            159
+          ],
+          [
+            160,
+            160
+          ],
+          [
+            159,
+            161
+          ],
+          [
+            159,
+            162
+          ],
+          [
+            159,
+            163
+          ],
+          [
+            159,
+            164
+          ],
+          [
+            159,
+            165
+          ],
+          [
+            159,
+            166
+          ],
+          [
+            159,
+            167
+          ],
+          [
+            159,
+            168
+          ],
+          [
+            159,
+            169
+          ],
+          [
+            158,
+            170
+          ],
+          [
+            158,
+            171
+          ],
+          [
+            157,
+            172
+          ],
+          [
+            157,
+            173
+          ],
+          [
+            157,
+            174
+          ],
+          [
+            157,
+            175
+          ],
+          [
+            157,
+            176
+          ],
+          [
+            157,
+            177
+          ],
+          [
+            157,
+            178
+          ],
+          [
+            157,
+            179
+          ],
+          [
+            156,
+            180
+          ],
+          [
+            156,
+            181
+          ],
+          [
+            156,
+            182
+          ],
+          [
+            156,
+            183
+          ],
+          [
+            156,
+            184
+          ],
+          [
+            156,
+            185
+          ],
+          [
+            156,
+            186
+          ],
+          [
+            155,
+            187
+          ],
+          [
+            154,
+            188
+          ],
+          [
+            153,
+            189
+          ],
+          [
+            152,
+            190
+          ],
+          [
+            151,
+            191
+          ],
+          [
+            150,
+            192
+          ],
+          [
+            149,
+            193
+          ],
+          [
+            148,
+            194
+          ],
+          [
+            147,
+            195
+          ],
+          [
+            146,
+            196
+          ],
+          [
+            145,
+            197
+          ],
+          [
+            144,
+            198
+          ],
+          [
+            143,
+            199
+          ],
+          [
+            142,
+            200
+          ],
+          [
+            141,
+            201
+          ],
+          [
+            140,
+            202
+          ],
+          [
+            139,
+            203
+          ],
+          [
+            138,
+            204
+          ],
+          [
+            137,
+            205
+          ],
+          [
+            136,
+            206
+          ],
+          [
+            135,
+            207
+          ],
+          [
+            134,
+            208
+          ],
+          [
+            133,
+            209
+          ],
+          [
+            132,
+            210
+          ],
+          [
+            131,
+            211
+          ],
+          [
+            130,
+            212
+          ],
+          [
+            129,
+            213
+          ],
+          [
+            128,
+            214
+          ],
+          [
+            127,
+            215
+          ],
+          [
+            126,
+            216
+          ],
+          [
+            125,
+            217
+          ],
+          [
+            125,
+            218
+          ],
+          [
+            125,
+            219
+          ],
+          [
+            125,
+            220
+          ],
+          [
+            125,
+            221
+          ],
+          [
+            125,
+            222
+          ],
+          [
+            125,
+            223
+          ],
+          [
+            125,
+            224
+          ],
+          [
+            125,
+            225
+          ],
+          [
+            125,
+            226
+          ],
+          [
+            125,
+            227
+          ],
+          [
+            125,
+            228
+          ],
+          [
+            125,
+            229
+          ],
+          [
+            124,
+            230
+          ],
+          [
+            124,
+            231
+          ],
+          [
+            124,
+            232
+          ],
+          [
+            124,
+            233
+          ],
+          [
+            124,
+            234
+          ],
+          [
+            123,
+            235
+          ],
+          [
+            123,
+            236
+          ],
+          [
+            123,
+            237
+          ],
+          [
+            122,
+            238
+          ],
+          [
+            122,
+            239
+          ],
+          [
+            122,
+            240
+          ],
+          [
+            122,
+            241
+          ],
+          [
+            122,
+            242
+          ],
+          [
+            122,
+            243
+          ],
+          [
+            122,
+            244
+          ],
+          [
+            122,
+            245
+          ],
+          [
+            122,
+            246
+          ],
+          [
+            122,
+            247
+          ],
+          [
+            122,
+            248
+          ],
+          [
+            122,
+            249
+          ],
+          [
+            122,
+            250
+          ],
+          [
+            122,
+            251
+          ],
+          [
+            122,
+            252
+          ],
+          [
+            122,
+            253
+          ],
+          [
+            122,
+            254
+          ],
+          [
+            122,
+            255
+          ],
+          [
+            122,
+            256
+          ],
+          [
+            121,
+            257
+          ],
+          [
+            121,
+            258
+          ],
+          [
+            121,
+            259
+          ],
+          [
+            121,
+            260
+          ],
+          [
+            121,
+            261
+          ],
+          [
+            121,
+            262
+          ],
+          [
+            121,
+            263
+          ]
+        ]
+      },
+      "properties": {
+        "source": 21,
+        "target": 25,
+        "length_pixels": 221,
+        "kind": "road_segment",
+        "is_bridge": true,
+        "mean_prob": 0.511638,
+        "width_std": 2.5,
+        "straightness": 0.929606,
+        "ridge_score": 0.864489,
+        "low_class_confidence": false,
+        "length_px": 220.6102,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.738664,
+        "width_mean": 2.3026,
+        "min_prob": 0.000577,
+        "road_confidence": 0.378784,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            179,
+            66
+          ],
+          [
+            180,
+            66
+          ],
+          [
+            181,
+            66
+          ],
+          [
+            182,
+            66
+          ],
+          [
+            183,
+            66
+          ],
+          [
+            184,
+            66
+          ],
+          [
+            185,
+            66
+          ],
+          [
+            186,
+            67
+          ],
+          [
+            187,
+            67
+          ],
+          [
+            188,
+            67
+          ],
+          [
+            189,
+            67
+          ],
+          [
+            190,
+            67
+          ],
+          [
+            191,
+            68
+          ],
+          [
+            192,
+            68
+          ],
+          [
+            193,
+            68
+          ],
+          [
+            194,
+            67
+          ],
+          [
+            195,
+            67
+          ],
+          [
+            196,
+            67
+          ],
+          [
+            197,
+            66
+          ]
+        ]
+      },
+      "properties": {
+        "source": 21,
+        "target": 22,
+        "length_pixels": 20,
+        "kind": "road_segment",
+        "mean_prob": 0.67888,
+        "width_std": 1.3361,
+        "straightness": 0.915711,
+        "ridge_score": 0.889018,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 19.6569,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.903753,
+        "width_mean": 5.8286,
+        "min_prob": 0.268116,
+        "road_confidence": 0.436638,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            512,
+            105
+          ],
+          [
+            511,
+            106
+          ],
+          [
+            511,
+            107
+          ],
+          [
+            511,
+            108
+          ],
+          [
+            511,
+            109
+          ],
+          [
+            510,
+            110
+          ],
+          [
+            509,
+            111
+          ],
+          [
+            508,
+            112
+          ],
+          [
+            507,
+            113
+          ],
+          [
+            507,
+            114
+          ],
+          [
+            507,
+            115
+          ],
+          [
+            507,
+            116
+          ],
+          [
+            507,
+            117
+          ],
+          [
+            506,
+            118
+          ],
+          [
+            507,
+            119
+          ],
+          [
+            507,
+            120
+          ],
+          [
+            508,
+            121
+          ],
+          [
+            508,
+            122
+          ],
+          [
+            509,
+            123
+          ],
+          [
+            510,
+            124
+          ],
+          [
+            511,
+            125
+          ],
+          [
+            512,
+            126
+          ],
+          [
+            513,
+            127
+          ],
+          [
+            514,
+            128
+          ],
+          [
+            515,
+            129
+          ],
+          [
+            515,
+            130
+          ],
+          [
+            516,
+            131
+          ],
+          [
+            517,
+            132
+          ],
+          [
+            518,
+            133
+          ],
+          [
+            519,
+            134
+          ],
+          [
+            519,
+            135
+          ],
+          [
+            520,
+            136
+          ],
+          [
+            520,
+            137
+          ],
+          [
+            521,
+            138
+          ],
+          [
+            521,
+            139
+          ],
+          [
+            522,
+            140
+          ],
+          [
+            522,
+            141
+          ],
+          [
+            523,
+            142
+          ],
+          [
+            524,
+            143
+          ],
+          [
+            525,
+            144
+          ],
+          [
+            526,
+            145
+          ],
+          [
+            526,
+            146
+          ],
+          [
+            527,
+            147
+          ],
+          [
+            528,
+            148
+          ],
+          [
+            529,
+            149
+          ],
+          [
+            529,
+            150
+          ],
+          [
+            530,
+            151
+          ],
+          [
+            531,
+            152
+          ],
+          [
+            532,
+            153
+          ],
+          [
+            532,
+            154
+          ],
+          [
+            533,
+            155
+          ],
+          [
+            534,
+            156
+          ],
+          [
+            534,
+            157
+          ],
+          [
+            535,
+            158
+          ],
+          [
+            536,
+            159
+          ],
+          [
+            537,
+            160
+          ],
+          [
+            538,
+            160
+          ],
+          [
+            539,
+            161
+          ],
+          [
+            540,
+            162
+          ],
+          [
+            541,
+            163
+          ],
+          [
+            542,
+            163
+          ],
+          [
+            543,
+            164
+          ],
+          [
+            543,
+            165
+          ],
+          [
+            544,
+            166
+          ],
+          [
+            544,
+            167
+          ],
+          [
+            544,
+            168
+          ],
+          [
+            545,
+            169
+          ],
+          [
+            546,
+            170
+          ],
+          [
+            546,
+            171
+          ],
+          [
+            547,
+            172
+          ],
+          [
+            547,
+            173
+          ],
+          [
+            547,
+            174
+          ],
+          [
+            548,
+            175
+          ],
+          [
+            548,
+            176
+          ],
+          [
+            549,
+            177
+          ],
+          [
+            550,
+            178
+          ],
+          [
+            550,
+            179
+          ],
+          [
+            551,
+            180
+          ],
+          [
+            552,
+            181
+          ],
+          [
+            553,
+            182
+          ],
+          [
+            553,
+            183
+          ]
+        ]
+      },
+      "properties": {
+        "source": 23,
+        "target": 24,
+        "length_pixels": 101,
+        "kind": "road_segment",
+        "is_bridge": true,
+        "mean_prob": 0.386425,
+        "width_std": 2.7403,
+        "straightness": 0.87139,
+        "ridge_score": 0.720182,
+        "low_class_confidence": false,
+        "length_px": 101.1249,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.481913,
+        "width_mean": 6.5352,
+        "min_prob": 0.249618,
+        "road_confidence": 0.317659,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120,
+            264
+          ],
+          [
+            119,
+            265
+          ],
+          [
+            119,
+            266
+          ],
+          [
+            119,
+            267
+          ],
+          [
+            119,
+            268
+          ],
+          [
+            119,
+            269
+          ],
+          [
+            119,
+            270
+          ],
+          [
+            119,
+            271
+          ],
+          [
+            119,
+            272
+          ],
+          [
+            119,
+            273
+          ],
+          [
+            119,
+            274
+          ],
+          [
+            118,
+            275
+          ],
+          [
+            118,
+            276
+          ],
+          [
+            118,
+            277
+          ],
+          [
+            118,
+            278
+          ],
+          [
+            117,
+            279
+          ],
+          [
+            117,
+            280
+          ],
+          [
+            117,
+            281
+          ],
+          [
+            117,
+            282
+          ],
+          [
+            117,
+            283
+          ],
+          [
+            118,
+            284
+          ]
+        ]
+      },
+      "properties": {
+        "source": 25,
+        "target": 26,
+        "length_pixels": 22,
+        "kind": "road_segment",
+        "mean_prob": 0.517504,
+        "width_std": 1.1413,
+        "straightness": 0.928101,
+        "ridge_score": 0.784355,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 21.6569,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.820662,
+        "width_mean": 3.181,
+        "min_prob": 0.287655,
+        "road_confidence": 0.345084,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            118,
+            286
+          ],
+          [
+            117,
+            287
+          ],
+          [
+            117,
+            288
+          ],
+          [
+            117,
+            289
+          ],
+          [
+            117,
+            290
+          ],
+          [
+            117,
+            291
+          ],
+          [
+            117,
+            292
+          ],
+          [
+            117,
+            293
+          ],
+          [
+            117,
+            294
+          ],
+          [
+            117,
+            295
+          ],
+          [
+            117,
+            296
+          ],
+          [
+            117,
+            297
+          ],
+          [
+            117,
+            298
+          ],
+          [
+            117,
+            299
+          ],
+          [
+            117,
+            300
+          ],
+          [
+            117,
+            301
+          ],
+          [
+            117,
+            302
+          ],
+          [
+            117,
+            303
+          ],
+          [
+            118,
+            304
+          ],
+          [
+            119,
+            305
+          ],
+          [
+            120,
+            306
+          ],
+          [
+            121,
+            307
+          ],
+          [
+            122,
+            308
+          ],
+          [
+            123,
+            309
+          ],
+          [
+            124,
+            310
+          ],
+          [
+            125,
+            311
+          ],
+          [
+            126,
+            312
+          ],
+          [
+            127,
+            313
+          ],
+          [
+            128,
+            314
+          ],
+          [
+            129,
+            315
+          ],
+          [
+            130,
+            316
+          ],
+          [
+            131,
+            317
+          ],
+          [
+            132,
+            318
+          ],
+          [
+            132,
+            319
+          ],
+          [
+            132,
+            320
+          ],
+          [
+            132,
+            321
+          ],
+          [
+            132,
+            322
+          ],
+          [
+            132,
+            323
+          ],
+          [
+            132,
+            324
+          ],
+          [
+            132,
+            325
+          ],
+          [
+            132,
+            326
+          ],
+          [
+            132,
+            327
+          ],
+          [
+            132,
+            328
+          ],
+          [
+            132,
+            329
+          ],
+          [
+            132,
+            330
+          ],
+          [
+            132,
+            331
+          ],
+          [
+            132,
+            332
+          ],
+          [
+            132,
+            333
+          ],
+          [
+            132,
+            334
+          ],
+          [
+            132,
+            335
+          ],
+          [
+            131,
+            336
+          ],
+          [
+            131,
+            337
+          ],
+          [
+            131,
+            338
+          ],
+          [
+            131,
+            339
+          ],
+          [
+            130,
+            340
+          ],
+          [
+            130,
+            341
+          ],
+          [
+            130,
+            342
+          ],
+          [
+            130,
+            343
+          ],
+          [
+            129,
+            344
+          ],
+          [
+            129,
+            345
+          ],
+          [
+            129,
+            346
+          ],
+          [
+            129,
+            347
+          ],
+          [
+            129,
+            348
+          ],
+          [
+            129,
+            349
+          ],
+          [
+            129,
+            350
+          ],
+          [
+            129,
+            351
+          ],
+          [
+            129,
+            352
+          ],
+          [
+            129,
+            353
+          ],
+          [
+            129,
+            354
+          ],
+          [
+            129,
+            355
+          ],
+          [
+            129,
+            356
+          ],
+          [
+            129,
+            357
+          ],
+          [
+            129,
+            358
+          ],
+          [
+            129,
+            359
+          ],
+          [
+            129,
+            360
+          ],
+          [
+            129,
+            361
+          ],
+          [
+            129,
+            362
+          ],
+          [
+            129,
+            363
+          ],
+          [
+            129,
+            364
+          ],
+          [
+            128,
+            365
+          ],
+          [
+            127,
+            366
+          ],
+          [
+            126,
+            367
+          ],
+          [
+            125,
+            368
+          ],
+          [
+            125,
+            369
+          ],
+          [
+            125,
+            370
+          ],
+          [
+            125,
+            371
+          ],
+          [
+            125,
+            372
+          ],
+          [
+            125,
+            373
+          ],
+          [
+            124,
+            374
+          ],
+          [
+            124,
+            375
+          ],
+          [
+            124,
+            376
+          ],
+          [
+            123,
+            377
+          ],
+          [
+            123,
+            378
+          ],
+          [
+            123,
+            379
+          ],
+          [
+            123,
+            380
+          ],
+          [
+            123,
+            381
+          ],
+          [
+            123,
+            382
+          ],
+          [
+            122,
+            383
+          ],
+          [
+            122,
+            384
+          ],
+          [
+            122,
+            385
+          ],
+          [
+            122,
+            386
+          ],
+          [
+            122,
+            387
+          ],
+          [
+            122,
+            388
+          ],
+          [
+            122,
+            389
+          ],
+          [
+            122,
+            390
+          ],
+          [
+            121,
+            391
+          ],
+          [
+            121,
+            392
+          ],
+          [
+            121,
+            393
+          ],
+          [
+            121,
+            394
+          ],
+          [
+            121,
+            395
+          ],
+          [
+            121,
+            396
+          ],
+          [
+            120,
+            397
+          ],
+          [
+            120,
+            398
+          ],
+          [
+            120,
+            399
+          ],
+          [
+            120,
+            400
+          ],
+          [
+            120,
+            401
+          ],
+          [
+            119,
+            402
+          ],
+          [
+            119,
+            403
+          ],
+          [
+            119,
+            404
+          ],
+          [
+            119,
+            405
+          ],
+          [
+            119,
+            406
+          ],
+          [
+            118,
+            407
+          ],
+          [
+            118,
+            408
+          ],
+          [
+            118,
+            409
+          ],
+          [
+            118,
+            410
+          ],
+          [
+            118,
+            411
+          ],
+          [
+            117,
+            412
+          ],
+          [
+            117,
+            413
+          ],
+          [
+            117,
+            414
+          ],
+          [
+            117,
+            415
+          ],
+          [
+            117,
+            416
+          ],
+          [
+            117,
+            417
+          ],
+          [
+            117,
+            418
+          ],
+          [
+            117,
+            419
+          ],
+          [
+            117,
+            420
+          ],
+          [
+            117,
+            421
+          ],
+          [
+            117,
+            422
+          ],
+          [
+            117,
+            423
+          ],
+          [
+            117,
+            424
+          ],
+          [
+            117,
+            425
+          ],
+          [
+            117,
+            426
+          ],
+          [
+            117,
+            427
+          ],
+          [
+            116,
+            428
+          ],
+          [
+            115,
+            429
+          ],
+          [
+            115,
+            430
+          ],
+          [
+            115,
+            431
+          ],
+          [
+            115,
+            432
+          ],
+          [
+            114,
+            433
+          ],
+          [
+            114,
+            434
+          ],
+          [
+            114,
+            435
+          ],
+          [
+            114,
+            436
+          ],
+          [
+            114,
+            437
+          ],
+          [
+            114,
+            438
+          ],
+          [
+            114,
+            439
+          ],
+          [
+            114,
+            440
+          ],
+          [
+            114,
+            441
+          ],
+          [
+            114,
+            442
+          ],
+          [
+            114,
+            443
+          ],
+          [
+            113,
+            444
+          ],
+          [
+            112,
+            445
+          ],
+          [
+            112,
+            446
+          ],
+          [
+            112,
+            447
+          ],
+          [
+            112,
+            448
+          ],
+          [
+            112,
+            449
+          ],
+          [
+            112,
+            450
+          ],
+          [
+            112,
+            451
+          ],
+          [
+            112,
+            452
+          ],
+          [
+            112,
+            453
+          ],
+          [
+            112,
+            454
+          ],
+          [
+            111,
+            455
+          ],
+          [
+            110,
+            456
+          ],
+          [
+            109,
+            457
+          ],
+          [
+            108,
+            458
+          ],
+          [
+            107,
+            459
+          ],
+          [
+            106,
+            460
+          ],
+          [
+            105,
+            461
+          ],
+          [
+            104,
+            462
+          ],
+          [
+            103,
+            463
+          ],
+          [
+            102,
+            464
+          ],
+          [
+            101,
+            465
+          ],
+          [
+            100,
+            466
+          ],
+          [
+            99,
+            467
+          ],
+          [
+            98,
+            468
+          ],
+          [
+            97,
+            469
+          ],
+          [
+            96,
+            470
+          ],
+          [
+            95,
+            471
+          ],
+          [
+            94,
+            472
+          ],
+          [
+            93,
+            472
+          ],
+          [
+            92,
+            472
+          ],
+          [
+            91,
+            472
+          ],
+          [
+            90,
+            473
+          ],
+          [
+            89,
+            474
+          ]
+        ]
+      },
+      "properties": {
+        "source": 26,
+        "target": 27,
+        "length_pixels": 214,
+        "kind": "road_segment",
+        "is_bridge": true,
+        "mean_prob": 0.301718,
+        "width_std": 1.4155,
+        "straightness": 0.888082,
+        "ridge_score": 0.824706,
+        "low_class_confidence": false,
+        "length_px": 214.196,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.852249,
+        "width_mean": 0.6958,
+        "min_prob": 0.001138,
+        "road_confidence": 0.255348,
+        "edge_filter_flagged": true
+      }
+    }
+  ],
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "pixel"
+    }
+  }
+}

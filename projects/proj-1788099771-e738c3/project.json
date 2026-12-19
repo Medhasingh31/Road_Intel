@@ -1,0 +1,66 @@
+{
+  "id": "proj-1788099771-e738c3",
+  "name": "new",
+  "studyArea": "Regional Area",
+  "description": "",
+  "created_at": "2026-08-30T19:52:51.725233",
+  "updated_at": "2026-12-20T00:11:12.611865",
+  "images": [
+    {
+      "id": "img-1788099798-aa0156",
+      "name": "206 Sat",
+      "filename": "206_sat.jpg",
+      "url": "/api/projects/proj-1788099771-e738c3/images/img-1788099798-aa0156/file",
+      "local_path": "D:\\abh ye final hai\\Major_project_final\\projects\\proj-1788099771-e738c3\\images\\img-1788099798-aa0156\\206_sat.jpg",
+      "width": 1024,
+      "height": 1024,
+      "fileSize": "447.1 KB",
+      "uploaded_at": "2026-08-30T19:53:18.694166",
+      "analysis_job_id": "job-1797705621-178809",
+      "analysis_date": "2026-12-20T00:10:35.292388",
+      "has_analysis": true
+    },
+    {
+      "id": "img-1797705620-1501bf",
+      "name": "14657 Sat",
+      "filename": "14657_sat.jpg",
+      "url": "/api/projects/proj-1788099771-e738c3/images/img-1797705620-1501bf/file",
+      "local_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\projects\\proj-1788099771-e738c3\\images\\img-1797705620-1501bf\\14657_sat.jpg",
+      "width": 1024,
+      "height": 1024,
+      "fileSize": "608.3 KB",
+      "uploaded_at": "2026-12-20T00:10:20.297184",
+      "analysis_job_id": "job-1797705635-179770",
+      "analysis_date": "2026-12-20T00:10:49.456906",
+      "has_analysis": true
+    },
+    {
+      "id": "img-1797705620-0de5c4",
+      "name": "17150 Sat",
+      "filename": "17150_sat.jpg",
+      "url": "/api/projects/proj-1788099771-e738c3/images/img-1797705620-0de5c4/file",
+      "local_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\projects\\proj-1788099771-e738c3\\images\\img-1797705620-0de5c4\\17150_sat.jpg",
+      "width": 1024,
+      "height": 1024,
+      "fileSize": "392.1 KB",
+      "uploaded_at": "2026-12-20T00:10:20.372467",
+      "analysis_job_id": "job-1797705649-179770",
+      "analysis_date": "2026-12-20T00:11:01.201509",
+      "has_analysis": true
+    },
+    {
+      "id": "img-1797705620-62e693",
+      "name": "17447 Sat",
+      "filename": "17447_sat.jpg",
+      "url": "/api/projects/proj-1788099771-e738c3/images/img-1797705620-62e693/file",
+      "local_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\projects\\proj-1788099771-e738c3\\images\\img-1797705620-62e693\\17447_sat.jpg",
+      "width": 1024,
+      "height": 1024,
+      "fileSize": "368.4 KB",
+      "uploaded_at": "2026-12-20T00:10:20.456342",
+      "analysis_job_id": "job-1797705661-179770",
+      "analysis_date": "2026-12-20T00:11:12.610994",
+      "has_analysis": true
+    }
+  ]
+}

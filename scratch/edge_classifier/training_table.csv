@@ -1,0 +1,1 @@
+image_id,source_node,target,mean_prob,min_prob,length_px,straightness,width_mean,width_std,ridge_score,building_score,is_bridge,label

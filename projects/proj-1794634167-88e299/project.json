@@ -1,0 +1,66 @@
+{
+  "id": "proj-1794634167-88e299",
+  "name": "Test",
+  "studyArea": "Regional Area",
+  "description": "",
+  "created_at": "2026-11-14T10:59:27.727863",
+  "updated_at": "2026-12-19T11:48:43.962869",
+  "images": [
+    {
+      "id": "img-1794634185-3f94c6",
+      "name": "58949 Sat",
+      "filename": "58949_sat.jpg",
+      "url": "/api/projects/proj-1794634167-88e299/images/img-1794634185-3f94c6/file",
+      "local_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\projects\\proj-1794634167-88e299\\images\\img-1794634185-3f94c6\\58949_sat.jpg",
+      "width": 1024,
+      "height": 1024,
+      "fileSize": "447.8 KB",
+      "uploaded_at": "2026-11-14T10:59:45.224962",
+      "analysis_job_id": "job-1797661117-179463",
+      "analysis_date": "2026-12-19T11:48:43.962584",
+      "has_analysis": true
+    },
+    {
+      "id": "img-1794634193-1fdf17",
+      "name": "Whatsapp Image 2026-11-14 At 10.28.21 Am",
+      "filename": "WhatsApp Image 2026-11-14 at 10.28.21 AM.jpeg",
+      "url": "/api/projects/proj-1794634167-88e299/images/img-1794634193-1fdf17/file",
+      "local_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\projects\\proj-1794634167-88e299\\images\\img-1794634193-1fdf17\\WhatsApp Image 2026-11-14 at 10.28.21 AM.jpeg",
+      "width": 1024,
+      "height": 1024,
+      "fileSize": "308.7 KB",
+      "uploaded_at": "2026-11-14T10:59:54.031757",
+      "analysis_job_id": "job-1794634528-179463",
+      "analysis_date": "2026-11-14T11:05:37.229169",
+      "has_analysis": true
+    },
+    {
+      "id": "img-1794634504-3275cf",
+      "name": "48631 Sat",
+      "filename": "48631_sat.jpg",
+      "url": "/api/projects/proj-1794634167-88e299/images/img-1794634504-3275cf/file",
+      "local_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\projects\\proj-1794634167-88e299\\images\\img-1794634504-3275cf\\48631_sat.jpg",
+      "width": 1024,
+      "height": 1024,
+      "fileSize": "457.5 KB",
+      "uploaded_at": "2026-11-14T11:05:04.165554",
+      "analysis_job_id": "job-1797661054-179463",
+      "analysis_date": "2026-12-19T11:47:52.924859",
+      "has_analysis": true
+    },
+    {
+      "id": "img-1794634511-47be46",
+      "name": "Gemini Generated Image Obpi6Sobpi6Sobpi",
+      "filename": "Gemini_Generated_Image_obpi6sobpi6sobpi.png",
+      "url": "/api/projects/proj-1794634167-88e299/images/img-1794634511-47be46/file",
+      "local_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\projects\\proj-1794634167-88e299\\images\\img-1794634511-47be46\\Gemini_Generated_Image_obpi6sobpi6sobpi.png",
+      "width": 1024,
+      "height": 1024,
+      "fileSize": "2.78 MB",
+      "uploaded_at": "2026-11-14T11:05:12.094025",
+      "analysis_job_id": "job-1794634550-179463",
+      "analysis_date": "2026-11-14T11:06:10.841350",
+      "has_analysis": true
+    }
+  ]
+}

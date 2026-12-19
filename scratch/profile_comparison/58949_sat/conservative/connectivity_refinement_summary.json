@@ -1,0 +1,1153 @@
+{
+  "enabled": true,
+  "profile": "conservative",
+  "metrics_before": {
+    "skeleton_pixels": 1129,
+    "endpoints": 18,
+    "junctions": 3,
+    "junction_pixels": 127,
+    "connected_components": 9,
+    "segments": 12,
+    "total_length_pixels": 1140.97
+  },
+  "metrics_after": {
+    "skeleton_pixels": 1129,
+    "endpoints": 18,
+    "junctions": 3,
+    "junction_pixels": 127,
+    "connected_components": 9,
+    "segments": 12,
+    "total_length_pixels": 1140.97
+  },
+  "config": {
+    "profile": "conservative",
+    "tangent_lookahead_px": 8,
+    "endpoint_prob_radius_px": 3,
+    "nearest_endpoints_k": 5,
+    "min_gap_px": 2.0,
+    "max_gap_px": 55.0,
+    "max_angle_deviation_deg": 42.0,
+    "max_direction_mismatch_deg": 50.0,
+    "same_component_min_detour_ratio": 3.0,
+    "max_parallel_lateral_ratio": null,
+    "enable_t_junction_snapping": true,
+    "t_junction_max_gap_px": 28.0,
+    "t_junction_max_approach_deg": 38.0,
+    "t_junction_min_incident_deg": 35.0,
+    "t_junction_min_junction_clearance_px": 6.0,
+    "t_junction_prob_margin": 0.05,
+    "min_endpoint_prob": 0.22,
+    "min_gap_mean_prob": 0.18,
+    "min_gap_p25_prob": 0.08,
+    "short_occlusion_max_gap_px": 16.0,
+    "short_occlusion_min_endpoint_prob": 0.45,
+    "short_occlusion_max_angle_deg": 22.0,
+    "min_mask_support_ratio": 0.05,
+    "max_path_ratio": 1.45,
+    "crossing_clearance_px": 2,
+    "max_junction_degree": 4,
+    "enable_short_branch_recovery": true,
+    "short_branch_min_length_px": 5.0,
+    "short_branch_max_length_px": 20.0,
+    "short_branch_min_prob": 0.35,
+    "short_branch_min_mask_support": 0.65,
+    "min_segment_length_px": 5.0,
+    "width_sample_stride": 5
+  },
+  "endpoint_count": 18,
+  "accepted_connection_count": 0,
+  "rejected_connection_count": 8,
+  "recovered_branch_count": 0,
+  "rejection_reasons": {
+    "incompatible_direction": 7,
+    "insufficient_probability_evidence": 1
+  },
+  "accepted_connections": [],
+  "rejected_connections": [
+    {
+      "start": [
+        62,
+        536
+      ],
+      "end": [
+        65,
+        571
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 35.13,
+      "angle_a_deg": 179.84,
+      "angle_b_deg": 170.36,
+      "direction_mismatch_deg": 9.48,
+      "endpoint_confidence": 0.525,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        120,
+        598
+      ],
+      "end": [
+        125,
+        559
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 39.32,
+      "angle_a_deg": 169.73,
+      "angle_b_deg": 166.34,
+      "direction_mismatch_deg": 23.92,
+      "endpoint_confidence": 0.5419,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        305,
+        53
+      ],
+      "end": [
+        316,
+        0
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 54.13,
+      "angle_a_deg": 168.27,
+      "angle_b_deg": 136.89,
+      "direction_mismatch_deg": 54.84,
+      "endpoint_confidence": 0.3117,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        745,
+        185
+      ],
+      "end": [
+        797,
+        195
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 52.95,
+      "angle_a_deg": 157.04,
+      "angle_b_deg": 40.43,
+      "direction_mismatch_deg": 116.61,
+      "endpoint_confidence": 0.3369,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        745,
+        185
+      ],
+      "end": [
+        798,
+        180
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 53.24,
+      "angle_a_deg": 173.31,
+      "angle_b_deg": 147.09,
+      "direction_mismatch_deg": 39.6,
+      "endpoint_confidence": 0.3089,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        797,
+        195
+      ],
+      "end": [
+        798,
+        180
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 15.03,
+      "angle_a_deg": 42.5,
+      "angle_b_deg": 66.3,
+      "direction_mismatch_deg": 23.8,
+      "endpoint_confidence": 0.2961,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        833,
+        421
+      ],
+      "end": [
+        848,
+        448
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 30.89,
+      "angle_a_deg": 173.46,
+      "angle_b_deg": 178.95,
+      "direction_mismatch_deg": 7.59,
+      "endpoint_confidence": 0.5467,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        797,
+        195
+      ],
+      "end": [
+        796,
+        178
+      ],
+      "kind": "endpoint_to_segment",
+      "distance_px": 17.03,
+      "angle_a_deg": 35.32,
+      "angle_b_deg": 21.8,
+      "direction_mismatch_deg": 21.8,
+      "endpoint_confidence": 0.3241,
+      "path_mean_prob": 0.1516,
+      "path_p25_prob": 0.0848,
+      "mask_support": 0.5,
+      "path_ratio": 1.071,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.3733,
+      "accepted": false,
+      "reason": "insufficient_probability_evidence"
+    }
+  ],
+  "recovered_branches": [],
+  "endpoints": [
+    {
+      "point": [
+        0,
+        299
+      ],
+      "component_id": 1,
+      "direction_dy_dx": [
+        -0.5921,
+        0.8058
+      ],
+      "local_confidence": 0.2914,
+      "nearest_endpoints": [
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 179.92
+        },
+        {
+          "point": [
+            62,
+            536
+          ],
+          "distance_px": 244.98
+        },
+        {
+          "point": [
+            231,
+            193
+          ],
+          "distance_px": 254.16
+        },
+        {
+          "point": [
+            65,
+            571
+          ],
+          "distance_px": 279.66
+        },
+        {
+          "point": [
+            125,
+            559
+          ],
+          "distance_px": 288.49
+        }
+      ]
+    },
+    {
+      "point": [
+        62,
+        536
+      ],
+      "component_id": 2,
+      "direction_dy_dx": [
+        -0.0827,
+        -0.9966
+      ],
+      "local_confidence": 0.5506,
+      "nearest_endpoints": [
+        {
+          "point": [
+            65,
+            571
+          ],
+          "distance_px": 35.13
+        },
+        {
+          "point": [
+            125,
+            559
+          ],
+          "distance_px": 67.07
+        },
+        {
+          "point": [
+            120,
+            598
+          ],
+          "distance_px": 84.9
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 244.98
+        },
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 327.3
+        }
+      ]
+    },
+    {
+      "point": [
+        65,
+        571
+      ],
+      "component_id": 2,
+      "direction_dy_dx": [
+        -0.0827,
+        0.9966
+      ],
+      "local_confidence": 0.4995,
+      "nearest_endpoints": [
+        {
+          "point": [
+            62,
+            536
+          ],
+          "distance_px": 35.13
+        },
+        {
+          "point": [
+            125,
+            559
+          ],
+          "distance_px": 61.19
+        },
+        {
+          "point": [
+            120,
+            598
+          ],
+          "distance_px": 61.27
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 279.66
+        },
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 359.88
+        }
+      ]
+    },
+    {
+      "point": [
+        120,
+        598
+      ],
+      "component_id": 3,
+      "direction_dy_dx": [
+        0.0517,
+        0.9987
+      ],
+      "local_confidence": 0.5641,
+      "nearest_endpoints": [
+        {
+          "point": [
+            125,
+            559
+          ],
+          "distance_px": 39.32
+        },
+        {
+          "point": [
+            65,
+            571
+          ],
+          "distance_px": 61.27
+        },
+        {
+          "point": [
+            62,
+            536
+          ],
+          "distance_px": 84.9
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 322.18
+        },
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 375.59
+        }
+      ]
+    },
+    {
+      "point": [
+        125,
+        559
+      ],
+      "component_id": 3,
+      "direction_dy_dx": [
+        0.3578,
+        -0.9338
+      ],
+      "local_confidence": 0.5197,
+      "nearest_endpoints": [
+        {
+          "point": [
+            120,
+            598
+          ],
+          "distance_px": 39.32
+        },
+        {
+          "point": [
+            65,
+            571
+          ],
+          "distance_px": 61.19
+        },
+        {
+          "point": [
+            62,
+            536
+          ],
+          "distance_px": 67.07
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 288.49
+        },
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 336.27
+        }
+      ]
+    },
+    {
+      "point": [
+        164,
+        225
+      ],
+      "component_id": 1,
+      "direction_dy_dx": [
+        0.8876,
+        -0.4606
+      ],
+      "local_confidence": 0.4478,
+      "nearest_endpoints": [
+        {
+          "point": [
+            231,
+            193
+          ],
+          "distance_px": 74.25
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 179.92
+        },
+        {
+          "point": [
+            305,
+            53
+          ],
+          "distance_px": 222.41
+        },
+        {
+          "point": [
+            316,
+            0
+          ],
+          "distance_px": 271.53
+        },
+        {
+          "point": [
+            62,
+            536
+          ],
+          "distance_px": 327.3
+        }
+      ]
+    },
+    {
+      "point": [
+        231,
+        193
+      ],
+      "component_id": 4,
+      "direction_dy_dx": [
+        -0.844,
+        0.5364
+      ],
+      "local_confidence": 0.6677,
+      "nearest_endpoints": [
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 74.25
+        },
+        {
+          "point": [
+            305,
+            53
+          ],
+          "distance_px": 158.35
+        },
+        {
+          "point": [
+            316,
+            0
+          ],
+          "distance_px": 210.89
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 254.16
+        },
+        {
+          "point": [
+            579,
+            141
+          ],
+          "distance_px": 351.86
+        }
+      ]
+    },
+    {
+      "point": [
+        305,
+        53
+      ],
+      "component_id": 5,
+      "direction_dy_dx": [
+        0.0,
+        1.0
+      ],
+      "local_confidence": 0.3016,
+      "nearest_endpoints": [
+        {
+          "point": [
+            316,
+            0
+          ],
+          "distance_px": 54.13
+        },
+        {
+          "point": [
+            231,
+            193
+          ],
+          "distance_px": 158.35
+        },
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 222.41
+        },
+        {
+          "point": [
+            579,
+            141
+          ],
+          "distance_px": 287.78
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 391.84
+        }
+      ]
+    },
+    {
+      "point": [
+        316,
+        0
+      ],
+      "component_id": 5,
+      "direction_dy_dx": [
+        0.8175,
+        -0.5759
+      ],
+      "local_confidence": 0.3218,
+      "nearest_endpoints": [
+        {
+          "point": [
+            305,
+            53
+          ],
+          "distance_px": 54.13
+        },
+        {
+          "point": [
+            231,
+            193
+          ],
+          "distance_px": 210.89
+        },
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 271.53
+        },
+        {
+          "point": [
+            579,
+            141
+          ],
+          "distance_px": 298.41
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 435.04
+        }
+      ]
+    },
+    {
+      "point": [
+        579,
+        141
+      ],
+      "component_id": 4,
+      "direction_dy_dx": [
+        0.9865,
+        -0.1635
+      ],
+      "local_confidence": 0.3006,
+      "nearest_endpoints": [
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 171.73
+        },
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 222.45
+        },
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 224.59
+        },
+        {
+          "point": [
+            854,
+            159
+          ],
+          "distance_px": 275.59
+        },
+        {
+          "point": [
+            305,
+            53
+          ],
+          "distance_px": 287.78
+        }
+      ]
+    },
+    {
+      "point": [
+        745,
+        185
+      ],
+      "component_id": 6,
+      "direction_dy_dx": [
+        -0.9779,
+        0.2092
+      ],
+      "local_confidence": 0.3498,
+      "nearest_endpoints": [
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 52.95
+        },
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 53.24
+        },
+        {
+          "point": [
+            854,
+            159
+          ],
+          "distance_px": 112.06
+        },
+        {
+          "point": [
+            579,
+            141
+          ],
+          "distance_px": 171.73
+        },
+        {
+          "point": [
+            931,
+            142
+          ],
+          "distance_px": 190.91
+        }
+      ]
+    },
+    {
+      "point": [
+        797,
+        195
+      ],
+      "component_id": 7,
+      "direction_dy_dx": [
+        -0.625,
+        -0.7806
+      ],
+      "local_confidence": 0.3241,
+      "nearest_endpoints": [
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 15.03
+        },
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 52.95
+        },
+        {
+          "point": [
+            854,
+            159
+          ],
+          "distance_px": 67.42
+        },
+        {
+          "point": [
+            931,
+            142
+          ],
+          "distance_px": 144.1
+        },
+        {
+          "point": [
+            579,
+            141
+          ],
+          "distance_px": 224.59
+        }
+      ]
+    },
+    {
+      "point": [
+        798,
+        180
+      ],
+      "component_id": 6,
+      "direction_dy_dx": [
+        0.8869,
+        0.462
+      ],
+      "local_confidence": 0.2681,
+      "nearest_endpoints": [
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 15.03
+        },
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 53.24
+        },
+        {
+          "point": [
+            854,
+            159
+          ],
+          "distance_px": 59.81
+        },
+        {
+          "point": [
+            931,
+            142
+          ],
+          "distance_px": 138.32
+        },
+        {
+          "point": [
+            579,
+            141
+          ],
+          "distance_px": 222.45
+        }
+      ]
+    },
+    {
+      "point": [
+        833,
+        421
+      ],
+      "component_id": 8,
+      "direction_dy_dx": [
+        -0.3829,
+        -0.9238
+      ],
+      "local_confidence": 0.6388,
+      "nearest_endpoints": [
+        {
+          "point": [
+            848,
+            448
+          ],
+          "distance_px": 30.89
+        },
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 228.85
+        },
+        {
+          "point": [
+            1020,
+            280
+          ],
+          "distance_px": 234.2
+        },
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 243.53
+        },
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 251.87
+        }
+      ]
+    },
+    {
+      "point": [
+        848,
+        448
+      ],
+      "component_id": 8,
+      "direction_dy_dx": [
+        0.5016,
+        0.8651
+      ],
+      "local_confidence": 0.4546,
+      "nearest_endpoints": [
+        {
+          "point": [
+            833,
+            421
+          ],
+          "distance_px": 30.89
+        },
+        {
+          "point": [
+            1020,
+            280
+          ],
+          "distance_px": 240.43
+        },
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 258.09
+        },
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 272.62
+        },
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 282.45
+        }
+      ]
+    },
+    {
+      "point": [
+        854,
+        159
+      ],
+      "component_id": 9,
+      "direction_dy_dx": [
+        -0.8659,
+        0.5003
+      ],
+      "local_confidence": 0.2875,
+      "nearest_endpoints": [
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 59.81
+        },
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 67.42
+        },
+        {
+          "point": [
+            931,
+            142
+          ],
+          "distance_px": 78.85
+        },
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 112.06
+        },
+        {
+          "point": [
+            1020,
+            280
+          ],
+          "distance_px": 205.42
+        }
+      ]
+    },
+    {
+      "point": [
+        931,
+        142
+      ],
+      "component_id": 9,
+      "direction_dy_dx": [
+        0.9504,
+        0.3109
+      ],
+      "local_confidence": 0.4053,
+      "nearest_endpoints": [
+        {
+          "point": [
+            854,
+            159
+          ],
+          "distance_px": 78.85
+        },
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 138.32
+        },
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 144.1
+        },
+        {
+          "point": [
+            1020,
+            280
+          ],
+          "distance_px": 164.21
+        },
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 190.91
+        }
+      ]
+    },
+    {
+      "point": [
+        1020,
+        280
+      ],
+      "component_id": 7,
+      "direction_dy_dx": [
+        0.6587,
+        -0.7524
+      ],
+      "local_confidence": 0.4033,
+      "nearest_endpoints": [
+        {
+          "point": [
+            931,
+            142
+          ],
+          "distance_px": 164.21
+        },
+        {
+          "point": [
+            854,
+            159
+          ],
+          "distance_px": 205.42
+        },
+        {
+          "point": [
+            833,
+            421
+          ],
+          "distance_px": 234.2
+        },
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 238.65
+        },
+        {
+          "point": [
+            848,
+            448
+          ],
+          "distance_px": 240.43
+        }
+      ]
+    }
+  ]
+}

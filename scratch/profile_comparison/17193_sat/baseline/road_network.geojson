@@ -1,0 +1,5081 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          188,
+          0
+        ]
+      },
+      "properties": {
+        "id": 0,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          180,
+          46
+        ]
+      },
+      "properties": {
+        "id": 1,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          178,
+          60
+        ]
+      },
+      "properties": {
+        "id": 2,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          197,
+          63
+        ]
+      },
+      "properties": {
+        "id": 3,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          200,
+          67
+        ]
+      },
+      "properties": {
+        "id": 4,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          498,
+          90
+        ]
+      },
+      "properties": {
+        "id": 5,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          523,
+          114
+        ]
+      },
+      "properties": {
+        "id": 6,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          506,
+          118
+        ]
+      },
+      "properties": {
+        "id": 7,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          160,
+          156
+        ]
+      },
+      "properties": {
+        "id": 8,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          552,
+          187
+        ]
+      },
+      "properties": {
+        "id": 9,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          564,
+          189
+        ]
+      },
+      "properties": {
+        "id": 10,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          122,
+          255
+        ]
+      },
+      "properties": {
+        "id": 11,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124,
+          263
+        ]
+      },
+      "properties": {
+        "id": 12,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          323,
+          274
+        ]
+      },
+      "properties": {
+        "id": 13,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          383,
+          281
+        ]
+      },
+      "properties": {
+        "id": 14,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120,
+          284
+        ]
+      },
+      "properties": {
+        "id": 15,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117,
+          289
+        ]
+      },
+      "properties": {
+        "id": 16,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125,
+          370
+        ]
+      },
+      "properties": {
+        "id": 17,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120,
+          401
+        ]
+      },
+      "properties": {
+        "id": 18,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          770,
+          473
+        ]
+      },
+      "properties": {
+        "id": 19,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88,
+          474
+        ]
+      },
+      "properties": {
+        "id": 20,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          797,
+          478
+        ]
+      },
+      "properties": {
+        "id": 21,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          836,
+          598
+        ]
+      },
+      "properties": {
+        "id": 22,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          879,
+          605
+        ]
+      },
+      "properties": {
+        "id": 23,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          287,
+          621
+        ]
+      },
+      "properties": {
+        "id": 24,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          236,
+          657
+        ]
+      },
+      "properties": {
+        "id": 25,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53,
+          704
+        ]
+      },
+      "properties": {
+        "id": 26,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          357,
+          706
+        ]
+      },
+      "properties": {
+        "id": 27,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          158,
+          734
+        ]
+      },
+      "properties": {
+        "id": 28,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          349,
+          744
+        ]
+      },
+      "properties": {
+        "id": 29,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133,
+          759
+        ]
+      },
+      "properties": {
+        "id": 30,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88,
+          805
+        ]
+      },
+      "properties": {
+        "id": 31,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50,
+          882
+        ]
+      },
+      "properties": {
+        "id": 32,
+        "kind": "endpoint"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          178,
+          66
+        ]
+      },
+      "properties": {
+        "id": 33,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          197,
+          66
+        ]
+      },
+      "properties": {
+        "id": 34,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          553,
+          184
+        ]
+      },
+      "properties": {
+        "id": 35,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121,
+          264
+        ]
+      },
+      "properties": {
+        "id": 36,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118,
+          285
+        ]
+      },
+      "properties": {
+        "id": 37,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          65,
+          843
+        ]
+      },
+      "properties": {
+        "id": 38,
+        "kind": "junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            188,
+            0
+          ],
+          [
+            187,
+            1
+          ],
+          [
+            186,
+            2
+          ],
+          [
+            185,
+            3
+          ],
+          [
+            184,
+            4
+          ],
+          [
+            183,
+            5
+          ],
+          [
+            183,
+            6
+          ],
+          [
+            183,
+            7
+          ],
+          [
+            183,
+            8
+          ],
+          [
+            183,
+            9
+          ],
+          [
+            183,
+            10
+          ],
+          [
+            183,
+            11
+          ],
+          [
+            183,
+            12
+          ],
+          [
+            183,
+            13
+          ],
+          [
+            183,
+            14
+          ],
+          [
+            183,
+            15
+          ],
+          [
+            183,
+            16
+          ],
+          [
+            182,
+            17
+          ],
+          [
+            182,
+            18
+          ],
+          [
+            182,
+            19
+          ],
+          [
+            182,
+            20
+          ],
+          [
+            182,
+            21
+          ],
+          [
+            182,
+            22
+          ],
+          [
+            181,
+            23
+          ],
+          [
+            181,
+            24
+          ],
+          [
+            181,
+            25
+          ],
+          [
+            181,
+            26
+          ],
+          [
+            181,
+            27
+          ],
+          [
+            181,
+            28
+          ],
+          [
+            181,
+            29
+          ],
+          [
+            181,
+            30
+          ],
+          [
+            180,
+            31
+          ],
+          [
+            180,
+            32
+          ],
+          [
+            180,
+            33
+          ],
+          [
+            179,
+            34
+          ],
+          [
+            179,
+            35
+          ],
+          [
+            179,
+            36
+          ],
+          [
+            179,
+            37
+          ],
+          [
+            179,
+            38
+          ],
+          [
+            179,
+            39
+          ],
+          [
+            179,
+            40
+          ],
+          [
+            179,
+            41
+          ],
+          [
+            179,
+            42
+          ],
+          [
+            178,
+            43
+          ],
+          [
+            178,
+            44
+          ],
+          [
+            178,
+            45
+          ],
+          [
+            179,
+            46
+          ],
+          [
+            180,
+            46
+          ]
+        ]
+      },
+      "properties": {
+        "source": 0,
+        "target": 1,
+        "length_pixels": 52,
+        "kind": "road_segment",
+        "mean_prob": 0.566412,
+        "width_std": 1.9454,
+        "straightness": 0.90562,
+        "ridge_score": 0.913925,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 51.5563,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.671724,
+        "width_mean": 4.2246,
+        "min_prob": 0.001761,
+        "road_confidence": 0.428304,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            180,
+            46
+          ],
+          [
+            180,
+            47
+          ],
+          [
+            180,
+            48
+          ],
+          [
+            180,
+            49
+          ],
+          [
+            179,
+            50
+          ],
+          [
+            179,
+            51
+          ],
+          [
+            179,
+            52
+          ],
+          [
+            179,
+            53
+          ],
+          [
+            179,
+            54
+          ],
+          [
+            179,
+            55
+          ],
+          [
+            179,
+            56
+          ],
+          [
+            178,
+            57
+          ],
+          [
+            178,
+            58
+          ],
+          [
+            178,
+            59
+          ],
+          [
+            178,
+            60
+          ]
+        ]
+      },
+      "properties": {
+        "source": 1,
+        "target": 2,
+        "length_pixels": 14,
+        "kind": "road_segment",
+        "mean_prob": 0.152751,
+        "width_std": 0.6799,
+        "straightness": 0.953718,
+        "ridge_score": 0.617828,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 14.8284,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.822664,
+        "width_mean": 0.2667,
+        "min_prob": 0.102036,
+        "road_confidence": 0.130687,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            178,
+            60
+          ],
+          [
+            178,
+            61
+          ],
+          [
+            178,
+            62
+          ],
+          [
+            178,
+            63
+          ],
+          [
+            178,
+            64
+          ],
+          [
+            178,
+            65
+          ]
+        ]
+      },
+      "properties": {
+        "source": 2,
+        "target": 33,
+        "length_pixels": 5,
+        "kind": "road_segment",
+        "mean_prob": 0.519335,
+        "width_std": 1.5928,
+        "straightness": 1.0,
+        "ridge_score": 0.387526,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 5.0,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.835693,
+        "width_mean": 4.5313,
+        "min_prob": 0.166111,
+        "road_confidence": 0.224605,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            197,
+            66
+          ],
+          [
+            197,
+            65
+          ],
+          [
+            197,
+            64
+          ],
+          [
+            197,
+            63
+          ]
+        ]
+      },
+      "properties": {
+        "source": 3,
+        "target": 34,
+        "length_pixels": 3,
+        "kind": "road_segment",
+        "mean_prob": 0.333116,
+        "width_std": 1.0,
+        "straightness": 1.0,
+        "ridge_score": 0.413974,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 3.0,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.915549,
+        "width_mean": 1.0,
+        "min_prob": 0.236673,
+        "road_confidence": 0.136762,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            197,
+            63
+          ],
+          [
+            198,
+            64
+          ],
+          [
+            198,
+            65
+          ],
+          [
+            199,
+            66
+          ],
+          [
+            200,
+            67
+          ]
+        ]
+      },
+      "properties": {
+        "source": 3,
+        "target": 4,
+        "length_pixels": 3,
+        "kind": "road_segment",
+        "mean_prob": 0.30062,
+        "width_std": 1.1482,
+        "straightness": 0.953718,
+        "ridge_score": 0.665217,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 5.2426,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.970568,
+        "width_mean": 1.36,
+        "min_prob": 0.219473,
+        "road_confidence": 0.189259,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            197,
+            66
+          ],
+          [
+            198,
+            67
+          ],
+          [
+            199,
+            67
+          ],
+          [
+            200,
+            67
+          ]
+        ]
+      },
+      "properties": {
+        "source": 4,
+        "target": 34,
+        "length_pixels": 3,
+        "kind": "road_segment",
+        "mean_prob": 0.602276,
+        "width_std": 0.4,
+        "straightness": 0.92621,
+        "ridge_score": 0.97715,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 3.4142,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.918718,
+        "width_mean": 2.4,
+        "min_prob": 0.52251,
+        "road_confidence": 0.426362,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            498,
+            90
+          ],
+          [
+            499,
+            90
+          ],
+          [
+            500,
+            90
+          ],
+          [
+            501,
+            91
+          ],
+          [
+            502,
+            91
+          ],
+          [
+            503,
+            91
+          ],
+          [
+            504,
+            91
+          ],
+          [
+            505,
+            92
+          ],
+          [
+            506,
+            92
+          ],
+          [
+            507,
+            93
+          ],
+          [
+            508,
+            94
+          ],
+          [
+            508,
+            95
+          ],
+          [
+            509,
+            96
+          ],
+          [
+            509,
+            97
+          ],
+          [
+            509,
+            98
+          ],
+          [
+            509,
+            99
+          ],
+          [
+            510,
+            100
+          ],
+          [
+            511,
+            101
+          ],
+          [
+            511,
+            102
+          ],
+          [
+            511,
+            103
+          ],
+          [
+            512,
+            104
+          ],
+          [
+            513,
+            105
+          ],
+          [
+            514,
+            106
+          ],
+          [
+            515,
+            107
+          ],
+          [
+            515,
+            108
+          ],
+          [
+            516,
+            109
+          ],
+          [
+            517,
+            110
+          ],
+          [
+            518,
+            111
+          ],
+          [
+            519,
+            112
+          ],
+          [
+            520,
+            113
+          ],
+          [
+            521,
+            113
+          ],
+          [
+            522,
+            114
+          ],
+          [
+            523,
+            114
+          ]
+        ]
+      },
+      "properties": {
+        "source": 5,
+        "target": 6,
+        "length_pixels": 39,
+        "kind": "road_segment",
+        "mean_prob": 0.343145,
+        "width_std": 3.6762,
+        "straightness": 0.887654,
+        "ridge_score": 0.432997,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 39.0416,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.478129,
+        "width_mean": 10.5885,
+        "min_prob": 0.252649,
+        "road_confidence": 0.212595,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            506,
+            118
+          ],
+          [
+            507,
+            119
+          ],
+          [
+            507,
+            120
+          ],
+          [
+            508,
+            121
+          ],
+          [
+            508,
+            122
+          ],
+          [
+            509,
+            123
+          ],
+          [
+            510,
+            124
+          ],
+          [
+            511,
+            125
+          ],
+          [
+            512,
+            126
+          ],
+          [
+            513,
+            127
+          ],
+          [
+            514,
+            128
+          ],
+          [
+            515,
+            129
+          ],
+          [
+            515,
+            130
+          ],
+          [
+            516,
+            131
+          ],
+          [
+            517,
+            132
+          ],
+          [
+            518,
+            133
+          ],
+          [
+            519,
+            134
+          ],
+          [
+            519,
+            135
+          ],
+          [
+            520,
+            136
+          ],
+          [
+            520,
+            137
+          ],
+          [
+            521,
+            138
+          ],
+          [
+            521,
+            139
+          ],
+          [
+            522,
+            140
+          ],
+          [
+            522,
+            141
+          ],
+          [
+            523,
+            142
+          ],
+          [
+            524,
+            143
+          ],
+          [
+            525,
+            144
+          ],
+          [
+            526,
+            145
+          ],
+          [
+            526,
+            146
+          ],
+          [
+            527,
+            147
+          ],
+          [
+            528,
+            148
+          ],
+          [
+            529,
+            149
+          ],
+          [
+            529,
+            150
+          ],
+          [
+            530,
+            151
+          ],
+          [
+            531,
+            152
+          ],
+          [
+            532,
+            153
+          ],
+          [
+            532,
+            154
+          ],
+          [
+            533,
+            155
+          ],
+          [
+            534,
+            156
+          ],
+          [
+            534,
+            157
+          ],
+          [
+            535,
+            158
+          ],
+          [
+            536,
+            159
+          ],
+          [
+            537,
+            160
+          ],
+          [
+            538,
+            160
+          ],
+          [
+            539,
+            161
+          ],
+          [
+            540,
+            162
+          ],
+          [
+            541,
+            163
+          ],
+          [
+            542,
+            163
+          ],
+          [
+            543,
+            164
+          ],
+          [
+            543,
+            165
+          ],
+          [
+            544,
+            166
+          ],
+          [
+            544,
+            167
+          ],
+          [
+            544,
+            168
+          ],
+          [
+            545,
+            169
+          ],
+          [
+            546,
+            170
+          ],
+          [
+            546,
+            171
+          ],
+          [
+            547,
+            172
+          ],
+          [
+            547,
+            173
+          ],
+          [
+            547,
+            174
+          ],
+          [
+            548,
+            175
+          ],
+          [
+            548,
+            176
+          ],
+          [
+            549,
+            177
+          ],
+          [
+            550,
+            178
+          ],
+          [
+            550,
+            179
+          ],
+          [
+            551,
+            180
+          ],
+          [
+            552,
+            181
+          ],
+          [
+            553,
+            182
+          ],
+          [
+            553,
+            183
+          ]
+        ]
+      },
+      "properties": {
+        "source": 7,
+        "target": 35,
+        "length_pixels": 86,
+        "kind": "road_segment",
+        "mean_prob": 0.385719,
+        "width_std": 1.9469,
+        "straightness": 0.936625,
+        "ridge_score": 0.707589,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 85.6396,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.480535,
+        "width_mean": 6.95,
+        "min_prob": 0.253287,
+        "road_confidence": 0.31377,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            160,
+            156
+          ],
+          [
+            160,
+            155
+          ],
+          [
+            160,
+            154
+          ],
+          [
+            160,
+            153
+          ],
+          [
+            160,
+            152
+          ],
+          [
+            160,
+            151
+          ],
+          [
+            161,
+            150
+          ],
+          [
+            161,
+            149
+          ],
+          [
+            161,
+            148
+          ],
+          [
+            161,
+            147
+          ],
+          [
+            161,
+            146
+          ],
+          [
+            161,
+            145
+          ],
+          [
+            161,
+            144
+          ],
+          [
+            162,
+            143
+          ],
+          [
+            162,
+            142
+          ],
+          [
+            162,
+            141
+          ],
+          [
+            162,
+            140
+          ],
+          [
+            163,
+            139
+          ],
+          [
+            163,
+            138
+          ],
+          [
+            163,
+            137
+          ],
+          [
+            164,
+            136
+          ],
+          [
+            164,
+            135
+          ],
+          [
+            164,
+            134
+          ],
+          [
+            164,
+            133
+          ],
+          [
+            164,
+            132
+          ],
+          [
+            164,
+            131
+          ],
+          [
+            164,
+            130
+          ],
+          [
+            165,
+            129
+          ],
+          [
+            165,
+            128
+          ],
+          [
+            165,
+            127
+          ],
+          [
+            165,
+            126
+          ],
+          [
+            165,
+            125
+          ],
+          [
+            165,
+            124
+          ],
+          [
+            166,
+            123
+          ],
+          [
+            166,
+            122
+          ],
+          [
+            166,
+            121
+          ],
+          [
+            166,
+            120
+          ],
+          [
+            167,
+            119
+          ],
+          [
+            167,
+            118
+          ],
+          [
+            167,
+            117
+          ],
+          [
+            167,
+            116
+          ],
+          [
+            167,
+            115
+          ],
+          [
+            167,
+            114
+          ],
+          [
+            168,
+            113
+          ],
+          [
+            168,
+            112
+          ],
+          [
+            168,
+            111
+          ],
+          [
+            168,
+            110
+          ],
+          [
+            168,
+            109
+          ],
+          [
+            168,
+            108
+          ],
+          [
+            169,
+            107
+          ],
+          [
+            169,
+            106
+          ],
+          [
+            169,
+            105
+          ],
+          [
+            169,
+            104
+          ],
+          [
+            169,
+            103
+          ],
+          [
+            169,
+            102
+          ],
+          [
+            170,
+            101
+          ],
+          [
+            170,
+            100
+          ],
+          [
+            170,
+            99
+          ],
+          [
+            170,
+            98
+          ],
+          [
+            170,
+            97
+          ],
+          [
+            170,
+            96
+          ],
+          [
+            170,
+            95
+          ],
+          [
+            170,
+            94
+          ],
+          [
+            171,
+            93
+          ],
+          [
+            171,
+            92
+          ],
+          [
+            171,
+            91
+          ],
+          [
+            171,
+            90
+          ],
+          [
+            172,
+            89
+          ],
+          [
+            172,
+            88
+          ],
+          [
+            173,
+            87
+          ],
+          [
+            173,
+            86
+          ],
+          [
+            173,
+            85
+          ],
+          [
+            173,
+            84
+          ],
+          [
+            173,
+            83
+          ],
+          [
+            173,
+            82
+          ],
+          [
+            174,
+            81
+          ],
+          [
+            174,
+            80
+          ],
+          [
+            174,
+            79
+          ],
+          [
+            174,
+            78
+          ],
+          [
+            174,
+            77
+          ],
+          [
+            174,
+            76
+          ],
+          [
+            174,
+            75
+          ],
+          [
+            174,
+            74
+          ],
+          [
+            175,
+            73
+          ],
+          [
+            175,
+            72
+          ],
+          [
+            175,
+            71
+          ],
+          [
+            175,
+            70
+          ],
+          [
+            175,
+            69
+          ],
+          [
+            176,
+            68
+          ],
+          [
+            177,
+            67
+          ],
+          [
+            178,
+            66
+          ]
+        ]
+      },
+      "properties": {
+        "source": 8,
+        "target": 33,
+        "length_pixels": 97,
+        "kind": "road_segment",
+        "mean_prob": 0.747133,
+        "width_std": 1.6168,
+        "straightness": 0.941784,
+        "ridge_score": 0.922708,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 97.4558,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.74056,
+        "width_mean": 4.5311,
+        "min_prob": 0.162319,
+        "road_confidence": 0.501938,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            553,
+            185
+          ],
+          [
+            553,
+            186
+          ],
+          [
+            552,
+            187
+          ]
+        ]
+      },
+      "properties": {
+        "source": 9,
+        "target": 35,
+        "length_pixels": 2,
+        "kind": "road_segment",
+        "mean_prob": 0.269605,
+        "width_std": 0.5686,
+        "straightness": 0.92621,
+        "ridge_score": 0.524987,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 2.4142,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.567121,
+        "width_mean": 4.7959,
+        "min_prob": 0.261189,
+        "road_confidence": 0.19375,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            554,
+            184
+          ],
+          [
+            555,
+            185
+          ],
+          [
+            556,
+            185
+          ],
+          [
+            557,
+            185
+          ],
+          [
+            558,
+            186
+          ],
+          [
+            559,
+            186
+          ],
+          [
+            560,
+            187
+          ],
+          [
+            561,
+            188
+          ],
+          [
+            562,
+            188
+          ],
+          [
+            563,
+            189
+          ],
+          [
+            564,
+            189
+          ]
+        ]
+      },
+      "properties": {
+        "source": 10,
+        "target": 35,
+        "length_pixels": 12,
+        "kind": "road_segment",
+        "mean_prob": 0.330104,
+        "width_std": 1.4808,
+        "straightness": 0.92621,
+        "ridge_score": 0.508954,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 12.0711,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.466979,
+        "width_mean": 4.3625,
+        "min_prob": 0.255055,
+        "road_confidence": 0.231186,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            122,
+            255
+          ],
+          [
+            122,
+            256
+          ],
+          [
+            121,
+            257
+          ],
+          [
+            121,
+            258
+          ],
+          [
+            121,
+            259
+          ],
+          [
+            121,
+            260
+          ],
+          [
+            121,
+            261
+          ],
+          [
+            121,
+            262
+          ],
+          [
+            121,
+            263
+          ]
+        ]
+      },
+      "properties": {
+        "source": 11,
+        "target": 36,
+        "length_pixels": 8,
+        "kind": "road_segment",
+        "mean_prob": 0.898501,
+        "width_std": 0.4905,
+        "straightness": 0.958171,
+        "ridge_score": 0.832665,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 8.4142,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.663853,
+        "width_mean": 4.309,
+        "min_prob": 0.780336,
+        "road_confidence": 0.554547,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            122,
+            255
+          ],
+          [
+            122,
+            256
+          ],
+          [
+            122,
+            257
+          ],
+          [
+            123,
+            258
+          ],
+          [
+            123,
+            259
+          ],
+          [
+            123,
+            260
+          ],
+          [
+            124,
+            261
+          ],
+          [
+            124,
+            262
+          ],
+          [
+            124,
+            263
+          ]
+        ]
+      },
+      "properties": {
+        "source": 11,
+        "target": 12,
+        "length_pixels": 9,
+        "kind": "road_segment",
+        "mean_prob": 0.487138,
+        "width_std": 1.4741,
+        "straightness": 0.934052,
+        "ridge_score": 0.577701,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 8.8284,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.768935,
+        "width_mean": 2.2222,
+        "min_prob": 0.137984,
+        "road_confidence": 0.277182,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            122,
+            264
+          ],
+          [
+            123,
+            264
+          ],
+          [
+            124,
+            263
+          ]
+        ]
+      },
+      "properties": {
+        "source": 12,
+        "target": 36,
+        "length_pixels": 2,
+        "kind": "road_segment",
+        "mean_prob": 0.349056,
+        "width_std": 1.048,
+        "straightness": 0.92621,
+        "ridge_score": 0.311096,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 2.4142,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.857547,
+        "width_mean": 3.4646,
+        "min_prob": 0.137984,
+        "road_confidence": 0.121772,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            323,
+            274
+          ],
+          [
+            324,
+            273
+          ],
+          [
+            325,
+            273
+          ],
+          [
+            326,
+            273
+          ],
+          [
+            327,
+            273
+          ],
+          [
+            328,
+            273
+          ],
+          [
+            329,
+            273
+          ],
+          [
+            330,
+            273
+          ],
+          [
+            331,
+            273
+          ],
+          [
+            332,
+            273
+          ],
+          [
+            333,
+            273
+          ],
+          [
+            334,
+            273
+          ],
+          [
+            335,
+            273
+          ],
+          [
+            336,
+            274
+          ],
+          [
+            337,
+            274
+          ],
+          [
+            338,
+            274
+          ],
+          [
+            339,
+            274
+          ],
+          [
+            340,
+            275
+          ],
+          [
+            341,
+            275
+          ],
+          [
+            342,
+            275
+          ],
+          [
+            343,
+            275
+          ],
+          [
+            344,
+            276
+          ],
+          [
+            345,
+            276
+          ],
+          [
+            346,
+            276
+          ],
+          [
+            347,
+            276
+          ],
+          [
+            348,
+            276
+          ],
+          [
+            349,
+            276
+          ],
+          [
+            350,
+            276
+          ],
+          [
+            351,
+            276
+          ],
+          [
+            352,
+            276
+          ],
+          [
+            353,
+            277
+          ],
+          [
+            354,
+            277
+          ],
+          [
+            355,
+            277
+          ],
+          [
+            356,
+            278
+          ],
+          [
+            357,
+            278
+          ],
+          [
+            358,
+            278
+          ],
+          [
+            359,
+            278
+          ],
+          [
+            360,
+            278
+          ],
+          [
+            361,
+            278
+          ],
+          [
+            362,
+            278
+          ],
+          [
+            363,
+            279
+          ],
+          [
+            364,
+            279
+          ],
+          [
+            365,
+            279
+          ],
+          [
+            366,
+            279
+          ],
+          [
+            367,
+            280
+          ],
+          [
+            368,
+            280
+          ],
+          [
+            369,
+            280
+          ],
+          [
+            370,
+            280
+          ],
+          [
+            371,
+            280
+          ],
+          [
+            372,
+            280
+          ],
+          [
+            373,
+            280
+          ],
+          [
+            374,
+            280
+          ],
+          [
+            375,
+            281
+          ],
+          [
+            376,
+            281
+          ],
+          [
+            377,
+            281
+          ],
+          [
+            378,
+            281
+          ],
+          [
+            379,
+            281
+          ],
+          [
+            380,
+            281
+          ],
+          [
+            381,
+            282
+          ],
+          [
+            382,
+            282
+          ],
+          [
+            383,
+            281
+          ]
+        ]
+      },
+      "properties": {
+        "source": 13,
+        "target": 14,
+        "length_pixels": 65,
+        "kind": "road_segment",
+        "mean_prob": 0.709093,
+        "width_std": 1.0067,
+        "straightness": 0.935724,
+        "ridge_score": 0.901694,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 64.5563,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.850176,
+        "width_mean": 4.9436,
+        "min_prob": 0.337415,
+        "road_confidence": 0.462074,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            119,
+            285
+          ],
+          [
+            120,
+            284
+          ]
+        ]
+      },
+      "properties": {
+        "source": 15,
+        "target": 37,
+        "length_pixels": 1,
+        "kind": "road_segment",
+        "mean_prob": 0.137529,
+        "width_std": 1.0,
+        "straightness": 1.0,
+        "ridge_score": 0.364739,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 1.4142,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.870794,
+        "width_mean": 1.0,
+        "min_prob": 0.105039,
+        "road_confidence": 0.040691,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            117,
+            289
+          ],
+          [
+            117,
+            288
+          ],
+          [
+            117,
+            287
+          ],
+          [
+            118,
+            286
+          ]
+        ]
+      },
+      "properties": {
+        "source": 16,
+        "target": 37,
+        "length_pixels": 3,
+        "kind": "road_segment",
+        "mean_prob": 0.327671,
+        "width_std": 1.0362,
+        "straightness": 0.92621,
+        "ridge_score": 0.72953,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 3.4142,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.451305,
+        "width_mean": 3.3969,
+        "min_prob": 0.298547,
+        "road_confidence": 0.298615,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120,
+            401
+          ],
+          [
+            120,
+            400
+          ],
+          [
+            120,
+            399
+          ],
+          [
+            120,
+            398
+          ],
+          [
+            120,
+            397
+          ],
+          [
+            121,
+            396
+          ],
+          [
+            121,
+            395
+          ],
+          [
+            121,
+            394
+          ],
+          [
+            121,
+            393
+          ],
+          [
+            121,
+            392
+          ],
+          [
+            121,
+            391
+          ],
+          [
+            122,
+            390
+          ],
+          [
+            122,
+            389
+          ],
+          [
+            122,
+            388
+          ],
+          [
+            122,
+            387
+          ],
+          [
+            122,
+            386
+          ],
+          [
+            122,
+            385
+          ],
+          [
+            122,
+            384
+          ],
+          [
+            122,
+            383
+          ],
+          [
+            123,
+            382
+          ],
+          [
+            123,
+            381
+          ],
+          [
+            123,
+            380
+          ],
+          [
+            123,
+            379
+          ],
+          [
+            123,
+            378
+          ],
+          [
+            123,
+            377
+          ],
+          [
+            124,
+            376
+          ],
+          [
+            124,
+            375
+          ],
+          [
+            124,
+            374
+          ],
+          [
+            125,
+            373
+          ],
+          [
+            125,
+            372
+          ],
+          [
+            125,
+            371
+          ],
+          [
+            125,
+            370
+          ]
+        ]
+      },
+      "properties": {
+        "source": 17,
+        "target": 18,
+        "length_pixels": 33,
+        "kind": "road_segment",
+        "mean_prob": 0.683579,
+        "width_std": 0.8089,
+        "straightness": 0.94949,
+        "ridge_score": 0.923718,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 33.0711,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.886781,
+        "width_mean": 3.475,
+        "min_prob": 0.335071,
+        "road_confidence": 0.451709,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            797,
+            478
+          ],
+          [
+            796,
+            478
+          ],
+          [
+            795,
+            477
+          ],
+          [
+            794,
+            477
+          ],
+          [
+            793,
+            477
+          ],
+          [
+            792,
+            476
+          ],
+          [
+            791,
+            476
+          ],
+          [
+            790,
+            476
+          ],
+          [
+            789,
+            476
+          ],
+          [
+            788,
+            475
+          ],
+          [
+            787,
+            475
+          ],
+          [
+            786,
+            475
+          ],
+          [
+            785,
+            475
+          ],
+          [
+            784,
+            475
+          ],
+          [
+            783,
+            475
+          ],
+          [
+            782,
+            475
+          ],
+          [
+            781,
+            474
+          ],
+          [
+            780,
+            474
+          ],
+          [
+            779,
+            474
+          ],
+          [
+            778,
+            474
+          ],
+          [
+            777,
+            474
+          ],
+          [
+            776,
+            473
+          ],
+          [
+            775,
+            473
+          ],
+          [
+            774,
+            473
+          ],
+          [
+            773,
+            473
+          ],
+          [
+            772,
+            473
+          ],
+          [
+            771,
+            473
+          ],
+          [
+            770,
+            473
+          ]
+        ]
+      },
+      "properties": {
+        "source": 19,
+        "target": 21,
+        "length_pixels": 29,
+        "kind": "road_segment",
+        "mean_prob": 0.520411,
+        "width_std": 0.9471,
+        "straightness": 0.944549,
+        "ridge_score": 0.085403,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 29.0711,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.986286,
+        "width_mean": 3.0143,
+        "min_prob": 0.209603,
+        "road_confidence": 0.111863,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            53,
+            704
+          ],
+          [
+            52,
+            703
+          ],
+          [
+            52,
+            702
+          ],
+          [
+            52,
+            701
+          ],
+          [
+            52,
+            700
+          ],
+          [
+            53,
+            699
+          ],
+          [
+            52,
+            698
+          ],
+          [
+            52,
+            697
+          ],
+          [
+            51,
+            696
+          ],
+          [
+            51,
+            695
+          ],
+          [
+            51,
+            694
+          ],
+          [
+            51,
+            693
+          ],
+          [
+            51,
+            692
+          ],
+          [
+            51,
+            691
+          ],
+          [
+            51,
+            690
+          ],
+          [
+            51,
+            689
+          ],
+          [
+            51,
+            688
+          ],
+          [
+            51,
+            687
+          ],
+          [
+            51,
+            686
+          ],
+          [
+            51,
+            685
+          ],
+          [
+            51,
+            684
+          ],
+          [
+            51,
+            683
+          ],
+          [
+            51,
+            682
+          ],
+          [
+            51,
+            681
+          ],
+          [
+            51,
+            680
+          ],
+          [
+            51,
+            679
+          ],
+          [
+            51,
+            678
+          ],
+          [
+            52,
+            677
+          ],
+          [
+            52,
+            676
+          ],
+          [
+            52,
+            675
+          ],
+          [
+            52,
+            674
+          ],
+          [
+            52,
+            673
+          ],
+          [
+            53,
+            672
+          ],
+          [
+            53,
+            671
+          ],
+          [
+            53,
+            670
+          ],
+          [
+            53,
+            669
+          ],
+          [
+            53,
+            668
+          ],
+          [
+            53,
+            667
+          ],
+          [
+            54,
+            666
+          ],
+          [
+            54,
+            665
+          ],
+          [
+            54,
+            664
+          ],
+          [
+            54,
+            663
+          ],
+          [
+            54,
+            662
+          ],
+          [
+            54,
+            661
+          ],
+          [
+            54,
+            660
+          ],
+          [
+            54,
+            659
+          ],
+          [
+            55,
+            658
+          ],
+          [
+            55,
+            657
+          ],
+          [
+            55,
+            656
+          ],
+          [
+            55,
+            655
+          ],
+          [
+            55,
+            654
+          ],
+          [
+            56,
+            653
+          ],
+          [
+            56,
+            652
+          ],
+          [
+            56,
+            651
+          ],
+          [
+            56,
+            650
+          ],
+          [
+            57,
+            649
+          ],
+          [
+            57,
+            648
+          ],
+          [
+            57,
+            647
+          ],
+          [
+            57,
+            646
+          ],
+          [
+            57,
+            645
+          ],
+          [
+            58,
+            644
+          ],
+          [
+            58,
+            643
+          ],
+          [
+            58,
+            642
+          ],
+          [
+            58,
+            641
+          ],
+          [
+            58,
+            640
+          ],
+          [
+            58,
+            639
+          ],
+          [
+            58,
+            638
+          ],
+          [
+            58,
+            637
+          ],
+          [
+            58,
+            636
+          ],
+          [
+            59,
+            635
+          ],
+          [
+            59,
+            634
+          ],
+          [
+            59,
+            633
+          ],
+          [
+            60,
+            632
+          ],
+          [
+            60,
+            631
+          ],
+          [
+            60,
+            630
+          ],
+          [
+            60,
+            629
+          ],
+          [
+            60,
+            628
+          ],
+          [
+            60,
+            627
+          ],
+          [
+            60,
+            626
+          ],
+          [
+            60,
+            625
+          ],
+          [
+            61,
+            624
+          ],
+          [
+            61,
+            623
+          ],
+          [
+            61,
+            622
+          ],
+          [
+            61,
+            621
+          ],
+          [
+            61,
+            620
+          ],
+          [
+            61,
+            619
+          ],
+          [
+            61,
+            618
+          ],
+          [
+            62,
+            617
+          ],
+          [
+            62,
+            616
+          ],
+          [
+            62,
+            615
+          ],
+          [
+            62,
+            614
+          ],
+          [
+            62,
+            613
+          ],
+          [
+            63,
+            612
+          ],
+          [
+            63,
+            611
+          ],
+          [
+            63,
+            610
+          ],
+          [
+            63,
+            609
+          ],
+          [
+            63,
+            608
+          ],
+          [
+            64,
+            607
+          ],
+          [
+            64,
+            606
+          ],
+          [
+            64,
+            605
+          ],
+          [
+            64,
+            604
+          ],
+          [
+            64,
+            603
+          ],
+          [
+            65,
+            602
+          ],
+          [
+            65,
+            601
+          ],
+          [
+            65,
+            600
+          ],
+          [
+            65,
+            599
+          ],
+          [
+            66,
+            598
+          ],
+          [
+            66,
+            597
+          ],
+          [
+            66,
+            596
+          ],
+          [
+            66,
+            595
+          ],
+          [
+            66,
+            594
+          ],
+          [
+            66,
+            593
+          ],
+          [
+            67,
+            592
+          ],
+          [
+            67,
+            591
+          ],
+          [
+            67,
+            590
+          ],
+          [
+            67,
+            589
+          ],
+          [
+            68,
+            588
+          ],
+          [
+            68,
+            587
+          ],
+          [
+            68,
+            586
+          ],
+          [
+            68,
+            585
+          ],
+          [
+            68,
+            584
+          ],
+          [
+            69,
+            583
+          ],
+          [
+            69,
+            582
+          ],
+          [
+            69,
+            581
+          ],
+          [
+            69,
+            580
+          ],
+          [
+            69,
+            579
+          ],
+          [
+            70,
+            578
+          ],
+          [
+            70,
+            577
+          ],
+          [
+            70,
+            576
+          ],
+          [
+            70,
+            575
+          ],
+          [
+            70,
+            574
+          ],
+          [
+            70,
+            573
+          ],
+          [
+            71,
+            572
+          ],
+          [
+            71,
+            571
+          ],
+          [
+            71,
+            570
+          ],
+          [
+            71,
+            569
+          ],
+          [
+            71,
+            568
+          ],
+          [
+            71,
+            567
+          ],
+          [
+            72,
+            566
+          ],
+          [
+            72,
+            565
+          ],
+          [
+            72,
+            564
+          ],
+          [
+            72,
+            563
+          ],
+          [
+            72,
+            562
+          ],
+          [
+            72,
+            561
+          ],
+          [
+            73,
+            560
+          ],
+          [
+            73,
+            559
+          ],
+          [
+            73,
+            558
+          ],
+          [
+            73,
+            557
+          ],
+          [
+            73,
+            556
+          ],
+          [
+            74,
+            555
+          ],
+          [
+            74,
+            554
+          ],
+          [
+            74,
+            553
+          ],
+          [
+            74,
+            552
+          ],
+          [
+            74,
+            551
+          ],
+          [
+            74,
+            550
+          ],
+          [
+            74,
+            549
+          ],
+          [
+            74,
+            548
+          ],
+          [
+            75,
+            547
+          ],
+          [
+            75,
+            546
+          ],
+          [
+            75,
+            545
+          ],
+          [
+            75,
+            544
+          ],
+          [
+            75,
+            543
+          ],
+          [
+            75,
+            542
+          ],
+          [
+            76,
+            541
+          ],
+          [
+            76,
+            540
+          ],
+          [
+            76,
+            539
+          ],
+          [
+            76,
+            538
+          ],
+          [
+            76,
+            537
+          ],
+          [
+            76,
+            536
+          ],
+          [
+            77,
+            535
+          ],
+          [
+            77,
+            534
+          ],
+          [
+            77,
+            533
+          ],
+          [
+            77,
+            532
+          ],
+          [
+            77,
+            531
+          ],
+          [
+            77,
+            530
+          ],
+          [
+            77,
+            529
+          ],
+          [
+            78,
+            528
+          ],
+          [
+            78,
+            527
+          ],
+          [
+            78,
+            526
+          ],
+          [
+            78,
+            525
+          ],
+          [
+            78,
+            524
+          ],
+          [
+            79,
+            523
+          ],
+          [
+            79,
+            522
+          ],
+          [
+            79,
+            521
+          ],
+          [
+            80,
+            520
+          ],
+          [
+            80,
+            519
+          ],
+          [
+            80,
+            518
+          ],
+          [
+            80,
+            517
+          ],
+          [
+            80,
+            516
+          ],
+          [
+            81,
+            515
+          ],
+          [
+            81,
+            514
+          ],
+          [
+            81,
+            513
+          ],
+          [
+            81,
+            512
+          ],
+          [
+            81,
+            511
+          ],
+          [
+            81,
+            510
+          ],
+          [
+            81,
+            509
+          ],
+          [
+            82,
+            508
+          ],
+          [
+            82,
+            507
+          ],
+          [
+            82,
+            506
+          ],
+          [
+            82,
+            505
+          ],
+          [
+            83,
+            504
+          ],
+          [
+            83,
+            503
+          ],
+          [
+            83,
+            502
+          ],
+          [
+            84,
+            501
+          ],
+          [
+            84,
+            500
+          ],
+          [
+            84,
+            499
+          ],
+          [
+            84,
+            498
+          ],
+          [
+            84,
+            497
+          ],
+          [
+            84,
+            496
+          ],
+          [
+            84,
+            495
+          ],
+          [
+            85,
+            494
+          ],
+          [
+            85,
+            493
+          ],
+          [
+            85,
+            492
+          ],
+          [
+            85,
+            491
+          ],
+          [
+            85,
+            490
+          ],
+          [
+            86,
+            489
+          ],
+          [
+            86,
+            488
+          ],
+          [
+            86,
+            487
+          ],
+          [
+            86,
+            486
+          ],
+          [
+            86,
+            485
+          ],
+          [
+            86,
+            484
+          ],
+          [
+            86,
+            483
+          ],
+          [
+            86,
+            482
+          ],
+          [
+            87,
+            481
+          ],
+          [
+            87,
+            480
+          ],
+          [
+            87,
+            479
+          ],
+          [
+            87,
+            478
+          ],
+          [
+            87,
+            477
+          ],
+          [
+            87,
+            476
+          ],
+          [
+            88,
+            475
+          ],
+          [
+            88,
+            474
+          ]
+        ]
+      },
+      "properties": {
+        "source": 20,
+        "target": 26,
+        "length_pixels": 247,
+        "kind": "road_segment",
+        "mean_prob": 0.670892,
+        "width_std": 1.326,
+        "straightness": 0.94196,
+        "ridge_score": 0.813159,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 246.9828,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.503496,
+        "width_mean": 3.5946,
+        "min_prob": 0.126638,
+        "road_confidence": 0.470325,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            879,
+            605
+          ],
+          [
+            878,
+            604
+          ],
+          [
+            877,
+            604
+          ],
+          [
+            876,
+            604
+          ],
+          [
+            875,
+            604
+          ],
+          [
+            874,
+            604
+          ],
+          [
+            873,
+            603
+          ],
+          [
+            872,
+            603
+          ],
+          [
+            871,
+            603
+          ],
+          [
+            870,
+            603
+          ],
+          [
+            869,
+            603
+          ],
+          [
+            868,
+            603
+          ],
+          [
+            867,
+            602
+          ],
+          [
+            866,
+            602
+          ],
+          [
+            865,
+            602
+          ],
+          [
+            864,
+            602
+          ],
+          [
+            863,
+            602
+          ],
+          [
+            862,
+            602
+          ],
+          [
+            861,
+            601
+          ],
+          [
+            860,
+            601
+          ],
+          [
+            859,
+            601
+          ],
+          [
+            858,
+            601
+          ],
+          [
+            857,
+            601
+          ],
+          [
+            856,
+            601
+          ],
+          [
+            855,
+            601
+          ],
+          [
+            854,
+            601
+          ],
+          [
+            853,
+            600
+          ],
+          [
+            852,
+            600
+          ],
+          [
+            851,
+            600
+          ],
+          [
+            850,
+            600
+          ],
+          [
+            849,
+            600
+          ],
+          [
+            848,
+            599
+          ],
+          [
+            847,
+            599
+          ],
+          [
+            846,
+            599
+          ],
+          [
+            845,
+            599
+          ],
+          [
+            844,
+            599
+          ],
+          [
+            843,
+            599
+          ],
+          [
+            842,
+            598
+          ],
+          [
+            841,
+            598
+          ],
+          [
+            840,
+            598
+          ],
+          [
+            839,
+            598
+          ],
+          [
+            838,
+            598
+          ],
+          [
+            837,
+            598
+          ],
+          [
+            836,
+            598
+          ]
+        ]
+      },
+      "properties": {
+        "source": 22,
+        "target": 23,
+        "length_pixels": 46,
+        "kind": "road_segment",
+        "mean_prob": 0.565823,
+        "width_std": 0.0,
+        "straightness": 0.949162,
+        "ridge_score": 0.992896,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 45.8995,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.842963,
+        "width_mean": 2.0,
+        "min_prob": 0.319788,
+        "road_confidence": 0.426045,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            287,
+            621
+          ],
+          [
+            286,
+            621
+          ],
+          [
+            285,
+            622
+          ],
+          [
+            284,
+            623
+          ],
+          [
+            283,
+            624
+          ],
+          [
+            282,
+            624
+          ],
+          [
+            281,
+            625
+          ],
+          [
+            280,
+            626
+          ],
+          [
+            279,
+            626
+          ],
+          [
+            278,
+            627
+          ],
+          [
+            277,
+            628
+          ],
+          [
+            276,
+            629
+          ],
+          [
+            275,
+            629
+          ],
+          [
+            274,
+            630
+          ],
+          [
+            273,
+            631
+          ],
+          [
+            272,
+            632
+          ],
+          [
+            271,
+            632
+          ],
+          [
+            270,
+            633
+          ],
+          [
+            269,
+            633
+          ],
+          [
+            268,
+            634
+          ],
+          [
+            267,
+            635
+          ],
+          [
+            266,
+            636
+          ],
+          [
+            265,
+            636
+          ],
+          [
+            264,
+            637
+          ],
+          [
+            263,
+            638
+          ],
+          [
+            262,
+            639
+          ],
+          [
+            261,
+            639
+          ],
+          [
+            260,
+            640
+          ],
+          [
+            259,
+            641
+          ],
+          [
+            258,
+            641
+          ],
+          [
+            257,
+            642
+          ],
+          [
+            256,
+            642
+          ],
+          [
+            255,
+            643
+          ],
+          [
+            254,
+            644
+          ],
+          [
+            253,
+            645
+          ],
+          [
+            252,
+            645
+          ],
+          [
+            251,
+            646
+          ],
+          [
+            250,
+            647
+          ],
+          [
+            249,
+            648
+          ],
+          [
+            248,
+            648
+          ],
+          [
+            247,
+            649
+          ],
+          [
+            246,
+            650
+          ],
+          [
+            245,
+            650
+          ],
+          [
+            244,
+            651
+          ],
+          [
+            243,
+            652
+          ],
+          [
+            242,
+            653
+          ],
+          [
+            241,
+            654
+          ],
+          [
+            240,
+            655
+          ],
+          [
+            239,
+            656
+          ],
+          [
+            238,
+            656
+          ],
+          [
+            237,
+            656
+          ],
+          [
+            236,
+            657
+          ]
+        ]
+      },
+      "properties": {
+        "source": 24,
+        "target": 25,
+        "length_pixels": 66,
+        "kind": "road_segment",
+        "mean_prob": 0.779353,
+        "width_std": 0.7008,
+        "straightness": 0.947115,
+        "ridge_score": 0.816339,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 65.9117,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.740776,
+        "width_mean": 4.1044,
+        "min_prob": 0.258897,
+        "road_confidence": 0.484494,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            357,
+            706
+          ],
+          [
+            356,
+            707
+          ],
+          [
+            356,
+            708
+          ],
+          [
+            355,
+            709
+          ],
+          [
+            355,
+            710
+          ],
+          [
+            355,
+            711
+          ],
+          [
+            354,
+            712
+          ],
+          [
+            354,
+            713
+          ],
+          [
+            354,
+            714
+          ],
+          [
+            354,
+            715
+          ],
+          [
+            354,
+            716
+          ],
+          [
+            354,
+            717
+          ],
+          [
+            353,
+            718
+          ],
+          [
+            353,
+            719
+          ],
+          [
+            353,
+            720
+          ],
+          [
+            353,
+            721
+          ],
+          [
+            352,
+            722
+          ],
+          [
+            352,
+            723
+          ],
+          [
+            352,
+            724
+          ],
+          [
+            352,
+            725
+          ],
+          [
+            351,
+            726
+          ],
+          [
+            351,
+            727
+          ],
+          [
+            351,
+            728
+          ],
+          [
+            351,
+            729
+          ],
+          [
+            351,
+            730
+          ],
+          [
+            351,
+            731
+          ],
+          [
+            350,
+            732
+          ],
+          [
+            350,
+            733
+          ],
+          [
+            350,
+            734
+          ],
+          [
+            350,
+            735
+          ],
+          [
+            350,
+            736
+          ],
+          [
+            350,
+            737
+          ],
+          [
+            349,
+            738
+          ],
+          [
+            349,
+            739
+          ],
+          [
+            349,
+            740
+          ],
+          [
+            349,
+            741
+          ],
+          [
+            349,
+            742
+          ],
+          [
+            349,
+            743
+          ],
+          [
+            349,
+            744
+          ]
+        ]
+      },
+      "properties": {
+        "source": 27,
+        "target": 29,
+        "length_pixels": 41,
+        "kind": "road_segment",
+        "mean_prob": 0.623822,
+        "width_std": 0.8592,
+        "straightness": 0.939954,
+        "ridge_score": 0.939521,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 41.3137,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.992722,
+        "width_mean": 3.5998,
+        "min_prob": 0.023265,
+        "road_confidence": 0.413668,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            158,
+            734
+          ],
+          [
+            157,
+            735
+          ],
+          [
+            156,
+            736
+          ],
+          [
+            155,
+            737
+          ],
+          [
+            154,
+            738
+          ],
+          [
+            153,
+            739
+          ],
+          [
+            152,
+            740
+          ],
+          [
+            151,
+            741
+          ],
+          [
+            151,
+            742
+          ],
+          [
+            150,
+            743
+          ],
+          [
+            149,
+            744
+          ],
+          [
+            148,
+            744
+          ],
+          [
+            147,
+            745
+          ],
+          [
+            146,
+            745
+          ],
+          [
+            145,
+            746
+          ],
+          [
+            144,
+            746
+          ],
+          [
+            143,
+            747
+          ],
+          [
+            142,
+            748
+          ],
+          [
+            142,
+            749
+          ],
+          [
+            141,
+            750
+          ],
+          [
+            141,
+            751
+          ],
+          [
+            141,
+            752
+          ],
+          [
+            140,
+            753
+          ],
+          [
+            139,
+            754
+          ],
+          [
+            138,
+            755
+          ],
+          [
+            137,
+            756
+          ],
+          [
+            137,
+            757
+          ],
+          [
+            136,
+            758
+          ],
+          [
+            135,
+            758
+          ],
+          [
+            134,
+            758
+          ],
+          [
+            133,
+            759
+          ]
+        ]
+      },
+      "properties": {
+        "source": 28,
+        "target": 30,
+        "length_pixels": 38,
+        "kind": "road_segment",
+        "mean_prob": 0.490713,
+        "width_std": 2.2803,
+        "straightness": 0.923495,
+        "ridge_score": 0.313957,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 38.2843,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.634216,
+        "width_mean": 7.1329,
+        "min_prob": 0.263686,
+        "road_confidence": 0.219876,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            88,
+            805
+          ],
+          [
+            88,
+            806
+          ],
+          [
+            88,
+            807
+          ],
+          [
+            88,
+            808
+          ],
+          [
+            88,
+            809
+          ],
+          [
+            88,
+            810
+          ],
+          [
+            88,
+            811
+          ],
+          [
+            88,
+            812
+          ],
+          [
+            87,
+            813
+          ],
+          [
+            86,
+            814
+          ],
+          [
+            85,
+            815
+          ],
+          [
+            85,
+            816
+          ],
+          [
+            84,
+            817
+          ],
+          [
+            83,
+            818
+          ],
+          [
+            82,
+            819
+          ],
+          [
+            82,
+            820
+          ],
+          [
+            81,
+            821
+          ],
+          [
+            81,
+            822
+          ],
+          [
+            80,
+            823
+          ],
+          [
+            79,
+            824
+          ],
+          [
+            78,
+            825
+          ],
+          [
+            77,
+            826
+          ],
+          [
+            77,
+            827
+          ],
+          [
+            77,
+            828
+          ],
+          [
+            76,
+            829
+          ],
+          [
+            75,
+            830
+          ],
+          [
+            74,
+            831
+          ],
+          [
+            74,
+            832
+          ],
+          [
+            73,
+            833
+          ],
+          [
+            73,
+            834
+          ],
+          [
+            72,
+            835
+          ],
+          [
+            71,
+            836
+          ],
+          [
+            70,
+            836
+          ],
+          [
+            69,
+            837
+          ],
+          [
+            68,
+            837
+          ]
+        ]
+      },
+      "properties": {
+        "source": 31,
+        "target": 38,
+        "length_pixels": 41,
+        "kind": "road_segment",
+        "mean_prob": 0.581342,
+        "width_std": 2.7772,
+        "straightness": 0.910268,
+        "ridge_score": 0.545222,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 41.4558,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.413118,
+        "width_mean": 7.7436,
+        "min_prob": 0.261868,
+        "road_confidence": 0.363203,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            63,
+            849
+          ],
+          [
+            62,
+            850
+          ],
+          [
+            62,
+            851
+          ],
+          [
+            61,
+            852
+          ],
+          [
+            61,
+            853
+          ],
+          [
+            60,
+            854
+          ],
+          [
+            60,
+            855
+          ],
+          [
+            59,
+            856
+          ],
+          [
+            59,
+            857
+          ],
+          [
+            58,
+            858
+          ],
+          [
+            58,
+            859
+          ],
+          [
+            58,
+            860
+          ],
+          [
+            58,
+            861
+          ],
+          [
+            57,
+            862
+          ],
+          [
+            57,
+            863
+          ],
+          [
+            57,
+            864
+          ],
+          [
+            57,
+            865
+          ],
+          [
+            57,
+            866
+          ],
+          [
+            57,
+            867
+          ],
+          [
+            57,
+            868
+          ],
+          [
+            56,
+            869
+          ],
+          [
+            55,
+            870
+          ],
+          [
+            55,
+            871
+          ],
+          [
+            54,
+            872
+          ],
+          [
+            54,
+            873
+          ],
+          [
+            53,
+            874
+          ],
+          [
+            53,
+            875
+          ],
+          [
+            52,
+            876
+          ],
+          [
+            52,
+            877
+          ],
+          [
+            51,
+            878
+          ],
+          [
+            51,
+            879
+          ],
+          [
+            51,
+            880
+          ],
+          [
+            51,
+            881
+          ],
+          [
+            50,
+            882
+          ]
+        ]
+      },
+      "properties": {
+        "source": 32,
+        "target": 38,
+        "length_pixels": 38,
+        "kind": "road_segment",
+        "is_bridge": true,
+        "mean_prob": 0.577683,
+        "width_std": 1.3758,
+        "straightness": 0.92402,
+        "ridge_score": 0.277353,
+        "low_class_confidence": false,
+        "length_px": 38.3848,
+        "edge_filter_reason": "below_min_edge_confidence",
+        "building_outline_score": 0.641906,
+        "width_mean": 7.6666,
+        "min_prob": 0.289118,
+        "road_confidence": 0.246877,
+        "edge_filter_flagged": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            197,
+            66
+          ],
+          [
+            196,
+            67
+          ],
+          [
+            195,
+            67
+          ],
+          [
+            194,
+            67
+          ],
+          [
+            193,
+            68
+          ],
+          [
+            192,
+            68
+          ],
+          [
+            191,
+            68
+          ],
+          [
+            190,
+            67
+          ],
+          [
+            189,
+            67
+          ],
+          [
+            188,
+            67
+          ],
+          [
+            187,
+            67
+          ],
+          [
+            186,
+            67
+          ],
+          [
+            185,
+            66
+          ],
+          [
+            184,
+            66
+          ],
+          [
+            183,
+            66
+          ],
+          [
+            182,
+            66
+          ],
+          [
+            181,
+            66
+          ],
+          [
+            180,
+            66
+          ],
+          [
+            179,
+            66
+          ]
+        ]
+      },
+      "properties": {
+        "source": 33,
+        "target": 34,
+        "length_pixels": 20,
+        "kind": "road_segment",
+        "mean_prob": 0.67888,
+        "width_std": 1.3361,
+        "straightness": 0.915711,
+        "ridge_score": 0.889018,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 19.6569,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.903753,
+        "width_mean": 5.8286,
+        "min_prob": 0.268116,
+        "road_confidence": 0.436638,
+        "edge_filter_flagged": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            118,
+            284
+          ],
+          [
+            117,
+            283
+          ],
+          [
+            117,
+            282
+          ],
+          [
+            117,
+            281
+          ],
+          [
+            117,
+            280
+          ],
+          [
+            117,
+            279
+          ],
+          [
+            118,
+            278
+          ],
+          [
+            118,
+            277
+          ],
+          [
+            118,
+            276
+          ],
+          [
+            118,
+            275
+          ],
+          [
+            119,
+            274
+          ],
+          [
+            119,
+            273
+          ],
+          [
+            119,
+            272
+          ],
+          [
+            119,
+            271
+          ],
+          [
+            119,
+            270
+          ],
+          [
+            119,
+            269
+          ],
+          [
+            119,
+            268
+          ],
+          [
+            119,
+            267
+          ],
+          [
+            119,
+            266
+          ],
+          [
+            119,
+            265
+          ],
+          [
+            120,
+            264
+          ]
+        ]
+      },
+      "properties": {
+        "source": 36,
+        "target": 37,
+        "length_pixels": 22,
+        "kind": "road_segment",
+        "mean_prob": 0.517504,
+        "width_std": 1.1413,
+        "straightness": 0.928101,
+        "ridge_score": 0.784355,
+        "low_class_confidence": false,
+        "is_bridge": false,
+        "length_px": 21.6569,
+        "edge_filter_reason": "",
+        "building_outline_score": 0.820662,
+        "width_mean": 3.181,
+        "min_prob": 0.287655,
+        "road_confidence": 0.345084,
+        "edge_filter_flagged": false
+      }
+    }
+  ],
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "pixel"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "ground_truth_available": false,
+  "message": "No GT centerline files found under scratch/gt.",
+  "training_table": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\scratch\\edge_classifier\\training_table.csv"
+}

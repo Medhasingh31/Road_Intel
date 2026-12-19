@@ -1,0 +1,1884 @@
+{
+  "enabled": true,
+  "profile": "balanced",
+  "metrics_before": {
+    "skeleton_pixels": 1129,
+    "endpoints": 18,
+    "junctions": 3,
+    "junction_pixels": 127,
+    "connected_components": 9,
+    "segments": 12,
+    "total_length_pixels": 1140.97
+  },
+  "metrics_after": {
+    "skeleton_pixels": 1250,
+    "endpoints": 14,
+    "junctions": 4,
+    "junction_pixels": 129,
+    "connected_components": 7,
+    "segments": 11,
+    "total_length_pixels": 1283.51
+  },
+  "config": {
+    "profile": "balanced",
+    "tangent_lookahead_px": 8,
+    "endpoint_prob_radius_px": 3,
+    "nearest_endpoints_k": 5,
+    "min_gap_px": 2.0,
+    "max_gap_px": 85.0,
+    "max_angle_deviation_deg": 52.0,
+    "max_direction_mismatch_deg": 62.0,
+    "same_component_min_detour_ratio": 3.0,
+    "max_parallel_lateral_ratio": 0.55,
+    "enable_t_junction_snapping": true,
+    "t_junction_max_gap_px": 42.0,
+    "t_junction_max_approach_deg": 48.0,
+    "t_junction_min_incident_deg": 30.0,
+    "t_junction_min_junction_clearance_px": 5.0,
+    "t_junction_prob_margin": 0.02,
+    "min_endpoint_prob": 0.15,
+    "min_gap_mean_prob": 0.12,
+    "min_gap_p25_prob": 0.04,
+    "short_occlusion_max_gap_px": 26.0,
+    "short_occlusion_min_endpoint_prob": 0.3,
+    "short_occlusion_max_angle_deg": 32.0,
+    "min_mask_support_ratio": 0.05,
+    "max_path_ratio": 1.6,
+    "crossing_clearance_px": 2,
+    "max_junction_degree": 4,
+    "enable_short_branch_recovery": true,
+    "short_branch_min_length_px": 4.0,
+    "short_branch_max_length_px": 28.0,
+    "short_branch_min_prob": 0.24,
+    "short_branch_min_mask_support": 0.5,
+    "min_segment_length_px": 3.0,
+    "width_sample_stride": 5
+  },
+  "endpoint_count": 18,
+  "accepted_connection_count": 2,
+  "rejected_connection_count": 15,
+  "recovered_branch_count": 0,
+  "rejection_reasons": {
+    "incompatible_direction": 13,
+    "insufficient_probability_evidence": 1,
+    "crosses_unrelated_structure": 1
+  },
+  "accepted_connections": [
+    {
+      "start": [
+        164,
+        225
+      ],
+      "end": [
+        231,
+        193
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 74.25,
+      "angle_a_deg": 1.9,
+      "angle_b_deg": 6.91,
+      "direction_mismatch_deg": 5.01,
+      "endpoint_confidence": 0.5577,
+      "path_mean_prob": 0.2714,
+      "path_p25_prob": 0.2549,
+      "mask_support": 0.0758,
+      "path_ratio": 1.081,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.4195,
+      "accepted": true,
+      "reason": "accepted",
+      "path": [
+        [
+          164,
+          225
+        ],
+        [
+          165,
+          225
+        ],
+        [
+          166,
+          224
+        ],
+        [
+          167,
+          224
+        ],
+        [
+          168,
+          224
+        ],
+        [
+          169,
+          223
+        ],
+        [
+          170,
+          222
+        ],
+        [
+          171,
+          221
+        ],
+        [
+          172,
+          221
+        ],
+        [
+          173,
+          221
+        ],
+        [
+          174,
+          221
+        ],
+        [
+          175,
+          221
+        ],
+        [
+          176,
+          221
+        ],
+        [
+          177,
+          221
+        ],
+        [
+          178,
+          221
+        ],
+        [
+          179,
+          220
+        ],
+        [
+          180,
+          219
+        ],
+        [
+          181,
+          218
+        ],
+        [
+          182,
+          217
+        ],
+        [
+          183,
+          217
+        ],
+        [
+          184,
+          217
+        ],
+        [
+          185,
+          217
+        ],
+        [
+          186,
+          217
+        ],
+        [
+          187,
+          217
+        ],
+        [
+          188,
+          216
+        ],
+        [
+          189,
+          215
+        ],
+        [
+          190,
+          214
+        ],
+        [
+          191,
+          213
+        ],
+        [
+          192,
+          213
+        ],
+        [
+          193,
+          213
+        ],
+        [
+          194,
+          213
+        ],
+        [
+          195,
+          212
+        ],
+        [
+          196,
+          211
+        ],
+        [
+          197,
+          210
+        ],
+        [
+          198,
+          209
+        ],
+        [
+          199,
+          209
+        ],
+        [
+          200,
+          209
+        ],
+        [
+          201,
+          208
+        ],
+        [
+          202,
+          207
+        ],
+        [
+          203,
+          206
+        ],
+        [
+          204,
+          206
+        ],
+        [
+          205,
+          205
+        ],
+        [
+          206,
+          205
+        ],
+        [
+          207,
+          205
+        ],
+        [
+          208,
+          205
+        ],
+        [
+          209,
+          204
+        ],
+        [
+          210,
+          203
+        ],
+        [
+          211,
+          202
+        ],
+        [
+          212,
+          202
+        ],
+        [
+          213,
+          202
+        ],
+        [
+          214,
+          201
+        ],
+        [
+          215,
+          201
+        ],
+        [
+          216,
+          201
+        ],
+        [
+          217,
+          200
+        ],
+        [
+          218,
+          199
+        ],
+        [
+          219,
+          198
+        ],
+        [
+          220,
+          198
+        ],
+        [
+          221,
+          197
+        ],
+        [
+          222,
+          196
+        ],
+        [
+          223,
+          195
+        ],
+        [
+          224,
+          194
+        ],
+        [
+          225,
+          194
+        ],
+        [
+          226,
+          194
+        ],
+        [
+          227,
+          194
+        ],
+        [
+          228,
+          194
+        ],
+        [
+          229,
+          194
+        ],
+        [
+          230,
+          194
+        ],
+        [
+          231,
+          193
+        ]
+      ]
+    },
+    {
+      "start": [
+        798,
+        180
+      ],
+      "end": [
+        854,
+        159
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 59.81,
+      "angle_a_deg": 48.08,
+      "angle_b_deg": 9.46,
+      "direction_mismatch_deg": 57.54,
+      "endpoint_confidence": 0.2778,
+      "path_mean_prob": 0.321,
+      "path_p25_prob": 0.2543,
+      "mask_support": 0.0727,
+      "path_ratio": 1.082,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.3978,
+      "accepted": true,
+      "reason": "accepted",
+      "path": [
+        [
+          798,
+          180
+        ],
+        [
+          799,
+          179
+        ],
+        [
+          800,
+          178
+        ],
+        [
+          801,
+          177
+        ],
+        [
+          802,
+          176
+        ],
+        [
+          803,
+          175
+        ],
+        [
+          804,
+          174
+        ],
+        [
+          805,
+          173
+        ],
+        [
+          806,
+          172
+        ],
+        [
+          807,
+          172
+        ],
+        [
+          808,
+          172
+        ],
+        [
+          809,
+          172
+        ],
+        [
+          810,
+          172
+        ],
+        [
+          811,
+          172
+        ],
+        [
+          812,
+          171
+        ],
+        [
+          813,
+          171
+        ],
+        [
+          814,
+          170
+        ],
+        [
+          815,
+          170
+        ],
+        [
+          816,
+          170
+        ],
+        [
+          817,
+          169
+        ],
+        [
+          818,
+          169
+        ],
+        [
+          819,
+          169
+        ],
+        [
+          820,
+          169
+        ],
+        [
+          821,
+          169
+        ],
+        [
+          822,
+          169
+        ],
+        [
+          823,
+          169
+        ],
+        [
+          824,
+          168
+        ],
+        [
+          825,
+          168
+        ],
+        [
+          826,
+          167
+        ],
+        [
+          827,
+          166
+        ],
+        [
+          828,
+          165
+        ],
+        [
+          829,
+          165
+        ],
+        [
+          830,
+          165
+        ],
+        [
+          831,
+          165
+        ],
+        [
+          832,
+          165
+        ],
+        [
+          833,
+          165
+        ],
+        [
+          834,
+          164
+        ],
+        [
+          835,
+          164
+        ],
+        [
+          836,
+          164
+        ],
+        [
+          837,
+          164
+        ],
+        [
+          838,
+          164
+        ],
+        [
+          839,
+          164
+        ],
+        [
+          840,
+          164
+        ],
+        [
+          841,
+          163
+        ],
+        [
+          842,
+          163
+        ],
+        [
+          843,
+          162
+        ],
+        [
+          844,
+          162
+        ],
+        [
+          845,
+          162
+        ],
+        [
+          846,
+          161
+        ],
+        [
+          847,
+          161
+        ],
+        [
+          848,
+          161
+        ],
+        [
+          849,
+          161
+        ],
+        [
+          850,
+          160
+        ],
+        [
+          851,
+          160
+        ],
+        [
+          852,
+          160
+        ],
+        [
+          853,
+          160
+        ],
+        [
+          854,
+          159
+        ]
+      ]
+    }
+  ],
+  "rejected_connections": [
+    {
+      "start": [
+        62,
+        536
+      ],
+      "end": [
+        65,
+        571
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 35.13,
+      "angle_a_deg": 179.84,
+      "angle_b_deg": 170.36,
+      "direction_mismatch_deg": 9.48,
+      "endpoint_confidence": 0.525,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        62,
+        536
+      ],
+      "end": [
+        120,
+        598
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 84.9,
+      "angle_a_deg": 141.65,
+      "angle_b_deg": 139.87,
+      "direction_mismatch_deg": 1.78,
+      "endpoint_confidence": 0.5573,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        62,
+        536
+      ],
+      "end": [
+        125,
+        559
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 67.07,
+      "angle_a_deg": 114.8,
+      "angle_b_deg": 90.91,
+      "direction_mismatch_deg": 154.29,
+      "endpoint_confidence": 0.5351,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        65,
+        571
+      ],
+      "end": [
+        120,
+        598
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 61.27,
+      "angle_a_deg": 68.6,
+      "angle_b_deg": 119.11,
+      "direction_mismatch_deg": 172.3,
+      "endpoint_confidence": 0.5318,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        65,
+        571
+      ],
+      "end": [
+        125,
+        559
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 61.19,
+      "angle_a_deg": 106.05,
+      "angle_b_deg": 122.27,
+      "direction_mismatch_deg": 16.22,
+      "endpoint_confidence": 0.5096,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        120,
+        598
+      ],
+      "end": [
+        125,
+        559
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 39.32,
+      "angle_a_deg": 169.73,
+      "angle_b_deg": 166.34,
+      "direction_mismatch_deg": 23.92,
+      "endpoint_confidence": 0.5419,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        305,
+        53
+      ],
+      "end": [
+        316,
+        0
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 54.13,
+      "angle_a_deg": 168.27,
+      "angle_b_deg": 136.89,
+      "direction_mismatch_deg": 54.84,
+      "endpoint_confidence": 0.3117,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        745,
+        185
+      ],
+      "end": [
+        797,
+        195
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 52.95,
+      "angle_a_deg": 157.04,
+      "angle_b_deg": 40.43,
+      "direction_mismatch_deg": 116.61,
+      "endpoint_confidence": 0.3369,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        745,
+        185
+      ],
+      "end": [
+        798,
+        180
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 53.24,
+      "angle_a_deg": 173.31,
+      "angle_b_deg": 147.09,
+      "direction_mismatch_deg": 39.6,
+      "endpoint_confidence": 0.3089,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        797,
+        195
+      ],
+      "end": [
+        798,
+        180
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 15.03,
+      "angle_a_deg": 42.5,
+      "angle_b_deg": 66.3,
+      "direction_mismatch_deg": 23.8,
+      "endpoint_confidence": 0.2961,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        797,
+        195
+      ],
+      "end": [
+        854,
+        159
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 67.42,
+      "angle_a_deg": 96.41,
+      "angle_b_deg": 2.26,
+      "direction_mismatch_deg": 98.67,
+      "endpoint_confidence": 0.3058,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        833,
+        421
+      ],
+      "end": [
+        848,
+        448
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 30.89,
+      "angle_a_deg": 173.46,
+      "angle_b_deg": 178.95,
+      "direction_mismatch_deg": 7.59,
+      "endpoint_confidence": 0.5467,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        854,
+        159
+      ],
+      "end": [
+        931,
+        142
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 78.85,
+      "angle_a_deg": 162.43,
+      "angle_b_deg": 149.44,
+      "direction_mismatch_deg": 48.13,
+      "endpoint_confidence": 0.3464,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        797,
+        195
+      ],
+      "end": [
+        798,
+        179
+      ],
+      "kind": "endpoint_to_segment",
+      "distance_px": 16.03,
+      "angle_a_deg": 42.26,
+      "angle_b_deg": 22.99,
+      "direction_mismatch_deg": 22.99,
+      "endpoint_confidence": 0.3241,
+      "path_mean_prob": 0.0693,
+      "path_p25_prob": 0.0231,
+      "mask_support": 0.5333,
+      "path_ratio": 1.024,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.3895,
+      "accepted": false,
+      "reason": "insufficient_probability_evidence"
+    },
+    {
+      "start": [
+        798,
+        180
+      ],
+      "end": [
+        804,
+        203
+      ],
+      "kind": "endpoint_to_segment",
+      "distance_px": 23.77,
+      "angle_a_deg": 47.86,
+      "angle_b_deg": 55.81,
+      "direction_mismatch_deg": 55.81,
+      "endpoint_confidence": 0.2681,
+      "path_mean_prob": 0.2907,
+      "path_p25_prob": 0.0105,
+      "mask_support": 0.6818,
+      "path_ratio": 1.072,
+      "crosses_structure": true,
+      "same_component": false,
+      "score": 0.3732,
+      "accepted": false,
+      "reason": "crosses_unrelated_structure"
+    }
+  ],
+  "recovered_branches": [],
+  "endpoints": [
+    {
+      "point": [
+        0,
+        299
+      ],
+      "component_id": 1,
+      "direction_dy_dx": [
+        -0.5921,
+        0.8058
+      ],
+      "local_confidence": 0.2914,
+      "nearest_endpoints": [
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 179.92
+        },
+        {
+          "point": [
+            62,
+            536
+          ],
+          "distance_px": 244.98
+        },
+        {
+          "point": [
+            231,
+            193
+          ],
+          "distance_px": 254.16
+        },
+        {
+          "point": [
+            65,
+            571
+          ],
+          "distance_px": 279.66
+        },
+        {
+          "point": [
+            125,
+            559
+          ],
+          "distance_px": 288.49
+        }
+      ]
+    },
+    {
+      "point": [
+        62,
+        536
+      ],
+      "component_id": 2,
+      "direction_dy_dx": [
+        -0.0827,
+        -0.9966
+      ],
+      "local_confidence": 0.5506,
+      "nearest_endpoints": [
+        {
+          "point": [
+            65,
+            571
+          ],
+          "distance_px": 35.13
+        },
+        {
+          "point": [
+            125,
+            559
+          ],
+          "distance_px": 67.07
+        },
+        {
+          "point": [
+            120,
+            598
+          ],
+          "distance_px": 84.9
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 244.98
+        },
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 327.3
+        }
+      ]
+    },
+    {
+      "point": [
+        65,
+        571
+      ],
+      "component_id": 2,
+      "direction_dy_dx": [
+        -0.0827,
+        0.9966
+      ],
+      "local_confidence": 0.4995,
+      "nearest_endpoints": [
+        {
+          "point": [
+            62,
+            536
+          ],
+          "distance_px": 35.13
+        },
+        {
+          "point": [
+            125,
+            559
+          ],
+          "distance_px": 61.19
+        },
+        {
+          "point": [
+            120,
+            598
+          ],
+          "distance_px": 61.27
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 279.66
+        },
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 359.88
+        }
+      ]
+    },
+    {
+      "point": [
+        120,
+        598
+      ],
+      "component_id": 3,
+      "direction_dy_dx": [
+        0.0517,
+        0.9987
+      ],
+      "local_confidence": 0.5641,
+      "nearest_endpoints": [
+        {
+          "point": [
+            125,
+            559
+          ],
+          "distance_px": 39.32
+        },
+        {
+          "point": [
+            65,
+            571
+          ],
+          "distance_px": 61.27
+        },
+        {
+          "point": [
+            62,
+            536
+          ],
+          "distance_px": 84.9
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 322.18
+        },
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 375.59
+        }
+      ]
+    },
+    {
+      "point": [
+        125,
+        559
+      ],
+      "component_id": 3,
+      "direction_dy_dx": [
+        0.3578,
+        -0.9338
+      ],
+      "local_confidence": 0.5197,
+      "nearest_endpoints": [
+        {
+          "point": [
+            120,
+            598
+          ],
+          "distance_px": 39.32
+        },
+        {
+          "point": [
+            65,
+            571
+          ],
+          "distance_px": 61.19
+        },
+        {
+          "point": [
+            62,
+            536
+          ],
+          "distance_px": 67.07
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 288.49
+        },
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 336.27
+        }
+      ]
+    },
+    {
+      "point": [
+        164,
+        225
+      ],
+      "component_id": 1,
+      "direction_dy_dx": [
+        0.8876,
+        -0.4606
+      ],
+      "local_confidence": 0.4478,
+      "nearest_endpoints": [
+        {
+          "point": [
+            231,
+            193
+          ],
+          "distance_px": 74.25
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 179.92
+        },
+        {
+          "point": [
+            305,
+            53
+          ],
+          "distance_px": 222.41
+        },
+        {
+          "point": [
+            316,
+            0
+          ],
+          "distance_px": 271.53
+        },
+        {
+          "point": [
+            62,
+            536
+          ],
+          "distance_px": 327.3
+        }
+      ]
+    },
+    {
+      "point": [
+        231,
+        193
+      ],
+      "component_id": 4,
+      "direction_dy_dx": [
+        -0.844,
+        0.5364
+      ],
+      "local_confidence": 0.6677,
+      "nearest_endpoints": [
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 74.25
+        },
+        {
+          "point": [
+            305,
+            53
+          ],
+          "distance_px": 158.35
+        },
+        {
+          "point": [
+            316,
+            0
+          ],
+          "distance_px": 210.89
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 254.16
+        },
+        {
+          "point": [
+            579,
+            141
+          ],
+          "distance_px": 351.86
+        }
+      ]
+    },
+    {
+      "point": [
+        305,
+        53
+      ],
+      "component_id": 5,
+      "direction_dy_dx": [
+        0.0,
+        1.0
+      ],
+      "local_confidence": 0.3016,
+      "nearest_endpoints": [
+        {
+          "point": [
+            316,
+            0
+          ],
+          "distance_px": 54.13
+        },
+        {
+          "point": [
+            231,
+            193
+          ],
+          "distance_px": 158.35
+        },
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 222.41
+        },
+        {
+          "point": [
+            579,
+            141
+          ],
+          "distance_px": 287.78
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 391.84
+        }
+      ]
+    },
+    {
+      "point": [
+        316,
+        0
+      ],
+      "component_id": 5,
+      "direction_dy_dx": [
+        0.8175,
+        -0.5759
+      ],
+      "local_confidence": 0.3218,
+      "nearest_endpoints": [
+        {
+          "point": [
+            305,
+            53
+          ],
+          "distance_px": 54.13
+        },
+        {
+          "point": [
+            231,
+            193
+          ],
+          "distance_px": 210.89
+        },
+        {
+          "point": [
+            164,
+            225
+          ],
+          "distance_px": 271.53
+        },
+        {
+          "point": [
+            579,
+            141
+          ],
+          "distance_px": 298.41
+        },
+        {
+          "point": [
+            0,
+            299
+          ],
+          "distance_px": 435.04
+        }
+      ]
+    },
+    {
+      "point": [
+        579,
+        141
+      ],
+      "component_id": 4,
+      "direction_dy_dx": [
+        0.9865,
+        -0.1635
+      ],
+      "local_confidence": 0.3006,
+      "nearest_endpoints": [
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 171.73
+        },
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 222.45
+        },
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 224.59
+        },
+        {
+          "point": [
+            854,
+            159
+          ],
+          "distance_px": 275.59
+        },
+        {
+          "point": [
+            305,
+            53
+          ],
+          "distance_px": 287.78
+        }
+      ]
+    },
+    {
+      "point": [
+        745,
+        185
+      ],
+      "component_id": 6,
+      "direction_dy_dx": [
+        -0.9779,
+        0.2092
+      ],
+      "local_confidence": 0.3498,
+      "nearest_endpoints": [
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 52.95
+        },
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 53.24
+        },
+        {
+          "point": [
+            854,
+            159
+          ],
+          "distance_px": 112.06
+        },
+        {
+          "point": [
+            579,
+            141
+          ],
+          "distance_px": 171.73
+        },
+        {
+          "point": [
+            931,
+            142
+          ],
+          "distance_px": 190.91
+        }
+      ]
+    },
+    {
+      "point": [
+        797,
+        195
+      ],
+      "component_id": 7,
+      "direction_dy_dx": [
+        -0.625,
+        -0.7806
+      ],
+      "local_confidence": 0.3241,
+      "nearest_endpoints": [
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 15.03
+        },
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 52.95
+        },
+        {
+          "point": [
+            854,
+            159
+          ],
+          "distance_px": 67.42
+        },
+        {
+          "point": [
+            931,
+            142
+          ],
+          "distance_px": 144.1
+        },
+        {
+          "point": [
+            579,
+            141
+          ],
+          "distance_px": 224.59
+        }
+      ]
+    },
+    {
+      "point": [
+        798,
+        180
+      ],
+      "component_id": 6,
+      "direction_dy_dx": [
+        0.8869,
+        0.462
+      ],
+      "local_confidence": 0.2681,
+      "nearest_endpoints": [
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 15.03
+        },
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 53.24
+        },
+        {
+          "point": [
+            854,
+            159
+          ],
+          "distance_px": 59.81
+        },
+        {
+          "point": [
+            931,
+            142
+          ],
+          "distance_px": 138.32
+        },
+        {
+          "point": [
+            579,
+            141
+          ],
+          "distance_px": 222.45
+        }
+      ]
+    },
+    {
+      "point": [
+        833,
+        421
+      ],
+      "component_id": 8,
+      "direction_dy_dx": [
+        -0.3829,
+        -0.9238
+      ],
+      "local_confidence": 0.6388,
+      "nearest_endpoints": [
+        {
+          "point": [
+            848,
+            448
+          ],
+          "distance_px": 30.89
+        },
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 228.85
+        },
+        {
+          "point": [
+            1020,
+            280
+          ],
+          "distance_px": 234.2
+        },
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 243.53
+        },
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 251.87
+        }
+      ]
+    },
+    {
+      "point": [
+        848,
+        448
+      ],
+      "component_id": 8,
+      "direction_dy_dx": [
+        0.5016,
+        0.8651
+      ],
+      "local_confidence": 0.4546,
+      "nearest_endpoints": [
+        {
+          "point": [
+            833,
+            421
+          ],
+          "distance_px": 30.89
+        },
+        {
+          "point": [
+            1020,
+            280
+          ],
+          "distance_px": 240.43
+        },
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 258.09
+        },
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 272.62
+        },
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 282.45
+        }
+      ]
+    },
+    {
+      "point": [
+        854,
+        159
+      ],
+      "component_id": 9,
+      "direction_dy_dx": [
+        -0.8659,
+        0.5003
+      ],
+      "local_confidence": 0.2875,
+      "nearest_endpoints": [
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 59.81
+        },
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 67.42
+        },
+        {
+          "point": [
+            931,
+            142
+          ],
+          "distance_px": 78.85
+        },
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 112.06
+        },
+        {
+          "point": [
+            1020,
+            280
+          ],
+          "distance_px": 205.42
+        }
+      ]
+    },
+    {
+      "point": [
+        931,
+        142
+      ],
+      "component_id": 9,
+      "direction_dy_dx": [
+        0.9504,
+        0.3109
+      ],
+      "local_confidence": 0.4053,
+      "nearest_endpoints": [
+        {
+          "point": [
+            854,
+            159
+          ],
+          "distance_px": 78.85
+        },
+        {
+          "point": [
+            798,
+            180
+          ],
+          "distance_px": 138.32
+        },
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 144.1
+        },
+        {
+          "point": [
+            1020,
+            280
+          ],
+          "distance_px": 164.21
+        },
+        {
+          "point": [
+            745,
+            185
+          ],
+          "distance_px": 190.91
+        }
+      ]
+    },
+    {
+      "point": [
+        1020,
+        280
+      ],
+      "component_id": 7,
+      "direction_dy_dx": [
+        0.6587,
+        -0.7524
+      ],
+      "local_confidence": 0.4033,
+      "nearest_endpoints": [
+        {
+          "point": [
+            931,
+            142
+          ],
+          "distance_px": 164.21
+        },
+        {
+          "point": [
+            854,
+            159
+          ],
+          "distance_px": 205.42
+        },
+        {
+          "point": [
+            833,
+            421
+          ],
+          "distance_px": 234.2
+        },
+        {
+          "point": [
+            797,
+            195
+          ],
+          "distance_px": 238.65
+        },
+        {
+          "point": [
+            848,
+            448
+          ],
+          "distance_px": 240.43
+        }
+      ]
+    }
+  ]
+}

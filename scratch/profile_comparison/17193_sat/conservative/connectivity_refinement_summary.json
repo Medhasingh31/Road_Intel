@@ -1,0 +1,2381 @@
+{
+  "enabled": true,
+  "profile": "conservative",
+  "metrics_before": {
+    "skeleton_pixels": 949,
+    "endpoints": 33,
+    "junctions": 6,
+    "junction_pixels": 53,
+    "connected_components": 14,
+    "segments": 25,
+    "total_length_pixels": 1001.49
+  },
+  "metrics_after": {
+    "skeleton_pixels": 969,
+    "endpoints": 32,
+    "junctions": 7,
+    "junction_pixels": 59,
+    "connected_components": 13,
+    "segments": 26,
+    "total_length_pixels": 1018.74
+  },
+  "config": {
+    "profile": "conservative",
+    "tangent_lookahead_px": 8,
+    "endpoint_prob_radius_px": 3,
+    "nearest_endpoints_k": 5,
+    "min_gap_px": 2.0,
+    "max_gap_px": 55.0,
+    "max_angle_deviation_deg": 42.0,
+    "max_direction_mismatch_deg": 50.0,
+    "same_component_min_detour_ratio": 3.0,
+    "max_parallel_lateral_ratio": null,
+    "enable_t_junction_snapping": true,
+    "t_junction_max_gap_px": 28.0,
+    "t_junction_max_approach_deg": 38.0,
+    "t_junction_min_incident_deg": 35.0,
+    "t_junction_min_junction_clearance_px": 6.0,
+    "t_junction_prob_margin": 0.05,
+    "min_endpoint_prob": 0.22,
+    "min_gap_mean_prob": 0.18,
+    "min_gap_p25_prob": 0.08,
+    "short_occlusion_max_gap_px": 16.0,
+    "short_occlusion_min_endpoint_prob": 0.45,
+    "short_occlusion_max_angle_deg": 22.0,
+    "min_mask_support_ratio": 0.05,
+    "max_path_ratio": 1.45,
+    "crossing_clearance_px": 2,
+    "max_junction_degree": 4,
+    "enable_short_branch_recovery": true,
+    "short_branch_min_length_px": 5.0,
+    "short_branch_max_length_px": 20.0,
+    "short_branch_min_prob": 0.35,
+    "short_branch_min_mask_support": 0.65,
+    "min_segment_length_px": 5.0,
+    "width_sample_stride": 5
+  },
+  "endpoint_count": 33,
+  "accepted_connection_count": 1,
+  "rejected_connection_count": 23,
+  "recovered_branch_count": 0,
+  "rejection_reasons": {
+    "low_endpoint_confidence": 1,
+    "insufficient_probability_evidence": 1,
+    "incompatible_direction": 20,
+    "crosses_unrelated_structure": 1
+  },
+  "accepted_connections": [
+    {
+      "start": [
+        46,
+        180
+      ],
+      "end": [
+        66,
+        185
+      ],
+      "kind": "endpoint_to_segment",
+      "distance_px": 20.62,
+      "angle_a_deg": 6.26,
+      "angle_b_deg": 21.16,
+      "direction_mismatch_deg": 21.16,
+      "endpoint_confidence": 0.2202,
+      "path_mean_prob": 0.3482,
+      "path_p25_prob": 0.2043,
+      "mask_support": 0.45,
+      "path_ratio": 1.099,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.4481,
+      "accepted": true,
+      "reason": "accepted",
+      "path": [
+        [
+          46,
+          180
+        ],
+        [
+          47,
+          181
+        ],
+        [
+          48,
+          181
+        ],
+        [
+          49,
+          181
+        ],
+        [
+          50,
+          181
+        ],
+        [
+          51,
+          181
+        ],
+        [
+          52,
+          181
+        ],
+        [
+          53,
+          181
+        ],
+        [
+          54,
+          181
+        ],
+        [
+          55,
+          181
+        ],
+        [
+          56,
+          181
+        ],
+        [
+          57,
+          181
+        ],
+        [
+          58,
+          181
+        ],
+        [
+          59,
+          181
+        ],
+        [
+          60,
+          181
+        ],
+        [
+          61,
+          181
+        ],
+        [
+          62,
+          181
+        ],
+        [
+          63,
+          181
+        ],
+        [
+          64,
+          182
+        ],
+        [
+          65,
+          183
+        ],
+        [
+          65,
+          184
+        ],
+        [
+          66,
+          185
+        ]
+      ]
+    }
+  ],
+  "rejected_connections": [
+    {
+      "start": [
+        0,
+        188
+      ],
+      "end": [
+        46,
+        180
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 46.69,
+      "angle_a_deg": 150.46,
+      "angle_b_deg": 149.84,
+      "direction_mismatch_deg": 59.71,
+      "endpoint_confidence": 0.2196,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "low_endpoint_confidence"
+    },
+    {
+      "start": [
+        46,
+        180
+      ],
+      "end": [
+        60,
+        178
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 14.14,
+      "angle_a_deg": 28.43,
+      "angle_b_deg": 8.13,
+      "direction_mismatch_deg": 20.3,
+      "endpoint_confidence": 0.3219,
+      "path_mean_prob": 0.1759,
+      "path_p25_prob": 0.1496,
+      "mask_support": 0.2308,
+      "path_ratio": 1.049,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.5094,
+      "accepted": false,
+      "reason": "insufficient_probability_evidence"
+    },
+    {
+      "start": [
+        46,
+        180
+      ],
+      "end": [
+        63,
+        197
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 24.04,
+      "angle_a_deg": 24.7,
+      "angle_b_deg": 45.0,
+      "direction_mismatch_deg": 20.3,
+      "endpoint_confidence": 0.3497,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        46,
+        180
+      ],
+      "end": [
+        67,
+        200
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 29.0,
+      "angle_a_deg": 23.3,
+      "angle_b_deg": 142.82,
+      "direction_mismatch_deg": 119.52,
+      "endpoint_confidence": 0.3589,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        60,
+        178
+      ],
+      "end": [
+        63,
+        197
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 19.24,
+      "angle_a_deg": 98.97,
+      "angle_b_deg": 81.03,
+      "direction_mismatch_deg": 180.0,
+      "endpoint_confidence": 0.4514,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        60,
+        178
+      ],
+      "end": [
+        67,
+        200
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 23.09,
+      "angle_a_deg": 107.65,
+      "angle_b_deg": 171.57,
+      "direction_mismatch_deg": 80.78,
+      "endpoint_confidence": 0.4606,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        63,
+        197
+      ],
+      "end": [
+        67,
+        200
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 5.0,
+      "angle_a_deg": 143.13,
+      "angle_b_deg": 136.09,
+      "direction_mismatch_deg": 80.78,
+      "endpoint_confidence": 0.4884,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        90,
+        498
+      ],
+      "end": [
+        114,
+        523
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 34.66,
+      "angle_a_deg": 148.64,
+      "angle_b_deg": 167.2,
+      "direction_mismatch_deg": 18.56,
+      "endpoint_confidence": 0.3125,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        90,
+        498
+      ],
+      "end": [
+        118,
+        506
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 29.12,
+      "angle_a_deg": 118.42,
+      "angle_b_deg": 17.56,
+      "direction_mismatch_deg": 135.97,
+      "endpoint_confidence": 0.2841,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        114,
+        523
+      ],
+      "end": [
+        118,
+        506
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 17.46,
+      "angle_a_deg": 135.73,
+      "angle_b_deg": 110.26,
+      "direction_mismatch_deg": 25.47,
+      "endpoint_confidence": 0.3106,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        187,
+        552
+      ],
+      "end": [
+        189,
+        564
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 12.17,
+      "angle_a_deg": 113.22,
+      "angle_b_deg": 163.06,
+      "direction_mismatch_deg": 83.72,
+      "endpoint_confidence": 0.3682,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        255,
+        122
+      ],
+      "end": [
+        263,
+        124
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 8.25,
+      "angle_a_deg": 155.09,
+      "angle_b_deg": 71.35,
+      "direction_mismatch_deg": 133.56,
+      "endpoint_confidence": 0.5677,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        255,
+        122
+      ],
+      "end": [
+        284,
+        120
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 29.07,
+      "angle_a_deg": 173.07,
+      "angle_b_deg": 41.05,
+      "direction_mismatch_deg": 145.87,
+      "endpoint_confidence": 0.4156,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        255,
+        122
+      ],
+      "end": [
+        289,
+        117
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 34.37,
+      "angle_a_deg": 177.49,
+      "angle_b_deg": 179.15,
+      "direction_mismatch_deg": 1.66,
+      "endpoint_confidence": 0.42,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        263,
+        124
+      ],
+      "end": [
+        284,
+        120
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 21.38,
+      "angle_a_deg": 133.47,
+      "angle_b_deg": 34.22,
+      "direction_mismatch_deg": 167.69,
+      "endpoint_confidence": 0.3907,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        263,
+        124
+      ],
+      "end": [
+        289,
+        117
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 26.93,
+      "angle_a_deg": 137.75,
+      "angle_b_deg": 174.15,
+      "direction_mismatch_deg": 48.1,
+      "endpoint_confidence": 0.3951,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        284,
+        120
+      ],
+      "end": [
+        289,
+        117
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 5.83,
+      "angle_a_deg": 165.96,
+      "angle_b_deg": 158.25,
+      "direction_mismatch_deg": 35.78,
+      "endpoint_confidence": 0.243,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        370,
+        125
+      ],
+      "end": [
+        401,
+        120
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 31.4,
+      "angle_a_deg": 178.23,
+      "angle_b_deg": 177.15,
+      "direction_mismatch_deg": 4.62,
+      "endpoint_confidence": 0.4346,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        473,
+        770
+      ],
+      "end": [
+        478,
+        797
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 27.46,
+      "angle_a_deg": 172.67,
+      "angle_b_deg": 173.6,
+      "direction_mismatch_deg": 13.73,
+      "endpoint_confidence": 0.4391,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        598,
+        836
+      ],
+      "end": [
+        605,
+        879
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 43.57,
+      "angle_a_deg": 173.92,
+      "angle_b_deg": 172.59,
+      "direction_mismatch_deg": 13.49,
+      "endpoint_confidence": 0.5322,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        706,
+        357
+      ],
+      "end": [
+        744,
+        349
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 38.83,
+      "angle_a_deg": 166.88,
+      "angle_b_deg": 171.27,
+      "direction_mismatch_deg": 21.84,
+      "endpoint_confidence": 0.5122,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        734,
+        158
+      ],
+      "end": [
+        759,
+        133
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 35.36,
+      "angle_a_deg": 179.15,
+      "angle_b_deg": 170.56,
+      "direction_mismatch_deg": 10.28,
+      "endpoint_confidence": 0.3889,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        118,
+        506
+      ],
+      "end": [
+        93,
+        507
+      ],
+      "kind": "endpoint_to_segment",
+      "distance_px": 25.02,
+      "angle_a_deg": 35.79,
+      "angle_b_deg": 42.71,
+      "direction_mismatch_deg": 42.71,
+      "endpoint_confidence": 0.2822,
+      "path_mean_prob": 0.5848,
+      "path_p25_prob": 0.2524,
+      "mask_support": 0.9286,
+      "path_ratio": 1.341,
+      "crosses_structure": true,
+      "same_component": false,
+      "score": 0.4538,
+      "accepted": false,
+      "reason": "crosses_unrelated_structure"
+    }
+  ],
+  "recovered_branches": [],
+  "endpoints": [
+    {
+      "point": [
+        0,
+        188
+      ],
+      "component_id": 1,
+      "direction_dy_dx": [
+        -0.7726,
+        0.6348
+      ],
+      "local_confidence": 0.219,
+      "nearest_endpoints": [
+        {
+          "point": [
+            46,
+            180
+          ],
+          "distance_px": 46.69
+        },
+        {
+          "point": [
+            60,
+            178
+          ],
+          "distance_px": 60.83
+        },
+        {
+          "point": [
+            63,
+            197
+          ],
+          "distance_px": 63.64
+        },
+        {
+          "point": [
+            67,
+            200
+          ],
+          "distance_px": 68.07
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 158.49
+        }
+      ]
+    },
+    {
+      "point": [
+        46,
+        180
+      ],
+      "component_id": 1,
+      "direction_dy_dx": [
+        0.9379,
+        0.3469
+      ],
+      "local_confidence": 0.2202,
+      "nearest_endpoints": [
+        {
+          "point": [
+            60,
+            178
+          ],
+          "distance_px": 14.14
+        },
+        {
+          "point": [
+            63,
+            197
+          ],
+          "distance_px": 24.04
+        },
+        {
+          "point": [
+            67,
+            200
+          ],
+          "distance_px": 29.0
+        },
+        {
+          "point": [
+            0,
+            188
+          ],
+          "distance_px": 46.69
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 111.8
+        }
+      ]
+    },
+    {
+      "point": [
+        60,
+        178
+      ],
+      "component_id": 2,
+      "direction_dy_dx": [
+        -1.0,
+        0.0
+      ],
+      "local_confidence": 0.4236,
+      "nearest_endpoints": [
+        {
+          "point": [
+            46,
+            180
+          ],
+          "distance_px": 14.14
+        },
+        {
+          "point": [
+            63,
+            197
+          ],
+          "distance_px": 19.24
+        },
+        {
+          "point": [
+            67,
+            200
+          ],
+          "distance_px": 23.09
+        },
+        {
+          "point": [
+            0,
+            188
+          ],
+          "distance_px": 60.83
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 97.67
+        }
+      ]
+    },
+    {
+      "point": [
+        63,
+        197
+      ],
+      "component_id": 2,
+      "direction_dy_dx": [
+        -1.0,
+        0.0
+      ],
+      "local_confidence": 0.4792,
+      "nearest_endpoints": [
+        {
+          "point": [
+            67,
+            200
+          ],
+          "distance_px": 5.0
+        },
+        {
+          "point": [
+            60,
+            178
+          ],
+          "distance_px": 19.24
+        },
+        {
+          "point": [
+            46,
+            180
+          ],
+          "distance_px": 24.04
+        },
+        {
+          "point": [
+            0,
+            188
+          ],
+          "distance_px": 63.64
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 100.09
+        }
+      ]
+    },
+    {
+      "point": [
+        67,
+        200
+      ],
+      "component_id": 2,
+      "direction_dy_dx": [
+        0.1602,
+        0.9871
+      ],
+      "local_confidence": 0.4976,
+      "nearest_endpoints": [
+        {
+          "point": [
+            63,
+            197
+          ],
+          "distance_px": 5.0
+        },
+        {
+          "point": [
+            60,
+            178
+          ],
+          "distance_px": 23.09
+        },
+        {
+          "point": [
+            46,
+            180
+          ],
+          "distance_px": 29.0
+        },
+        {
+          "point": [
+            0,
+            188
+          ],
+          "distance_px": 68.07
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 97.58
+        }
+      ]
+    },
+    {
+      "point": [
+        90,
+        498
+      ],
+      "component_id": 3,
+      "direction_dy_dx": [
+        -0.2159,
+        -0.9764
+      ],
+      "local_confidence": 0.286,
+      "nearest_endpoints": [
+        {
+          "point": [
+            118,
+            506
+          ],
+          "distance_px": 29.12
+        },
+        {
+          "point": [
+            114,
+            523
+          ],
+          "distance_px": 34.66
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 111.02
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 118.98
+        },
+        {
+          "point": [
+            281,
+            383
+          ],
+          "distance_px": 222.95
+        }
+      ]
+    },
+    {
+      "point": [
+        114,
+        523
+      ],
+      "component_id": 3,
+      "direction_dy_dx": [
+        0.5155,
+        0.8569
+      ],
+      "local_confidence": 0.3389,
+      "nearest_endpoints": [
+        {
+          "point": [
+            118,
+            506
+          ],
+          "distance_px": 17.46
+        },
+        {
+          "point": [
+            90,
+            498
+          ],
+          "distance_px": 34.66
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 78.55
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 85.48
+        },
+        {
+          "point": [
+            281,
+            383
+          ],
+          "distance_px": 217.92
+        }
+      ]
+    },
+    {
+      "point": [
+        118,
+        506
+      ],
+      "component_id": 4,
+      "direction_dy_dx": [
+        -0.8338,
+        -0.552
+      ],
+      "local_confidence": 0.2822,
+      "nearest_endpoints": [
+        {
+          "point": [
+            114,
+            523
+          ],
+          "distance_px": 17.46
+        },
+        {
+          "point": [
+            90,
+            498
+          ],
+          "distance_px": 29.12
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 82.93
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 91.68
+        },
+        {
+          "point": [
+            281,
+            383
+          ],
+          "distance_px": 204.2
+        }
+      ]
+    },
+    {
+      "point": [
+        156,
+        160
+      ],
+      "component_id": 2,
+      "direction_dy_dx": [
+        0.9966,
+        -0.0827
+      ],
+      "local_confidence": 0.4476,
+      "nearest_endpoints": [
+        {
+          "point": [
+            67,
+            200
+          ],
+          "distance_px": 97.58
+        },
+        {
+          "point": [
+            60,
+            178
+          ],
+          "distance_px": 97.67
+        },
+        {
+          "point": [
+            63,
+            197
+          ],
+          "distance_px": 100.09
+        },
+        {
+          "point": [
+            255,
+            122
+          ],
+          "distance_px": 106.04
+        },
+        {
+          "point": [
+            46,
+            180
+          ],
+          "distance_px": 111.8
+        }
+      ]
+    },
+    {
+      "point": [
+        187,
+        552
+      ],
+      "component_id": 4,
+      "direction_dy_dx": [
+        0.8416,
+        -0.54
+      ],
+      "local_confidence": 0.2982,
+      "nearest_endpoints": [
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 12.17
+        },
+        {
+          "point": [
+            114,
+            523
+          ],
+          "distance_px": 78.55
+        },
+        {
+          "point": [
+            118,
+            506
+          ],
+          "distance_px": 82.93
+        },
+        {
+          "point": [
+            90,
+            498
+          ],
+          "distance_px": 111.02
+        },
+        {
+          "point": [
+            281,
+            383
+          ],
+          "distance_px": 193.38
+        }
+      ]
+    },
+    {
+      "point": [
+        189,
+        564
+      ],
+      "component_id": 4,
+      "direction_dy_dx": [
+        0.4447,
+        0.8957
+      ],
+      "local_confidence": 0.4381,
+      "nearest_endpoints": [
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 12.17
+        },
+        {
+          "point": [
+            114,
+            523
+          ],
+          "distance_px": 85.48
+        },
+        {
+          "point": [
+            118,
+            506
+          ],
+          "distance_px": 91.68
+        },
+        {
+          "point": [
+            90,
+            498
+          ],
+          "distance_px": 118.98
+        },
+        {
+          "point": [
+            281,
+            383
+          ],
+          "distance_px": 203.04
+        }
+      ]
+    },
+    {
+      "point": [
+        255,
+        122
+      ],
+      "component_id": 5,
+      "direction_dy_dx": [
+        -0.982,
+        0.1886
+      ],
+      "local_confidence": 0.5926,
+      "nearest_endpoints": [
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 8.25
+        },
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 29.07
+        },
+        {
+          "point": [
+            289,
+            117
+          ],
+          "distance_px": 34.37
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 106.04
+        },
+        {
+          "point": [
+            370,
+            125
+          ],
+          "distance_px": 115.04
+        }
+      ]
+    },
+    {
+      "point": [
+        263,
+        124
+      ],
+      "component_id": 5,
+      "direction_dy_dx": [
+        -0.54,
+        0.8416
+      ],
+      "local_confidence": 0.5427,
+      "nearest_endpoints": [
+        {
+          "point": [
+            255,
+            122
+          ],
+          "distance_px": 8.25
+        },
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 21.38
+        },
+        {
+          "point": [
+            289,
+            117
+          ],
+          "distance_px": 26.93
+        },
+        {
+          "point": [
+            370,
+            125
+          ],
+          "distance_px": 107.0
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 112.89
+        }
+      ]
+    },
+    {
+      "point": [
+        274,
+        323
+      ],
+      "component_id": 6,
+      "direction_dy_dx": [
+        0.2092,
+        -0.9779
+      ],
+      "local_confidence": 0.4078,
+      "nearest_endpoints": [
+        {
+          "point": [
+            281,
+            383
+          ],
+          "distance_px": 60.41
+        },
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 199.3
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 201.23
+        },
+        {
+          "point": [
+            255,
+            122
+          ],
+          "distance_px": 201.9
+        },
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 203.25
+        }
+      ]
+    },
+    {
+      "point": [
+        281,
+        383
+      ],
+      "component_id": 6,
+      "direction_dy_dx": [
+        -0.0451,
+        0.999
+      ],
+      "local_confidence": 0.5247,
+      "nearest_endpoints": [
+        {
+          "point": [
+            274,
+            323
+          ],
+          "distance_px": 60.41
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 193.38
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 203.04
+        },
+        {
+          "point": [
+            118,
+            506
+          ],
+          "distance_px": 204.2
+        },
+        {
+          "point": [
+            114,
+            523
+          ],
+          "distance_px": 217.92
+        }
+      ]
+    },
+    {
+      "point": [
+        284,
+        120
+      ],
+      "component_id": 5,
+      "direction_dy_dx": [
+        -0.7071,
+        0.7071
+      ],
+      "local_confidence": 0.2387,
+      "nearest_endpoints": [
+        {
+          "point": [
+            289,
+            117
+          ],
+          "distance_px": 5.83
+        },
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 21.38
+        },
+        {
+          "point": [
+            255,
+            122
+          ],
+          "distance_px": 29.07
+        },
+        {
+          "point": [
+            370,
+            125
+          ],
+          "distance_px": 86.15
+        },
+        {
+          "point": [
+            401,
+            120
+          ],
+          "distance_px": 117.0
+        }
+      ]
+    },
+    {
+      "point": [
+        289,
+        117
+      ],
+      "component_id": 5,
+      "direction_dy_dx": [
+        0.9871,
+        -0.1602
+      ],
+      "local_confidence": 0.2474,
+      "nearest_endpoints": [
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 5.83
+        },
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 26.93
+        },
+        {
+          "point": [
+            255,
+            122
+          ],
+          "distance_px": 34.37
+        },
+        {
+          "point": [
+            370,
+            125
+          ],
+          "distance_px": 81.39
+        },
+        {
+          "point": [
+            401,
+            120
+          ],
+          "distance_px": 112.04
+        }
+      ]
+    },
+    {
+      "point": [
+        370,
+        125
+      ],
+      "component_id": 7,
+      "direction_dy_dx": [
+        -0.9818,
+        0.1897
+      ],
+      "local_confidence": 0.4316,
+      "nearest_endpoints": [
+        {
+          "point": [
+            401,
+            120
+          ],
+          "distance_px": 31.4
+        },
+        {
+          "point": [
+            289,
+            117
+          ],
+          "distance_px": 81.39
+        },
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 86.15
+        },
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 107.0
+        },
+        {
+          "point": [
+            474,
+            88
+          ],
+          "distance_px": 110.39
+        }
+      ]
+    },
+    {
+      "point": [
+        401,
+        120
+      ],
+      "component_id": 7,
+      "direction_dy_dx": [
+        0.9939,
+        -0.11
+      ],
+      "local_confidence": 0.4376,
+      "nearest_endpoints": [
+        {
+          "point": [
+            370,
+            125
+          ],
+          "distance_px": 31.4
+        },
+        {
+          "point": [
+            474,
+            88
+          ],
+          "distance_px": 79.71
+        },
+        {
+          "point": [
+            289,
+            117
+          ],
+          "distance_px": 112.04
+        },
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 117.0
+        },
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 138.06
+        }
+      ]
+    },
+    {
+      "point": [
+        473,
+        770
+      ],
+      "component_id": 8,
+      "direction_dy_dx": [
+        -0.0552,
+        -0.9985
+      ],
+      "local_confidence": 0.413,
+      "nearest_endpoints": [
+        {
+          "point": [
+            478,
+            797
+          ],
+          "distance_px": 27.46
+        },
+        {
+          "point": [
+            598,
+            836
+          ],
+          "distance_px": 141.35
+        },
+        {
+          "point": [
+            605,
+            879
+          ],
+          "distance_px": 171.19
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 350.84
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 359.61
+        }
+      ]
+    },
+    {
+      "point": [
+        474,
+        88
+      ],
+      "component_id": 9,
+      "direction_dy_dx": [
+        -0.9766,
+        0.215
+      ],
+      "local_confidence": 0.4215,
+      "nearest_endpoints": [
+        {
+          "point": [
+            401,
+            120
+          ],
+          "distance_px": 79.71
+        },
+        {
+          "point": [
+            370,
+            125
+          ],
+          "distance_px": 110.39
+        },
+        {
+          "point": [
+            289,
+            117
+          ],
+          "distance_px": 187.26
+        },
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 192.68
+        },
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 214.05
+        }
+      ]
+    },
+    {
+      "point": [
+        478,
+        797
+      ],
+      "component_id": 8,
+      "direction_dy_dx": [
+        0.2906,
+        0.9568
+      ],
+      "local_confidence": 0.4651,
+      "nearest_endpoints": [
+        {
+          "point": [
+            473,
+            770
+          ],
+          "distance_px": 27.46
+        },
+        {
+          "point": [
+            598,
+            836
+          ],
+          "distance_px": 126.18
+        },
+        {
+          "point": [
+            605,
+            879
+          ],
+          "distance_px": 151.17
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 371.23
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 380.4
+        }
+      ]
+    },
+    {
+      "point": [
+        598,
+        836
+      ],
+      "component_id": 10,
+      "direction_dy_dx": [
+        -0.0552,
+        -0.9985
+      ],
+      "local_confidence": 0.5929,
+      "nearest_endpoints": [
+        {
+          "point": [
+            605,
+            879
+          ],
+          "distance_px": 43.57
+        },
+        {
+          "point": [
+            478,
+            797
+          ],
+          "distance_px": 126.18
+        },
+        {
+          "point": [
+            473,
+            770
+          ],
+          "distance_px": 141.35
+        },
+        {
+          "point": [
+            706,
+            357
+          ],
+          "distance_px": 491.02
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 491.19
+        }
+      ]
+    },
+    {
+      "point": [
+        605,
+        879
+      ],
+      "component_id": 10,
+      "direction_dy_dx": [
+        0.2865,
+        0.9581
+      ],
+      "local_confidence": 0.4715,
+      "nearest_endpoints": [
+        {
+          "point": [
+            598,
+            836
+          ],
+          "distance_px": 43.57
+        },
+        {
+          "point": [
+            478,
+            797
+          ],
+          "distance_px": 151.17
+        },
+        {
+          "point": [
+            473,
+            770
+          ],
+          "distance_px": 171.19
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 521.81
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 530.71
+        }
+      ]
+    },
+    {
+      "point": [
+        621,
+        287
+      ],
+      "component_id": 11,
+      "direction_dy_dx": [
+        -0.5353,
+        0.8447
+      ],
+      "local_confidence": 0.4959,
+      "nearest_endpoints": [
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 62.43
+        },
+        {
+          "point": [
+            706,
+            357
+          ],
+          "distance_px": 110.11
+        },
+        {
+          "point": [
+            744,
+            349
+          ],
+          "distance_px": 137.74
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 171.49
+        },
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 206.78
+        }
+      ]
+    },
+    {
+      "point": [
+        657,
+        236
+      ],
+      "component_id": 11,
+      "direction_dy_dx": [
+        0.5335,
+        -0.8458
+      ],
+      "local_confidence": 0.3554,
+      "nearest_endpoints": [
+        {
+          "point": [
+            621,
+            287
+          ],
+          "distance_px": 62.43
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 109.6
+        },
+        {
+          "point": [
+            706,
+            357
+          ],
+          "distance_px": 130.55
+        },
+        {
+          "point": [
+            744,
+            349
+          ],
+          "distance_px": 142.61
+        },
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 144.96
+        }
+      ]
+    },
+    {
+      "point": [
+        704,
+        53
+      ],
+      "component_id": 9,
+      "direction_dy_dx": [
+        0.978,
+        0.2088
+      ],
+      "local_confidence": 0.3213,
+      "nearest_endpoints": [
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 97.08
+        },
+        {
+          "point": [
+            805,
+            88
+          ],
+          "distance_px": 106.89
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 109.2
+        },
+        {
+          "point": [
+            882,
+            50
+          ],
+          "distance_px": 178.03
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 188.94
+        }
+      ]
+    },
+    {
+      "point": [
+        706,
+        357
+      ],
+      "component_id": 12,
+      "direction_dy_dx": [
+        -0.9063,
+        0.4227
+      ],
+      "local_confidence": 0.46,
+      "nearest_endpoints": [
+        {
+          "point": [
+            744,
+            349
+          ],
+          "distance_px": 38.83
+        },
+        {
+          "point": [
+            621,
+            287
+          ],
+          "distance_px": 110.11
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 130.55
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 200.96
+        },
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 230.18
+        }
+      ]
+    },
+    {
+      "point": [
+        734,
+        158
+      ],
+      "component_id": 13,
+      "direction_dy_dx": [
+        -0.7175,
+        0.6966
+      ],
+      "local_confidence": 0.3626,
+      "nearest_endpoints": [
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 35.36
+        },
+        {
+          "point": [
+            805,
+            88
+          ],
+          "distance_px": 99.7
+        },
+        {
+          "point": [
+            704,
+            53
+          ],
+          "distance_px": 109.2
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 109.6
+        },
+        {
+          "point": [
+            621,
+            287
+          ],
+          "distance_px": 171.49
+        }
+      ]
+    },
+    {
+      "point": [
+        744,
+        349
+      ],
+      "component_id": 12,
+      "direction_dy_dx": [
+        0.9985,
+        -0.0552
+      ],
+      "local_confidence": 0.5644,
+      "nearest_endpoints": [
+        {
+          "point": [
+            706,
+            357
+          ],
+          "distance_px": 38.83
+        },
+        {
+          "point": [
+            621,
+            287
+          ],
+          "distance_px": 137.74
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 142.61
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 191.26
+        },
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 216.52
+        }
+      ]
+    },
+    {
+      "point": [
+        759,
+        133
+      ],
+      "component_id": 13,
+      "direction_dy_dx": [
+        0.5816,
+        -0.8135
+      ],
+      "local_confidence": 0.4152,
+      "nearest_endpoints": [
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 35.36
+        },
+        {
+          "point": [
+            805,
+            88
+          ],
+          "distance_px": 64.35
+        },
+        {
+          "point": [
+            704,
+            53
+          ],
+          "distance_px": 97.08
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 144.96
+        },
+        {
+          "point": [
+            882,
+            50
+          ],
+          "distance_px": 148.38
+        }
+      ]
+    },
+    {
+      "point": [
+        805,
+        88
+      ],
+      "component_id": 14,
+      "direction_dy_dx": [
+        -0.9996,
+        0.0276
+      ],
+      "local_confidence": 0.3327,
+      "nearest_endpoints": [
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 64.35
+        },
+        {
+          "point": [
+            882,
+            50
+          ],
+          "distance_px": 85.87
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 99.7
+        },
+        {
+          "point": [
+            704,
+            53
+          ],
+          "distance_px": 106.89
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 209.3
+        }
+      ]
+    },
+    {
+      "point": [
+        882,
+        50
+      ],
+      "component_id": 14,
+      "direction_dy_dx": [
+        0.9337,
+        -0.3581
+      ],
+      "local_confidence": 0.4599,
+      "nearest_endpoints": [
+        {
+          "point": [
+            805,
+            88
+          ],
+          "distance_px": 85.87
+        },
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 148.38
+        },
+        {
+          "point": [
+            704,
+            53
+          ],
+          "distance_px": 178.03
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 183.22
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 291.93
+        }
+      ]
+    }
+  ]
+}

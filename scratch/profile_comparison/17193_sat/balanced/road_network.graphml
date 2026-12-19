@@ -1,0 +1,847 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d30" for="edge" attr.name="edge_filter_reason" attr.type="string"/>
+<key id="d29" for="edge" attr.name="edge_filter_flagged" attr.type="boolean"/>
+<key id="d28" for="edge" attr.name="road_confidence" attr.type="double"/>
+<key id="d27" for="edge" attr.name="low_class_confidence" attr.type="boolean"/>
+<key id="d26" for="edge" attr.name="building_outline_score" attr.type="double"/>
+<key id="d25" for="edge" attr.name="ridge_score" attr.type="double"/>
+<key id="d24" for="edge" attr.name="width_std" attr.type="double"/>
+<key id="d23" for="edge" attr.name="width_mean" attr.type="double"/>
+<key id="d22" for="edge" attr.name="straightness" attr.type="double"/>
+<key id="d21" for="edge" attr.name="min_prob" attr.type="double"/>
+<key id="d20" for="edge" attr.name="mean_prob" attr.type="double"/>
+<key id="d19" for="edge" attr.name="length_px" attr.type="double"/>
+<key id="d18" for="edge" attr.name="length" attr.type="long"/>
+<key id="d17" for="edge" attr.name="pixels" attr.type="string"/>
+<key id="d16" for="edge" attr.name="end_snap_px" attr.type="double"/>
+<key id="d15" for="edge" attr.name="start_snap_px" attr.type="double"/>
+<key id="d14" for="edge" attr.name="is_bridge" attr.type="boolean"/>
+<key id="d13" for="edge" attr.name="edge_kind" attr.type="string"/>
+<key id="d12" for="edge" attr.name="connection_score" attr.type="double"/>
+<key id="d11" for="edge" attr.name="gap_px" attr.type="double"/>
+<key id="d10" for="edge" attr.name="width_pixels" attr.type="double"/>
+<key id="d9" for="edge" attr.name="curvature" attr.type="double"/>
+<key id="d8" for="edge" attr.name="direction_deg" attr.type="double"/>
+<key id="d7" for="edge" attr.name="length_pixels" attr.type="double"/>
+<key id="d6" for="edge" attr.name="segment_id" attr.type="long"/>
+<key id="d5" for="node" attr.name="kind" attr.type="string"/>
+<key id="d4" for="node" attr.name="x" attr.type="long"/>
+<key id="d3" for="node" attr.name="y" attr.type="long"/>
+<key id="d2" for="graph" attr.name="self_loop_edges_removed" attr.type="long"/>
+<key id="d1" for="graph" attr.name="tiny_edges_removed" attr.type="long"/>
+<key id="d0" for="graph" attr.name="duplicate_edges_removed" attr.type="long"/>
+<graph edgedefault="undirected"><data key="d0">0</data>
+<data key="d1">0</data>
+<data key="d2">0</data>
+<node id="0">
+  <data key="d3">0</data>
+  <data key="d4">188</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="1">
+  <data key="d3">63</data>
+  <data key="d4">197</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="2">
+  <data key="d3">67</data>
+  <data key="d4">200</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="3">
+  <data key="d3">90</data>
+  <data key="d4">498</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="4">
+  <data key="d3">114</data>
+  <data key="d4">523</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="5">
+  <data key="d3">118</data>
+  <data key="d4">506</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="6">
+  <data key="d3">156</data>
+  <data key="d4">160</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="7">
+  <data key="d3">187</data>
+  <data key="d4">552</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="8">
+  <data key="d3">189</data>
+  <data key="d4">564</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="9">
+  <data key="d3">255</data>
+  <data key="d4">122</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="10">
+  <data key="d3">263</data>
+  <data key="d4">124</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="11">
+  <data key="d3">274</data>
+  <data key="d4">323</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="12">
+  <data key="d3">281</data>
+  <data key="d4">383</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="13">
+  <data key="d3">284</data>
+  <data key="d4">120</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="14">
+  <data key="d3">473</data>
+  <data key="d4">770</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="15">
+  <data key="d3">478</data>
+  <data key="d4">797</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="16">
+  <data key="d3">598</data>
+  <data key="d4">836</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="17">
+  <data key="d3">605</data>
+  <data key="d4">879</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="18">
+  <data key="d3">621</data>
+  <data key="d4">287</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="19">
+  <data key="d3">657</data>
+  <data key="d4">236</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="20">
+  <data key="d3">704</data>
+  <data key="d4">53</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="21">
+  <data key="d3">706</data>
+  <data key="d4">357</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="22">
+  <data key="d3">734</data>
+  <data key="d4">158</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="23">
+  <data key="d3">744</data>
+  <data key="d4">349</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="24">
+  <data key="d3">882</data>
+  <data key="d4">50</data>
+  <data key="d5">endpoint</data>
+</node>
+<node id="25">
+  <data key="d3">47</data>
+  <data key="d4">180</data>
+  <data key="d5">passthrough</data>
+</node>
+<node id="26">
+  <data key="d3">66</data>
+  <data key="d4">178</data>
+  <data key="d5">junction</data>
+</node>
+<node id="27">
+  <data key="d3">66</data>
+  <data key="d4">197</data>
+  <data key="d5">junction</data>
+</node>
+<node id="28">
+  <data key="d3">184</data>
+  <data key="d4">553</data>
+  <data key="d5">junction</data>
+</node>
+<node id="29">
+  <data key="d3">264</data>
+  <data key="d4">121</data>
+  <data key="d5">junction</data>
+</node>
+<node id="30">
+  <data key="d3">285</data>
+  <data key="d4">118</data>
+  <data key="d5">junction</data>
+</node>
+<node id="31">
+  <data key="d3">474</data>
+  <data key="d4">89</data>
+  <data key="d5">passthrough</data>
+</node>
+<node id="32">
+  <data key="d3">843</data>
+  <data key="d4">65</data>
+  <data key="d5">passthrough</data>
+</node>
+<edge source="0" target="25">
+  <data key="d6">0</data>
+  <data key="d7">50.556349186104036</data>
+  <data key="d8">99.1434859519638</data>
+  <data key="d9">0.20943951023931953</data>
+  <data key="d10">4.159999847412109</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">1.414</data>
+  <data key="d17">[[188, 0], [187, 1], [186, 2], [185, 3], [184, 4], [183, 5], [183, 6], [183, 7], [183, 8], [183, 9], [183, 10], [183, 11], [183, 12], [183, 13], [183, 14], [183, 15], [183, 16], [182, 17], [182, 18], [182, 19], [182, 20], [182, 21], [182, 22], [181, 23], [181, 24], [181, 25], [181, 26], [181, 27], [181, 28], [181, 29], [181, 30], [180, 31], [180, 32], [180, 33], [179, 34], [179, 35], [179, 36], [179, 37], [179, 38], [179, 39], [179, 40], [179, 41], [179, 42], [178, 43], [178, 44], [178, 45], [179, 46]]</data>
+  <data key="d18">51</data>
+  <data key="d19">50.5563</data>
+  <data key="d20">0.576292</data>
+  <data key="d21">0.001761</data>
+  <data key="d22">0.927127</data>
+  <data key="d23">4.2719</data>
+  <data key="d24">1.9385</data>
+  <data key="d25">0.941226</data>
+  <data key="d26">0.663851</data>
+  <data key="d27">False</data>
+  <data key="d28">0.442122</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="1" target="27">
+  <data key="d6">2</data>
+  <data key="d7">3.0</data>
+  <data key="d8">90.0</data>
+  <data key="d9">0.0</data>
+  <data key="d10">2.0</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[197, 63], [197, 64], [197, 65], [197, 66]]</data>
+  <data key="d18">3</data>
+  <data key="d19">3.0</data>
+  <data key="d20">0.333116</data>
+  <data key="d21">0.236673</data>
+  <data key="d22">1.0</data>
+  <data key="d23">1.0</data>
+  <data key="d24">1.0</data>
+  <data key="d25">0.413974</data>
+  <data key="d26">0.915549</data>
+  <data key="d27">False</data>
+  <data key="d28">0.136762</data>
+  <data key="d29">True</data>
+  <data key="d30">below_min_edge_confidence</data>
+</edge>
+<edge source="2" target="27">
+  <data key="d6">5</data>
+  <data key="d7">3.414213562373095</data>
+  <data key="d8">17.60879648409636</data>
+  <data key="d9">0.39269908169872414</data>
+  <data key="d10">2.799999952316284</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[197, 66], [198, 67], [199, 67], [200, 67]]</data>
+  <data key="d18">3</data>
+  <data key="d19">3.4142</data>
+  <data key="d20">0.602276</data>
+  <data key="d21">0.52251</data>
+  <data key="d22">0.92621</data>
+  <data key="d23">2.4</data>
+  <data key="d24">0.4</data>
+  <data key="d25">0.97715</data>
+  <data key="d26">0.918718</data>
+  <data key="d27">False</data>
+  <data key="d28">0.426362</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="3" target="4">
+  <data key="d6">6</data>
+  <data key="d7">39.04163056034261</data>
+  <data key="d8">51.01457394014389</data>
+  <data key="d9">0.4053667940115863</data>
+  <data key="d10">9.935770988464355</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[498, 90], [499, 90], [500, 90], [501, 91], [502, 91], [503, 91], [504, 91], [505, 92], [506, 92], [507, 93], [508, 94], [508, 95], [509, 96], [509, 97], [509, 98], [509, 99], [510, 100], [511, 101], [511, 102], [511, 103], [512, 104], [513, 105], [514, 106], [515, 107], [515, 108], [516, 109], [517, 110], [518, 111], [519, 112], [520, 113], [521, 113], [522, 114], [523, 114]]</data>
+  <data key="d18">39</data>
+  <data key="d19">39.0416</data>
+  <data key="d20">0.343145</data>
+  <data key="d21">0.252649</data>
+  <data key="d22">0.887654</data>
+  <data key="d23">10.5885</data>
+  <data key="d24">3.6762</data>
+  <data key="d25">0.432997</data>
+  <data key="d26">0.478129</data>
+  <data key="d27">False</data>
+  <data key="d28">0.212595</data>
+  <data key="d29">True</data>
+  <data key="d30">below_min_edge_confidence</data>
+</edge>
+<edge source="5" target="28">
+  <data key="d6">7</data>
+  <data key="d7">85.63961030678921</data>
+  <data key="d8">53.257802598583424</data>
+  <data key="d9">0.46409891473485576</data>
+  <data key="d10">6.9977850914001465</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">1.0</data>
+  <data key="d17">[[506, 118], [507, 119], [507, 120], [508, 121], [508, 122], [509, 123], [510, 124], [511, 125], [512, 126], [513, 127], [514, 128], [515, 129], [515, 130], [516, 131], [517, 132], [518, 133], [519, 134], [519, 135], [520, 136], [520, 137], [521, 138], [521, 139], [522, 140], [522, 141], [523, 142], [524, 143], [525, 144], [526, 145], [526, 146], [527, 147], [528, 148], [529, 149], [529, 150], [530, 151], [531, 152], [532, 153], [532, 154], [533, 155], [534, 156], [534, 157], [535, 158], [536, 159], [537, 160], [538, 160], [539, 161], [540, 162], [541, 163], [542, 163], [543, 164], [543, 165], [544, 166], [544, 167], [544, 168], [545, 169], [546, 170], [546, 171], [547, 172], [547, 173], [547, 174], [548, 175], [548, 176], [549, 177], [550, 178], [550, 179], [551, 180], [552, 181], [553, 182], [553, 183]]</data>
+  <data key="d18">86</data>
+  <data key="d19">85.6396</data>
+  <data key="d20">0.385719</data>
+  <data key="d21">0.253287</data>
+  <data key="d22">0.936625</data>
+  <data key="d23">6.95</data>
+  <data key="d24">1.9469</data>
+  <data key="d25">0.707589</data>
+  <data key="d26">0.480535</data>
+  <data key="d27">False</data>
+  <data key="d28">0.31377</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="6" target="26">
+  <data key="d6">3</data>
+  <data key="d7">97.45584412271569</data>
+  <data key="d8">100.48293175396554</data>
+  <data key="d9">0.2735656524193359</data>
+  <data key="d10">4.525337219238281</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[178, 66], [177, 67], [176, 68], [175, 69], [175, 70], [175, 71], [175, 72], [175, 73], [174, 74], [174, 75], [174, 76], [174, 77], [174, 78], [174, 79], [174, 80], [174, 81], [173, 82], [173, 83], [173, 84], [173, 85], [173, 86], [173, 87], [172, 88], [172, 89], [171, 90], [171, 91], [171, 92], [171, 93], [170, 94], [170, 95], [170, 96], [170, 97], [170, 98], [170, 99], [170, 100], [170, 101], [169, 102], [169, 103], [169, 104], [169, 105], [169, 106], [169, 107], [168, 108], [168, 109], [168, 110], [168, 111], [168, 112], [168, 113], [167, 114], [167, 115], [167, 116], [167, 117], [167, 118], [167, 119], [166, 120], [166, 121], [166, 122], [166, 123], [165, 124], [165, 125], [165, 126], [165, 127], [165, 128], [165, 129], [164, 130], [164, 131], [164, 132], [164, 133], [164, 134], [164, 135], [164, 136], [163, 137], [163, 138], [163, 139], [162, 140], [162, 141], [162, 142], [162, 143], [161, 144], [161, 145], [161, 146], [161, 147], [161, 148], [161, 149], [161, 150], [160, 151], [160, 152], [160, 153], [160, 154], [160, 155], [160, 156]]</data>
+  <data key="d18">97</data>
+  <data key="d19">97.4558</data>
+  <data key="d20">0.747133</data>
+  <data key="d21">0.162319</data>
+  <data key="d22">0.941784</data>
+  <data key="d23">4.5311</data>
+  <data key="d24">1.6168</data>
+  <data key="d25">0.922708</data>
+  <data key="d26">0.74056</data>
+  <data key="d27">False</data>
+  <data key="d28">0.501938</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="7" target="28">
+  <data key="d6">9</data>
+  <data key="d7">2.414213562373095</data>
+  <data key="d8">118.1549662370101</data>
+  <data key="d9">0.7853981633974483</data>
+  <data key="d10">5.599999904632568</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">1.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[553, 185], [553, 186], [552, 187]]</data>
+  <data key="d18">2</data>
+  <data key="d19">2.4142</data>
+  <data key="d20">0.269605</data>
+  <data key="d21">0.261189</data>
+  <data key="d22">0.92621</data>
+  <data key="d23">4.7959</data>
+  <data key="d24">0.5686</data>
+  <data key="d25">0.524987</data>
+  <data key="d26">0.567121</data>
+  <data key="d27">False</data>
+  <data key="d28">0.19375</data>
+  <data key="d29">True</data>
+  <data key="d30">below_min_edge_confidence</data>
+</edge>
+<edge source="8" target="28">
+  <data key="d6">8</data>
+  <data key="d7">12.071067811865476</data>
+  <data key="d8">27.59311091797865</data>
+  <data key="d9">0.6108652381980153</data>
+  <data key="d10">4.664599895477295</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">1.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[554, 184], [555, 185], [556, 185], [557, 185], [558, 186], [559, 186], [560, 187], [561, 188], [562, 188], [563, 189], [564, 189]]</data>
+  <data key="d18">12</data>
+  <data key="d19">12.0711</data>
+  <data key="d20">0.330104</data>
+  <data key="d21">0.255055</data>
+  <data key="d22">0.92621</data>
+  <data key="d23">4.3625</data>
+  <data key="d24">1.4808</data>
+  <data key="d25">0.508954</data>
+  <data key="d26">0.466979</data>
+  <data key="d27">False</data>
+  <data key="d28">0.231186</data>
+  <data key="d29">True</data>
+  <data key="d30">below_min_edge_confidence</data>
+</edge>
+<edge source="9" target="29">
+  <data key="d6">10</data>
+  <data key="d7">8.414213562373096</data>
+  <data key="d8">96.73550598112328</data>
+  <data key="d9">0.2243994752564138</data>
+  <data key="d10">4.196899890899658</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">1.0</data>
+  <data key="d17">[[122, 255], [122, 256], [121, 257], [121, 258], [121, 259], [121, 260], [121, 261], [121, 262], [121, 263]]</data>
+  <data key="d18">8</data>
+  <data key="d19">8.4142</data>
+  <data key="d20">0.898501</data>
+  <data key="d21">0.780336</data>
+  <data key="d22">0.958171</data>
+  <data key="d23">4.309</data>
+  <data key="d24">0.4905</data>
+  <data key="d25">0.832665</data>
+  <data key="d26">0.663853</data>
+  <data key="d27">False</data>
+  <data key="d28">0.554547</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="9" target="10">
+  <data key="d6">-1</data>
+  <data key="d7">9.219544457292887</data>
+  <data key="d8">-1.0</data>
+  <data key="d9">0.0</data>
+  <data key="d10">0.0</data>
+  <data key="d11">9.219544457292887</data>
+  <data key="d12">0.7707364158261525</data>
+  <data key="d13">geometry_bridge</data>
+  <data key="d17">[[122, 255], [122, 256], [122, 257], [123, 258], [123, 259], [123, 260], [124, 261], [124, 262], [124, 263]]</data>
+  <data key="d18">9</data>
+  <data key="d19">8.8284</data>
+  <data key="d20">0.487138</data>
+  <data key="d21">0.137984</data>
+  <data key="d22">0.934052</data>
+  <data key="d23">2.2222</data>
+  <data key="d24">1.4741</data>
+  <data key="d14">False</data>
+  <data key="d25">0.577701</data>
+  <data key="d26">0.768935</data>
+  <data key="d27">False</data>
+  <data key="d28">0.277182</data>
+  <data key="d29">True</data>
+  <data key="d30">below_min_edge_confidence</data>
+</edge>
+<edge source="10" target="29">
+  <data key="d6">11</data>
+  <data key="d7">2.414213562373095</data>
+  <data key="d8">151.84503376298989</data>
+  <data key="d9">0.7853981633974483</data>
+  <data key="d10">2.0</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">1.0</data>
+  <data key="d17">[[124, 263], [123, 264], [122, 264]]</data>
+  <data key="d18">2</data>
+  <data key="d19">2.4142</data>
+  <data key="d20">0.349056</data>
+  <data key="d21">0.137984</data>
+  <data key="d22">0.92621</data>
+  <data key="d23">3.4646</data>
+  <data key="d24">1.048</data>
+  <data key="d25">0.311096</data>
+  <data key="d26">0.857547</data>
+  <data key="d27">False</data>
+  <data key="d28">0.121772</data>
+  <data key="d29">True</data>
+  <data key="d30">below_min_edge_confidence</data>
+</edge>
+<edge source="11" target="12">
+  <data key="d6">13</data>
+  <data key="d7">64.55634918610403</data>
+  <data key="d8">9.28137927331956</data>
+  <data key="d9">0.2662366655584571</data>
+  <data key="d10">4.7076921463012695</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[323, 274], [324, 273], [325, 273], [326, 273], [327, 273], [328, 273], [329, 273], [330, 273], [331, 273], [332, 273], [333, 273], [334, 273], [335, 273], [336, 274], [337, 274], [338, 274], [339, 274], [340, 275], [341, 275], [342, 275], [343, 275], [344, 276], [345, 276], [346, 276], [347, 276], [348, 276], [349, 276], [350, 276], [351, 276], [352, 276], [353, 277], [354, 277], [355, 277], [356, 278], [357, 278], [358, 278], [359, 278], [360, 278], [361, 278], [362, 278], [363, 279], [364, 279], [365, 279], [366, 279], [367, 280], [368, 280], [369, 280], [370, 280], [371, 280], [372, 280], [373, 280], [374, 280], [375, 281], [376, 281], [377, 281], [378, 281], [379, 281], [380, 281], [381, 282], [382, 282], [383, 281]]</data>
+  <data key="d18">65</data>
+  <data key="d19">64.5563</data>
+  <data key="d20">0.709093</data>
+  <data key="d21">0.337415</data>
+  <data key="d22">0.935724</data>
+  <data key="d23">4.9436</data>
+  <data key="d24">1.0067</data>
+  <data key="d25">0.901694</data>
+  <data key="d26">0.850176</data>
+  <data key="d27">False</data>
+  <data key="d28">0.462074</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="13" target="30">
+  <data key="d6">14</data>
+  <data key="d7">1.4142135623730951</data>
+  <data key="d8">135.0</data>
+  <data key="d9">0.0</data>
+  <data key="d10">2.0</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">1.0</data>
+  <data key="d17">[[120, 284], [119, 285]]</data>
+  <data key="d18">1</data>
+  <data key="d19">1.4142</data>
+  <data key="d20">0.137529</data>
+  <data key="d21">0.105039</data>
+  <data key="d22">1.0</data>
+  <data key="d23">1.0</data>
+  <data key="d24">1.0</data>
+  <data key="d25">0.364739</data>
+  <data key="d26">0.870794</data>
+  <data key="d27">False</data>
+  <data key="d28">0.040691</data>
+  <data key="d29">True</data>
+  <data key="d30">below_min_edge_confidence</data>
+</edge>
+<edge source="14" target="15">
+  <data key="d6">16</data>
+  <data key="d7">29.07106781186548</data>
+  <data key="d8">10.518093392211497</data>
+  <data key="d9">0.3020762166913263</data>
+  <data key="d10">2.933333396911621</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[770, 473], [771, 473], [772, 473], [773, 473], [774, 473], [775, 473], [776, 473], [777, 474], [778, 474], [779, 474], [780, 474], [781, 474], [782, 475], [783, 475], [784, 475], [785, 475], [786, 475], [787, 475], [788, 475], [789, 476], [790, 476], [791, 476], [792, 476], [793, 477], [794, 477], [795, 477], [796, 478], [797, 478]]</data>
+  <data key="d18">29</data>
+  <data key="d19">29.0711</data>
+  <data key="d20">0.520411</data>
+  <data key="d21">0.209603</data>
+  <data key="d22">0.944549</data>
+  <data key="d23">3.0143</data>
+  <data key="d24">0.9471</data>
+  <data key="d25">0.085403</data>
+  <data key="d26">0.986286</data>
+  <data key="d27">False</data>
+  <data key="d28">0.111863</data>
+  <data key="d29">True</data>
+  <data key="d30">below_min_edge_confidence</data>
+</edge>
+<edge source="16" target="17">
+  <data key="d6">18</data>
+  <data key="d7">45.89949493661166</data>
+  <data key="d8">9.026787540437681</data>
+  <data key="d9">0.24309943152778163</data>
+  <data key="d10">2.0</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[836, 598], [837, 598], [838, 598], [839, 598], [840, 598], [841, 598], [842, 598], [843, 599], [844, 599], [845, 599], [846, 599], [847, 599], [848, 599], [849, 600], [850, 600], [851, 600], [852, 600], [853, 600], [854, 601], [855, 601], [856, 601], [857, 601], [858, 601], [859, 601], [860, 601], [861, 601], [862, 602], [863, 602], [864, 602], [865, 602], [866, 602], [867, 602], [868, 603], [869, 603], [870, 603], [871, 603], [872, 603], [873, 603], [874, 604], [875, 604], [876, 604], [877, 604], [878, 604], [879, 605]]</data>
+  <data key="d18">46</data>
+  <data key="d19">45.8995</data>
+  <data key="d20">0.565823</data>
+  <data key="d21">0.319788</data>
+  <data key="d22">0.949162</data>
+  <data key="d23">2.0</data>
+  <data key="d24">0.0</data>
+  <data key="d25">0.992896</data>
+  <data key="d26">0.842963</data>
+  <data key="d27">False</data>
+  <data key="d28">0.426045</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="18" target="19">
+  <data key="d6">19</data>
+  <data key="d7">65.91168824543138</data>
+  <data key="d8">144.5087486182819</data>
+  <data key="d9">0.4241150082346221</data>
+  <data key="d10">3.925018072128296</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[287, 621], [286, 621], [285, 622], [284, 623], [283, 624], [282, 624], [281, 625], [280, 626], [279, 626], [278, 627], [277, 628], [276, 629], [275, 629], [274, 630], [273, 631], [272, 632], [271, 632], [270, 633], [269, 633], [268, 634], [267, 635], [266, 636], [265, 636], [264, 637], [263, 638], [262, 639], [261, 639], [260, 640], [259, 641], [258, 641], [257, 642], [256, 642], [255, 643], [254, 644], [253, 645], [252, 645], [251, 646], [250, 647], [249, 648], [248, 648], [247, 649], [246, 650], [245, 650], [244, 651], [243, 652], [242, 653], [241, 654], [240, 655], [239, 656], [238, 656], [237, 656], [236, 657]]</data>
+  <data key="d18">66</data>
+  <data key="d19">65.9117</data>
+  <data key="d20">0.779353</data>
+  <data key="d21">0.258897</data>
+  <data key="d22">0.947115</data>
+  <data key="d23">4.1044</data>
+  <data key="d24">0.7008</data>
+  <data key="d25">0.816339</data>
+  <data key="d26">0.740776</data>
+  <data key="d27">False</data>
+  <data key="d28">0.484494</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="20" target="31">
+  <data key="d6">17</data>
+  <data key="d7">245.98275605729708</data>
+  <data key="d8">99.80830430249995</data>
+  <data key="d9">0.27557830294647306</data>
+  <data key="d10">3.5648131370544434</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">1.414</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[88, 475], [87, 476], [87, 477], [87, 478], [87, 479], [87, 480], [87, 481], [86, 482], [86, 483], [86, 484], [86, 485], [86, 486], [86, 487], [86, 488], [86, 489], [85, 490], [85, 491], [85, 492], [85, 493], [85, 494], [84, 495], [84, 496], [84, 497], [84, 498], [84, 499], [84, 500], [84, 501], [83, 502], [83, 503], [83, 504], [82, 505], [82, 506], [82, 507], [82, 508], [81, 509], [81, 510], [81, 511], [81, 512], [81, 513], [81, 514], [81, 515], [80, 516], [80, 517], [80, 518], [80, 519], [80, 520], [79, 521], [79, 522], [79, 523], [78, 524], [78, 525], [78, 526], [78, 527], [78, 528], [77, 529], [77, 530], [77, 531], [77, 532], [77, 533], [77, 534], [77, 535], [76, 536], [76, 537], [76, 538], [76, 539], [76, 540], [76, 541], [75, 542], [75, 543], [75, 544], [75, 545], [75, 546], [75, 547], [74, 548], [74, 549], [74, 550], [74, 551], [74, 552], [74, 553], [74, 554], [74, 555], [73, 556], [73, 557], [73, 558], [73, 559], [73, 560], [72, 561], [72, 562], [72, 563], [72, 564], [72, 565], [72, 566], [71, 567], [71, 568], [71, 569], [71, 570], [71, 571], [71, 572], [70, 573], [70, 574], [70, 575], [70, 576], [70, 577], [70, 578], [69, 579], [69, 580], [69, 581], [69, 582], [69, 583], [68, 584], [68, 585], [68, 586], [68, 587], [68, 588], [67, 589], [67, 590], [67, 591], [67, 592], [66, 593], [66, 594], [66, 595], [66, 596], [66, 597], [66, 598], [65, 599], [65, 600], [65, 601], [65, 602], [64, 603], [64, 604], [64, 605], [64, 606], [64, 607], [63, 608], [63, 609], [63, 610], [63, 611], [63, 612], [62, 613], [62, 614], [62, 615], [62, 616], [62, 617], [61, 618], [61, 619], [61, 620], [61, 621], [61, 622], [61, 623], [61, 624], [60, 625], [60, 626], [60, 627], [60, 628], [60, 629], [60, 630], [60, 631], [60, 632], [59, 633], [59, 634], [59, 635], [58, 636], [58, 637], [58, 638], [58, 639], [58, 640], [58, 641], [58, 642], [58, 643], [58, 644], [57, 645], [57, 646], [57, 647], [57, 648], [57, 649], [56, 650], [56, 651], [56, 652], [56, 653], [55, 654], [55, 655], [55, 656], [55, 657], [55, 658], [54, 659], [54, 660], [54, 661], [54, 662], [54, 663], [54, 664], [54, 665], [54, 666], [53, 667], [53, 668], [53, 669], [53, 670], [53, 671], [53, 672], [52, 673], [52, 674], [52, 675], [52, 676], [52, 677], [51, 678], [51, 679], [51, 680], [51, 681], [51, 682], [51, 683], [51, 684], [51, 685], [51, 686], [51, 687], [51, 688], [51, 689], [51, 690], [51, 691], [51, 692], [51, 693], [51, 694], [51, 695], [51, 696], [52, 697], [52, 698], [53, 699], [52, 700], [52, 701], [52, 702], [52, 703], [53, 704]]</data>
+  <data key="d18">246</data>
+  <data key="d19">245.9828</data>
+  <data key="d20">0.671864</data>
+  <data key="d21">0.126638</data>
+  <data key="d22">0.94177</data>
+  <data key="d23">3.6015</data>
+  <data key="d24">1.3247</data>
+  <data key="d25">0.821659</data>
+  <data key="d26">0.517653</data>
+  <data key="d27">False</data>
+  <data key="d28">0.471189</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="21" target="23">
+  <data key="d6">20</data>
+  <data key="d7">41.31370849898476</data>
+  <data key="d8">101.33607308174797</data>
+  <data key="d9">0.31840466083680335</data>
+  <data key="d10">3.549224853515625</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">0.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[357, 706], [356, 707], [356, 708], [355, 709], [355, 710], [355, 711], [354, 712], [354, 713], [354, 714], [354, 715], [354, 716], [354, 717], [353, 718], [353, 719], [353, 720], [353, 721], [352, 722], [352, 723], [352, 724], [352, 725], [351, 726], [351, 727], [351, 728], [351, 729], [351, 730], [351, 731], [350, 732], [350, 733], [350, 734], [350, 735], [350, 736], [350, 737], [349, 738], [349, 739], [349, 740], [349, 741], [349, 742], [349, 743], [349, 744]]</data>
+  <data key="d18">41</data>
+  <data key="d19">41.3137</data>
+  <data key="d20">0.623822</data>
+  <data key="d21">0.023265</data>
+  <data key="d22">0.939954</data>
+  <data key="d23">3.5998</data>
+  <data key="d24">0.8592</data>
+  <data key="d25">0.939521</data>
+  <data key="d26">0.992722</data>
+  <data key="d27">False</data>
+  <data key="d28">0.413668</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="22" target="32">
+  <data key="d6">21</data>
+  <data key="d7">147.8944443027283</data>
+  <data key="d8">130.9132667304739</data>
+  <data key="d9">0.29367061761817626</data>
+  <data key="d10">4.9974164962768555</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">True</data>
+  <data key="d15">0.0</data>
+  <data key="d16">6.708</data>
+  <data key="d17">[[158, 734], [157, 735], [156, 736], [155, 737], [154, 738], [153, 739], [152, 740], [151, 741], [151, 742], [150, 743], [149, 744], [148, 744], [147, 745], [146, 745], [145, 746], [144, 746], [143, 747], [142, 748], [142, 749], [141, 750], [141, 751], [141, 752], [140, 753], [139, 754], [138, 755], [137, 756], [137, 757], [136, 758], [135, 758], [134, 758], [133, 759], [132, 760], [131, 761], [130, 762], [129, 763], [128, 764], [127, 765], [126, 766], [125, 767], [124, 768], [123, 769], [122, 770], [121, 771], [120, 772], [119, 773], [118, 774], [117, 775], [116, 776], [115, 776], [114, 777], [113, 778], [113, 779], [112, 780], [112, 781], [112, 782], [112, 783], [112, 784], [112, 785], [112, 786], [111, 787], [110, 788], [109, 789], [108, 790], [107, 791], [106, 791], [105, 791], [104, 791], [103, 791], [102, 792], [101, 793], [100, 793], [99, 794], [98, 795], [97, 796], [96, 797], [95, 798], [94, 799], [93, 800], [92, 801], [91, 802], [90, 803], [89, 804], [88, 805], [88, 806], [88, 807], [88, 808], [88, 809], [88, 810], [88, 811], [88, 812], [87, 813], [86, 814], [85, 815], [85, 816], [84, 817], [83, 818], [82, 819], [82, 820], [81, 821], [81, 822], [80, 823], [79, 824], [78, 825], [77, 826], [77, 827], [77, 828], [76, 829], [75, 830], [74, 831], [74, 832], [73, 833], [73, 834], [72, 835], [71, 836], [70, 836], [69, 837], [68, 837]]</data>
+  <data key="d18">148</data>
+  <data key="d19">147.8944</data>
+  <data key="d20">0.517883</data>
+  <data key="d21">0.250708</data>
+  <data key="d22">0.924855</data>
+  <data key="d23">4.2235</data>
+  <data key="d24">4.1593</data>
+  <data key="d25">0.558389</data>
+  <data key="d26">0.47395</data>
+  <data key="d27">False</data>
+  <data key="d28">0.329472</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="24" target="32">
+  <data key="d6">22</data>
+  <data key="d7">38.384776310850235</data>
+  <data key="d8">109.85536160522085</data>
+  <data key="d9">0.5399612373357456</data>
+  <data key="d10">7.53842830657959</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">6.325</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[63, 849], [62, 850], [62, 851], [61, 852], [61, 853], [60, 854], [60, 855], [59, 856], [59, 857], [58, 858], [58, 859], [58, 860], [58, 861], [57, 862], [57, 863], [57, 864], [57, 865], [57, 866], [57, 867], [57, 868], [56, 869], [55, 870], [55, 871], [54, 872], [54, 873], [53, 874], [53, 875], [52, 876], [52, 877], [51, 878], [51, 879], [51, 880], [51, 881], [50, 882]]</data>
+  <data key="d18">38</data>
+  <data key="d19">38.3848</data>
+  <data key="d20">0.577683</data>
+  <data key="d21">0.289118</data>
+  <data key="d22">0.92402</data>
+  <data key="d23">7.6666</data>
+  <data key="d24">1.3758</data>
+  <data key="d25">0.277353</data>
+  <data key="d26">0.641906</data>
+  <data key="d27">False</data>
+  <data key="d28">0.246877</data>
+  <data key="d29">True</data>
+  <data key="d30">below_min_edge_confidence</data>
+</edge>
+<edge source="25" target="26">
+  <data key="d6">1</data>
+  <data key="d7">18.82842712474619</data>
+  <data key="d8">98.15142194335878</data>
+  <data key="d9">0.09239978392911156</data>
+  <data key="d10">2.5</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">True</data>
+  <data key="d15">0.0</data>
+  <data key="d16">1.0</data>
+  <data key="d17">[[180, 47], [180, 48], [180, 49], [180, 50], [180, 51], [180, 52], [180, 53], [180, 54], [180, 55], [180, 56], [180, 57], [180, 58], [179, 59], [178, 60], [178, 61], [178, 62], [178, 63], [178, 64], [178, 65]]</data>
+  <data key="d18">19</data>
+  <data key="d19">18.8284</data>
+  <data key="d20">0.284381</data>
+  <data key="d21">0.113652</data>
+  <data key="d22">0.961884</data>
+  <data key="d23">1.4309</data>
+  <data key="d24">2.2886</data>
+  <data key="d25">0.576004</data>
+  <data key="d26">0.89461</data>
+  <data key="d27">False</data>
+  <data key="d28">0.166581</data>
+  <data key="d29">True</data>
+  <data key="d30">below_min_edge_confidence</data>
+</edge>
+<edge source="26" target="27">
+  <data key="d6">4</data>
+  <data key="d7">19.656854249492383</data>
+  <data key="d8">4.562558692337036</data>
+  <data key="d9">0.32339924375189044</data>
+  <data key="d10">5.59844970703125</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">1.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[179, 66], [180, 66], [181, 66], [182, 66], [183, 66], [184, 66], [185, 66], [186, 67], [187, 67], [188, 67], [189, 67], [190, 67], [191, 68], [192, 68], [193, 68], [194, 67], [195, 67], [196, 67], [197, 66]]</data>
+  <data key="d18">20</data>
+  <data key="d19">19.6569</data>
+  <data key="d20">0.67888</data>
+  <data key="d21">0.268116</data>
+  <data key="d22">0.915711</data>
+  <data key="d23">5.8286</data>
+  <data key="d24">1.3361</data>
+  <data key="d25">0.889018</data>
+  <data key="d26">0.903753</data>
+  <data key="d27">False</data>
+  <data key="d28">0.436638</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="29" target="30">
+  <data key="d6">12</data>
+  <data key="d7">21.656854249492383</data>
+  <data key="d8">97.4341406792491</data>
+  <data key="d9">0.24802047265182578</data>
+  <data key="d10">3.5999999046325684</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">False</data>
+  <data key="d15">1.0</data>
+  <data key="d16">1.0</data>
+  <data key="d17">[[120, 264], [119, 265], [119, 266], [119, 267], [119, 268], [119, 269], [119, 270], [119, 271], [119, 272], [119, 273], [119, 274], [118, 275], [118, 276], [118, 277], [118, 278], [117, 279], [117, 280], [117, 281], [117, 282], [117, 283], [118, 284]]</data>
+  <data key="d18">22</data>
+  <data key="d19">21.6569</data>
+  <data key="d20">0.517504</data>
+  <data key="d21">0.287655</data>
+  <data key="d22">0.928101</data>
+  <data key="d23">3.181</data>
+  <data key="d24">1.1413</data>
+  <data key="d25">0.784355</data>
+  <data key="d26">0.820662</data>
+  <data key="d27">False</data>
+  <data key="d28">0.345084</data>
+  <data key="d29">False</data>
+  <data key="d30"></data>
+</edge>
+<edge source="30" target="31">
+  <data key="d6">15</data>
+  <data key="d7">214.1959594928936</data>
+  <data key="d8">97.22350304111052</data>
+  <data key="d9">0.1488122835910955</data>
+  <data key="d10">2.3690717220306396</data>
+  <data key="d11">0.0</data>
+  <data key="d12">1.0</data>
+  <data key="d13">geometry_segment</data>
+  <data key="d14">True</data>
+  <data key="d15">1.0</data>
+  <data key="d16">0.0</data>
+  <data key="d17">[[118, 286], [117, 287], [117, 288], [117, 289], [117, 290], [117, 291], [117, 292], [117, 293], [117, 294], [117, 295], [117, 296], [117, 297], [117, 298], [117, 299], [117, 300], [117, 301], [117, 302], [117, 303], [118, 304], [119, 305], [120, 306], [121, 307], [122, 308], [123, 309], [124, 310], [125, 311], [126, 312], [127, 313], [128, 314], [129, 315], [130, 316], [131, 317], [132, 318], [132, 319], [132, 320], [132, 321], [132, 322], [132, 323], [132, 324], [132, 325], [132, 326], [132, 327], [132, 328], [132, 329], [132, 330], [132, 331], [132, 332], [132, 333], [132, 334], [132, 335], [131, 336], [131, 337], [131, 338], [131, 339], [130, 340], [130, 341], [130, 342], [130, 343], [129, 344], [129, 345], [129, 346], [129, 347], [129, 348], [129, 349], [129, 350], [129, 351], [129, 352], [129, 353], [129, 354], [129, 355], [129, 356], [129, 357], [129, 358], [129, 359], [129, 360], [129, 361], [129, 362], [129, 363], [129, 364], [128, 365], [127, 366], [126, 367], [125, 368], [125, 369], [125, 370], [125, 371], [125, 372], [125, 373], [124, 374], [124, 375], [124, 376], [123, 377], [123, 378], [123, 379], [123, 380], [123, 381], [123, 382], [122, 383], [122, 384], [122, 385], [122, 386], [122, 387], [122, 388], [122, 389], [122, 390], [121, 391], [121, 392], [121, 393], [121, 394], [121, 395], [121, 396], [120, 397], [120, 398], [120, 399], [120, 400], [120, 401], [119, 402], [119, 403], [119, 404], [119, 405], [119, 406], [118, 407], [118, 408], [118, 409], [118, 410], [118, 411], [117, 412], [117, 413], [117, 414], [117, 415], [117, 416], [117, 417], [117, 418], [117, 419], [117, 420], [117, 421], [117, 422], [117, 423], [117, 424], [117, 425], [117, 426], [117, 427], [116, 428], [115, 429], [115, 430], [115, 431], [115, 432], [114, 433], [114, 434], [114, 435], [114, 436], [114, 437], [114, 438], [114, 439], [114, 440], [114, 441], [114, 442], [114, 443], [113, 444], [112, 445], [112, 446], [112, 447], [112, 448], [112, 449], [112, 450], [112, 451], [112, 452], [112, 453], [112, 454], [111, 455], [110, 456], [109, 457], [108, 458], [107, 459], [106, 460], [105, 461], [104, 462], [103, 463], [102, 464], [101, 465], [100, 466], [99, 467], [98, 468], [97, 469], [96, 470], [95, 471], [94, 472], [93, 472], [92, 472], [91, 472], [90, 473], [89, 474]]</data>
+  <data key="d18">214</data>
+  <data key="d19">214.196</data>
+  <data key="d20">0.301718</data>
+  <data key="d21">0.001138</data>
+  <data key="d22">0.888082</data>
+  <data key="d23">0.6958</data>
+  <data key="d24">1.4155</data>
+  <data key="d25">0.824706</data>
+  <data key="d26">0.852249</data>
+  <data key="d27">False</data>
+  <data key="d28">0.255348</data>
+  <data key="d29">True</data>
+  <data key="d30">below_min_edge_confidence</data>
+</edge>
+</graph></graphml>

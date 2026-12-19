@@ -1,0 +1,838 @@
+[
+  {
+    "image": "58949_sat",
+    "baseline": {
+      "skeleton_pixels": 1129,
+      "total_length_px": 1140.97,
+      "endpoints": 18,
+      "junctions": 0,
+      "connected_components": 9,
+      "graph_nodes": 21,
+      "graph_edges": 12
+    },
+    "profiles": {
+      "conservative": {
+        "accepted_connections": 0,
+        "rejected_candidates": 8,
+        "recovered_branches": 0,
+        "skeleton_pixels": 1129,
+        "total_length_px": 1140.97,
+        "skeleton_endpoints": 18,
+        "skeleton_junctions": 3,
+        "skeleton_components": 9,
+        "graph_endpoints": 18,
+        "graph_junctions": 0,
+        "graph_components": 9,
+        "graph_nodes": 21,
+        "graph_edges": 12,
+        "self_loops": 0,
+        "rejection_reasons": {
+          "incompatible_direction": 7,
+          "insufficient_probability_evidence": 1
+        },
+        "accepted_details": [],
+        "overlay_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\scratch\\profile_comparison\\58949_sat\\conservative\\refined_connectivity_overlay.png"
+      },
+      "balanced": {
+        "accepted_connections": 2,
+        "rejected_candidates": 15,
+        "recovered_branches": 0,
+        "skeleton_pixels": 1250,
+        "total_length_px": 1283.51,
+        "skeleton_endpoints": 14,
+        "skeleton_junctions": 4,
+        "skeleton_components": 7,
+        "graph_endpoints": 14,
+        "graph_junctions": 0,
+        "graph_components": 7,
+        "graph_nodes": 18,
+        "graph_edges": 11,
+        "self_loops": 0,
+        "rejection_reasons": {
+          "incompatible_direction": 13,
+          "insufficient_probability_evidence": 1,
+          "crosses_unrelated_structure": 1
+        },
+        "accepted_details": [
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              164,
+              225
+            ],
+            "end": [
+              231,
+              193
+            ],
+            "dist": 74.2,
+            "mean_prob": 0.271,
+            "p25_prob": 0.255,
+            "mask_sup": 0.076,
+            "angle_a": 1.9,
+            "angle_b": 6.9,
+            "score": 0.42
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              798,
+              180
+            ],
+            "end": [
+              854,
+              159
+            ],
+            "dist": 59.8,
+            "mean_prob": 0.321,
+            "p25_prob": 0.254,
+            "mask_sup": 0.073,
+            "angle_a": 48.1,
+            "angle_b": 9.5,
+            "score": 0.398
+          }
+        ],
+        "overlay_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\scratch\\profile_comparison\\58949_sat\\balanced\\refined_connectivity_overlay.png"
+      },
+      "aggressive": {
+        "accepted_connections": 4,
+        "rejected_candidates": 16,
+        "recovered_branches": 0,
+        "skeleton_pixels": 1313,
+        "total_length_px": 1351.38,
+        "skeleton_endpoints": 12,
+        "skeleton_junctions": 5,
+        "skeleton_components": 5,
+        "graph_endpoints": 13,
+        "graph_junctions": 1,
+        "graph_components": 6,
+        "graph_nodes": 17,
+        "graph_edges": 11,
+        "self_loops": 0,
+        "rejection_reasons": {
+          "incompatible_direction": 14,
+          "crosses_unrelated_structure": 1,
+          "duplicate_endpoint_match": 1
+        },
+        "accepted_details": [
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              164,
+              225
+            ],
+            "end": [
+              231,
+              193
+            ],
+            "dist": 74.2,
+            "mean_prob": 0.271,
+            "p25_prob": 0.255,
+            "mask_sup": 0.076,
+            "angle_a": 1.9,
+            "angle_b": 6.9,
+            "score": 0.483
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              798,
+              180
+            ],
+            "end": [
+              854,
+              159
+            ],
+            "dist": 59.8,
+            "mean_prob": 0.321,
+            "p25_prob": 0.254,
+            "mask_sup": 0.073,
+            "angle_a": 48.1,
+            "angle_b": 9.5,
+            "score": 0.449
+          },
+          {
+            "kind": "endpoint_to_segment",
+            "start": [
+              797,
+              195
+            ],
+            "end": [
+              798,
+              179
+            ],
+            "dist": 16.0,
+            "mean_prob": 0.069,
+            "p25_prob": 0.023,
+            "mask_sup": 0.533,
+            "angle_a": 42.3,
+            "angle_b": 23.0,
+            "score": 0.416
+          },
+          {
+            "kind": "endpoint_to_segment",
+            "start": [
+              305,
+              53
+            ],
+            "end": [
+              326,
+              101
+            ],
+            "dist": 52.4,
+            "mean_prob": 0.383,
+            "p25_prob": 0.263,
+            "mask_sup": 0.104,
+            "angle_a": 23.6,
+            "angle_b": 9.6,
+            "score": 0.387
+          }
+        ],
+        "overlay_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\scratch\\profile_comparison\\58949_sat\\aggressive\\refined_connectivity_overlay.png"
+      }
+    }
+  },
+  {
+    "image": "17193_sat",
+    "baseline": {
+      "skeleton_pixels": 949,
+      "total_length_px": 1001.49,
+      "endpoints": 27,
+      "junctions": 5,
+      "connected_components": 13,
+      "graph_nodes": 39,
+      "graph_edges": 28
+    },
+    "profiles": {
+      "conservative": {
+        "accepted_connections": 1,
+        "rejected_candidates": 23,
+        "recovered_branches": 0,
+        "skeleton_pixels": 969,
+        "total_length_px": 1018.74,
+        "skeleton_endpoints": 32,
+        "skeleton_junctions": 7,
+        "skeleton_components": 13,
+        "graph_endpoints": 28,
+        "graph_junctions": 6,
+        "graph_components": 13,
+        "graph_nodes": 39,
+        "graph_edges": 28,
+        "self_loops": 0,
+        "rejection_reasons": {
+          "low_endpoint_confidence": 1,
+          "insufficient_probability_evidence": 1,
+          "incompatible_direction": 20,
+          "crosses_unrelated_structure": 1
+        },
+        "accepted_details": [
+          {
+            "kind": "endpoint_to_segment",
+            "start": [
+              46,
+              180
+            ],
+            "end": [
+              66,
+              185
+            ],
+            "dist": 20.6,
+            "mean_prob": 0.348,
+            "p25_prob": 0.204,
+            "mask_sup": 0.45,
+            "angle_a": 6.3,
+            "angle_b": 21.2,
+            "score": 0.448
+          }
+        ],
+        "overlay_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\scratch\\profile_comparison\\17193_sat\\conservative\\refined_connectivity_overlay.png"
+      },
+      "balanced": {
+        "accepted_connections": 4,
+        "rejected_candidates": 31,
+        "recovered_branches": 0,
+        "skeleton_pixels": 1169,
+        "total_length_px": 1259.19,
+        "skeleton_endpoints": 25,
+        "skeleton_junctions": 8,
+        "skeleton_components": 10,
+        "graph_endpoints": 23,
+        "graph_junctions": 5,
+        "graph_components": 10,
+        "graph_nodes": 33,
+        "graph_edges": 24,
+        "self_loops": 0,
+        "rejection_reasons": {
+          "incompatible_direction": 27,
+          "crosses_unrelated_structure": 3,
+          "duplicate_endpoint_match": 1
+        },
+        "accepted_details": [
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              46,
+              180
+            ],
+            "end": [
+              60,
+              178
+            ],
+            "dist": 14.1,
+            "mean_prob": 0.176,
+            "p25_prob": 0.15,
+            "mask_sup": 0.231,
+            "angle_a": 28.4,
+            "angle_b": 8.1,
+            "score": 0.532
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              759,
+              133
+            ],
+            "end": [
+              805,
+              88
+            ],
+            "dist": 64.4,
+            "mean_prob": 0.491,
+            "p25_prob": 0.266,
+            "mask_sup": 0.059,
+            "angle_a": 10.1,
+            "angle_b": 42.8,
+            "score": 0.45
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              401,
+              120
+            ],
+            "end": [
+              474,
+              88
+            ],
+            "dist": 79.7,
+            "mean_prob": 0.238,
+            "p25_prob": 0.208,
+            "mask_sup": 0.039,
+            "angle_a": 17.4,
+            "angle_b": 11.3,
+            "score": 0.355
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              289,
+              117
+            ],
+            "end": [
+              370,
+              125
+            ],
+            "dist": 81.4,
+            "mean_prob": 0.208,
+            "p25_prob": 0.049,
+            "mask_sup": 0.075,
+            "angle_a": 14.9,
+            "angle_b": 16.6,
+            "score": 0.339
+          }
+        ],
+        "overlay_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\scratch\\profile_comparison\\17193_sat\\balanced\\refined_connectivity_overlay.png"
+      },
+      "aggressive": {
+        "accepted_connections": 7,
+        "rejected_candidates": 53,
+        "recovered_branches": 0,
+        "skeleton_pixels": 1357,
+        "total_length_px": 1497.89,
+        "skeleton_endpoints": 20,
+        "skeleton_junctions": 9,
+        "skeleton_components": 7,
+        "graph_endpoints": 18,
+        "graph_junctions": 6,
+        "graph_components": 7,
+        "graph_nodes": 29,
+        "graph_edges": 23,
+        "self_loops": 0,
+        "rejection_reasons": {
+          "incompatible_direction": 46,
+          "crosses_unrelated_structure": 5,
+          "duplicate_endpoint_match": 2
+        },
+        "accepted_details": [
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              46,
+              180
+            ],
+            "end": [
+              60,
+              178
+            ],
+            "dist": 14.1,
+            "mean_prob": 0.176,
+            "p25_prob": 0.15,
+            "mask_sup": 0.231,
+            "angle_a": 28.4,
+            "angle_b": 8.1,
+            "score": 0.544
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              759,
+              133
+            ],
+            "end": [
+              805,
+              88
+            ],
+            "dist": 64.4,
+            "mean_prob": 0.491,
+            "p25_prob": 0.266,
+            "mask_sup": 0.059,
+            "angle_a": 10.1,
+            "angle_b": 42.8,
+            "score": 0.506
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              401,
+              120
+            ],
+            "end": [
+              474,
+              88
+            ],
+            "dist": 79.7,
+            "mean_prob": 0.238,
+            "p25_prob": 0.208,
+            "mask_sup": 0.039,
+            "angle_a": 17.4,
+            "angle_b": 11.3,
+            "score": 0.424
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              289,
+              117
+            ],
+            "end": [
+              370,
+              125
+            ],
+            "dist": 81.4,
+            "mean_prob": 0.208,
+            "p25_prob": 0.049,
+            "mask_sup": 0.075,
+            "angle_a": 14.9,
+            "angle_b": 16.6,
+            "score": 0.408
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              657,
+              236
+            ],
+            "end": [
+              734,
+              158
+            ],
+            "dist": 109.6,
+            "mean_prob": 0.256,
+            "p25_prob": 0.25,
+            "mask_sup": 0.065,
+            "angle_a": 12.4,
+            "angle_b": 1.2,
+            "score": 0.395
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              156,
+              160
+            ],
+            "end": [
+              255,
+              122
+            ],
+            "dist": 106.0,
+            "mean_prob": 0.257,
+            "p25_prob": 0.201,
+            "mask_sup": 0.061,
+            "angle_a": 16.3,
+            "angle_b": 10.1,
+            "score": 0.381
+          },
+          {
+            "kind": "endpoint_to_segment",
+            "start": [
+              118,
+              506
+            ],
+            "end": [
+              104,
+              512
+            ],
+            "dist": 15.2,
+            "mean_prob": 0.39,
+            "p25_prob": 0.25,
+            "mask_sup": 0.846,
+            "angle_a": 56.7,
+            "angle_b": 34.8,
+            "score": 0.511
+          }
+        ],
+        "overlay_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\scratch\\profile_comparison\\17193_sat\\aggressive\\refined_connectivity_overlay.png"
+      }
+    }
+  },
+  {
+    "image": "8584_sat",
+    "baseline": {
+      "skeleton_pixels": 1816,
+      "total_length_px": 1860.14,
+      "endpoints": 74,
+      "junctions": 6,
+      "connected_components": 36,
+      "graph_nodes": 87,
+      "graph_edges": 53
+    },
+    "profiles": {
+      "conservative": {
+        "accepted_connections": 1,
+        "rejected_candidates": 107,
+        "recovered_branches": 1,
+        "skeleton_pixels": 1829,
+        "total_length_px": 1871.04,
+        "skeleton_endpoints": 80,
+        "skeleton_junctions": 11,
+        "skeleton_components": 35,
+        "graph_endpoints": 73,
+        "graph_junctions": 7,
+        "graph_components": 34,
+        "graph_nodes": 88,
+        "graph_edges": 55,
+        "self_loops": 0,
+        "rejection_reasons": {
+          "low_endpoint_confidence": 43,
+          "incompatible_direction": 60,
+          "crosses_unrelated_structure": 4
+        },
+        "accepted_details": [
+          {
+            "kind": "endpoint_to_segment",
+            "start": [
+              182,
+              874
+            ],
+            "end": [
+              191,
+              867
+            ],
+            "dist": 11.4,
+            "mean_prob": 0.254,
+            "p25_prob": 0.25,
+            "mask_sup": 0.625,
+            "angle_a": 37.9,
+            "angle_b": 49.2,
+            "score": 0.418
+          }
+        ],
+        "overlay_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\scratch\\profile_comparison\\8584_sat\\conservative\\refined_connectivity_overlay.png"
+      },
+      "balanced": {
+        "accepted_connections": 2,
+        "rejected_candidates": 183,
+        "recovered_branches": 1,
+        "skeleton_pixels": 1834,
+        "total_length_px": 1878.7,
+        "skeleton_endpoints": 78,
+        "skeleton_junctions": 11,
+        "skeleton_components": 34,
+        "graph_endpoints": 71,
+        "graph_junctions": 7,
+        "graph_components": 34,
+        "graph_nodes": 86,
+        "graph_edges": 54,
+        "self_loops": 0,
+        "rejection_reasons": {
+          "low_endpoint_confidence": 32,
+          "incompatible_direction": 133,
+          "crosses_unrelated_structure": 7,
+          "insufficient_probability_evidence": 11
+        },
+        "accepted_details": [
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              347,
+              148
+            ],
+            "end": [
+              351,
+              154
+            ],
+            "dist": 7.2,
+            "mean_prob": 0.233,
+            "p25_prob": 0.221,
+            "mask_sup": 1.0,
+            "angle_a": 11.3,
+            "angle_b": 47.1,
+            "score": 0.613
+          },
+          {
+            "kind": "endpoint_to_segment",
+            "start": [
+              182,
+              874
+            ],
+            "end": [
+              191,
+              867
+            ],
+            "dist": 11.4,
+            "mean_prob": 0.254,
+            "p25_prob": 0.25,
+            "mask_sup": 0.625,
+            "angle_a": 37.9,
+            "angle_b": 49.2,
+            "score": 0.449
+          }
+        ],
+        "overlay_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\scratch\\profile_comparison\\8584_sat\\balanced\\refined_connectivity_overlay.png"
+      },
+      "aggressive": {
+        "accepted_connections": 11,
+        "rejected_candidates": 289,
+        "recovered_branches": 1,
+        "skeleton_pixels": 2440,
+        "total_length_px": 2516.07,
+        "skeleton_endpoints": 63,
+        "skeleton_junctions": 14,
+        "skeleton_components": 25,
+        "graph_endpoints": 56,
+        "graph_junctions": 10,
+        "graph_components": 25,
+        "graph_nodes": 74,
+        "graph_edges": 51,
+        "self_loops": 0,
+        "rejection_reasons": {
+          "incompatible_direction": 248,
+          "crosses_unrelated_structure": 13,
+          "parallel_road_offset": 1,
+          "insufficient_probability_evidence": 23,
+          "duplicate_endpoint_match": 4
+        },
+        "accepted_details": [
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              347,
+              148
+            ],
+            "end": [
+              351,
+              154
+            ],
+            "dist": 7.2,
+            "mean_prob": 0.233,
+            "p25_prob": 0.221,
+            "mask_sup": 1.0,
+            "angle_a": 11.3,
+            "angle_b": 47.1,
+            "score": 0.619
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              933,
+              329
+            ],
+            "end": [
+              949,
+              277
+            ],
+            "dist": 54.4,
+            "mean_prob": 0.237,
+            "p25_prob": 0.021,
+            "mask_sup": 0.157,
+            "angle_a": 18.7,
+            "angle_b": 35.4,
+            "score": 0.445
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              202,
+              207
+            ],
+            "end": [
+              212,
+              104
+            ],
+            "dist": 103.5,
+            "mean_prob": 0.275,
+            "p25_prob": 0.251,
+            "mask_sup": 0.049,
+            "angle_a": 5.5,
+            "angle_b": 6.5,
+            "score": 0.416
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              698,
+              611
+            ],
+            "end": [
+              788,
+              614
+            ],
+            "dist": 90.0,
+            "mean_prob": 0.092,
+            "p25_prob": 0.002,
+            "mask_sup": 0.034,
+            "angle_a": 1.9,
+            "angle_b": 1.9,
+            "score": 0.392
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              371,
+              535
+            ],
+            "end": [
+              455,
+              553
+            ],
+            "dist": 85.9,
+            "mean_prob": 0.158,
+            "p25_prob": 0.001,
+            "mask_sup": 0.084,
+            "angle_a": 31.7,
+            "angle_b": 21.5,
+            "score": 0.346
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              178,
+              902
+            ],
+            "end": [
+              245,
+              960
+            ],
+            "dist": 88.6,
+            "mean_prob": 0.118,
+            "p25_prob": 0.001,
+            "mask_sup": 0.091,
+            "angle_a": 4.1,
+            "angle_b": 47.2,
+            "score": 0.33
+          },
+          {
+            "kind": "endpoint_to_endpoint",
+            "start": [
+              312,
+              510
+            ],
+            "end": [
+              427,
+              486
+            ],
+            "dist": 117.5,
+            "mean_prob": 0.086,
+            "p25_prob": 0.003,
+            "mask_sup": 0.061,
+            "angle_a": 11.8,
+            "angle_b": 4.9,
+            "score": 0.314
+          },
+          {
+            "kind": "endpoint_to_segment",
+            "start": [
+              182,
+              874
+            ],
+            "end": [
+              191,
+              867
+            ],
+            "dist": 11.4,
+            "mean_prob": 0.254,
+            "p25_prob": 0.25,
+            "mask_sup": 0.625,
+            "angle_a": 37.9,
+            "angle_b": 49.2,
+            "score": 0.468
+          },
+          {
+            "kind": "endpoint_to_segment",
+            "start": [
+              236,
+              88
+            ],
+            "end": [
+              213,
+              89
+            ],
+            "dist": 23.0,
+            "mean_prob": 0.067,
+            "p25_prob": 0.0,
+            "mask_sup": 0.391,
+            "angle_a": 30.2,
+            "angle_b": 16.5,
+            "score": 0.404
+          },
+          {
+            "kind": "endpoint_to_segment",
+            "start": [
+              258,
+              383
+            ],
+            "end": [
+              199,
+              383
+            ],
+            "dist": 59.0,
+            "mean_prob": 0.087,
+            "p25_prob": 0.001,
+            "mask_sup": 0.034,
+            "angle_a": 0.0,
+            "angle_b": 0.0,
+            "score": 0.311
+          },
+          {
+            "kind": "endpoint_to_segment",
+            "start": [
+              932,
+              321
+            ],
+            "end": [
+              949,
+              276
+            ],
+            "dist": 48.1,
+            "mean_prob": 0.252,
+            "p25_prob": 0.019,
+            "mask_sup": 0.106,
+            "angle_a": 52.4,
+            "angle_b": 47.5,
+            "score": 0.259
+          }
+        ],
+        "overlay_path": "C:\\Users\\MEDHA SINGH\\Downloads\\Road_Intel-main (1)\\Road_Intel-main\\scratch\\profile_comparison\\8584_sat\\aggressive\\refined_connectivity_overlay.png"
+      }
+    }
+  }
+]
