@@ -1,0 +1,1643 @@
+{
+  "node_count": 206,
+  "edge_count": 187,
+  "component_count": 30,
+  "intersection_count": 77,
+  "continuity_link_count": 62,
+  "accepted_connections": 0,
+  "rejected_connections": 2,
+  "disconnected_segments": [
+    8,
+    11,
+    16,
+    29,
+    42,
+    48,
+    60,
+    62,
+    63,
+    65,
+    74,
+    83,
+    92,
+    101,
+    124,
+    128,
+    139,
+    145,
+    158,
+    178,
+    181,
+    184,
+    186
+  ],
+  "intersections": [
+    {
+      "node_id": 117,
+      "location": [
+        12,
+        254
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        23,
+        38,
+        177
+      ]
+    },
+    {
+      "node_id": 118,
+      "location": [
+        20,
+        254
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        177,
+        179,
+        185
+      ]
+    },
+    {
+      "node_id": 120,
+      "location": [
+        52,
+        1018
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        45,
+        97,
+        161
+      ]
+    },
+    {
+      "node_id": 121,
+      "location": [
+        71,
+        654
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        89,
+        104,
+        146
+      ]
+    },
+    {
+      "node_id": 122,
+      "location": [
+        95,
+        954
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        84,
+        140,
+        161
+      ]
+    },
+    {
+      "node_id": 123,
+      "location": [
+        111,
+        969
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        13,
+        17,
+        84
+      ]
+    },
+    {
+      "node_id": 124,
+      "location": [
+        115,
+        1018
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        13,
+        59,
+        127
+      ]
+    },
+    {
+      "node_id": 125,
+      "location": [
+        125,
+        12
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        40,
+        55,
+        137
+      ]
+    },
+    {
+      "node_id": 126,
+      "location": [
+        151,
+        961
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        17,
+        166,
+        183
+      ]
+    },
+    {
+      "node_id": 127,
+      "location": [
+        155,
+        651
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        89,
+        90,
+        91
+      ]
+    },
+    {
+      "node_id": 128,
+      "location": [
+        157,
+        68
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        40,
+        56,
+        58
+      ]
+    },
+    {
+      "node_id": 129,
+      "location": [
+        160,
+        83
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        36,
+        58,
+        69
+      ]
+    },
+    {
+      "node_id": 130,
+      "location": [
+        169,
+        651
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        57,
+        91,
+        147
+      ]
+    },
+    {
+      "node_id": 131,
+      "location": [
+        169,
+        663
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        90,
+        98,
+        147
+      ]
+    },
+    {
+      "node_id": 132,
+      "location": [
+        170,
+        666
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        2,
+        41,
+        98
+      ]
+    },
+    {
+      "node_id": 133,
+      "location": [
+        185,
+        653
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        41,
+        57,
+        78
+      ]
+    },
+    {
+      "node_id": 134,
+      "location": [
+        204,
+        479
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        163,
+        168,
+        185
+      ]
+    },
+    {
+      "node_id": 135,
+      "location": [
+        209,
+        11
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        56,
+        66,
+        143
+      ]
+    },
+    {
+      "node_id": 136,
+      "location": [
+        212,
+        773
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        34,
+        81,
+        165
+      ]
+    },
+    {
+      "node_id": 137,
+      "location": [
+        220,
+        806
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        120,
+        165,
+        183
+      ]
+    },
+    {
+      "node_id": 138,
+      "location": [
+        246,
+        8
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        71,
+        112,
+        143
+      ]
+    },
+    {
+      "node_id": 139,
+      "location": [
+        252,
+        720
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        34,
+        78,
+        169
+      ]
+    },
+    {
+      "node_id": 140,
+      "location": [
+        265,
+        334
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        15,
+        67,
+        163
+      ]
+    },
+    {
+      "node_id": 141,
+      "location": [
+        289,
+        837
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        120,
+        121,
+        122
+      ]
+    },
+    {
+      "node_id": 142,
+      "location": [
+        295,
+        844
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        122,
+        149,
+        166
+      ]
+    },
+    {
+      "node_id": 143,
+      "location": [
+        306,
+        314
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        4,
+        24,
+        67
+      ]
+    },
+    {
+      "node_id": 144,
+      "location": [
+        320,
+        643
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        35,
+        70,
+        168
+      ]
+    },
+    {
+      "node_id": 149,
+      "location": [
+        350,
+        204
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        25,
+        125,
+        159
+      ]
+    },
+    {
+      "node_id": 150,
+      "location": [
+        408,
+        313
+      ],
+      "degree": 4,
+      "kind": "X",
+      "segment_ids": [
+        14,
+        52,
+        95,
+        188
+      ]
+    },
+    {
+      "node_id": 151,
+      "location": [
+        424,
+        191
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        44,
+        52,
+        182
+      ]
+    },
+    {
+      "node_id": 152,
+      "location": [
+        486,
+        479
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        72,
+        103,
+        174
+      ]
+    },
+    {
+      "node_id": 153,
+      "location": [
+        489,
+        64
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        33,
+        93,
+        96
+      ]
+    },
+    {
+      "node_id": 154,
+      "location": [
+        521,
+        208
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        49,
+        86,
+        96
+      ]
+    },
+    {
+      "node_id": 155,
+      "location": [
+        531,
+        431
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        72,
+        87,
+        171
+      ]
+    },
+    {
+      "node_id": 156,
+      "location": [
+        548,
+        973
+      ],
+      "degree": 4,
+      "kind": "X",
+      "segment_ids": [
+        35,
+        64,
+        155,
+        162
+      ]
+    },
+    {
+      "node_id": 157,
+      "location": [
+        550,
+        1006
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        119,
+        126,
+        162
+      ]
+    },
+    {
+      "node_id": 158,
+      "location": [
+        554,
+        456
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        87,
+        130,
+        164
+      ]
+    },
+    {
+      "node_id": 159,
+      "location": [
+        560,
+        11
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        33,
+        53,
+        135
+      ]
+    },
+    {
+      "node_id": 160,
+      "location": [
+        560,
+        427
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        164,
+        171,
+        172
+      ]
+    },
+    {
+      "node_id": 161,
+      "location": [
+        568,
+        964
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        10,
+        26,
+        155
+      ]
+    },
+    {
+      "node_id": 162,
+      "location": [
+        583,
+        419
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        86,
+        133,
+        172
+      ]
+    },
+    {
+      "node_id": 163,
+      "location": [
+        594,
+        987
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        26,
+        64,
+        175
+      ]
+    },
+    {
+      "node_id": 165,
+      "location": [
+        609,
+        919
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        10,
+        27,
+        180
+      ]
+    },
+    {
+      "node_id": 166,
+      "location": [
+        613,
+        659
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        103,
+        115,
+        150
+      ]
+    },
+    {
+      "node_id": 167,
+      "location": [
+        619,
+        911
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        18,
+        27,
+        85
+      ]
+    },
+    {
+      "node_id": 168,
+      "location": [
+        623,
+        121
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        39,
+        61,
+        105
+      ]
+    },
+    {
+      "node_id": 169,
+      "location": [
+        643,
+        123
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        39,
+        50,
+        144
+      ]
+    },
+    {
+      "node_id": 170,
+      "location": [
+        663,
+        621
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        115,
+        136,
+        167
+      ]
+    },
+    {
+      "node_id": 171,
+      "location": [
+        673,
+        108
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        28,
+        144,
+        153
+      ]
+    },
+    {
+      "node_id": 172,
+      "location": [
+        675,
+        4
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        94,
+        113,
+        114
+      ]
+    },
+    {
+      "node_id": 174,
+      "location": [
+        699,
+        569
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        133,
+        136,
+        157
+      ]
+    },
+    {
+      "node_id": 175,
+      "location": [
+        780,
+        772
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "node_id": 176,
+      "location": [
+        782,
+        515
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        75,
+        117,
+        157
+      ]
+    },
+    {
+      "node_id": 177,
+      "location": [
+        787,
+        54
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        9,
+        129,
+        153
+      ]
+    },
+    {
+      "node_id": 178,
+      "location": [
+        814,
+        550
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        75,
+        131,
+        148
+      ]
+    },
+    {
+      "node_id": 179,
+      "location": [
+        814,
+        555
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        99,
+        123,
+        131
+      ]
+    },
+    {
+      "node_id": 180,
+      "location": [
+        823,
+        717
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        19,
+        106,
+        176
+      ]
+    },
+    {
+      "node_id": 181,
+      "location": [
+        824,
+        557
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        5,
+        99,
+        154
+      ]
+    },
+    {
+      "node_id": 182,
+      "location": [
+        831,
+        536
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        5,
+        118,
+        148
+      ]
+    },
+    {
+      "node_id": 185,
+      "location": [
+        877,
+        875
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        1,
+        134,
+        170
+      ]
+    },
+    {
+      "node_id": 188,
+      "location": [
+        887,
+        911
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        116,
+        134,
+        142
+      ]
+    },
+    {
+      "node_id": 189,
+      "location": [
+        891,
+        473
+      ],
+      "degree": 4,
+      "kind": "X",
+      "segment_ids": [
+        30,
+        43,
+        118,
+        173
+      ]
+    },
+    {
+      "node_id": 190,
+      "location": [
+        898,
+        874
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        1,
+        79,
+        187
+      ]
+    },
+    {
+      "node_id": 191,
+      "location": [
+        910,
+        457
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "node_id": 192,
+      "location": [
+        917,
+        885
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        88,
+        142,
+        187
+      ]
+    },
+    {
+      "node_id": 193,
+      "location": [
+        924,
+        25
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        109,
+        156,
+        160
+      ]
+    },
+    {
+      "node_id": 194,
+      "location": [
+        931,
+        629
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        51,
+        107,
+        152
+      ]
+    },
+    {
+      "node_id": 195,
+      "location": [
+        932,
+        860
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        21,
+        79,
+        88
+      ]
+    },
+    {
+      "node_id": 196,
+      "location": [
+        933,
+        857
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        21,
+        82,
+        100
+      ]
+    },
+    {
+      "node_id": 197,
+      "location": [
+        938,
+        421
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        31,
+        46,
+        138
+      ]
+    },
+    {
+      "node_id": 198,
+      "location": [
+        1002,
+        271
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        6,
+        68,
+        109
+      ]
+    },
+    {
+      "node_id": 199,
+      "location": [
+        1006,
+        540
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        51,
+        54,
+        102
+      ]
+    },
+    {
+      "node_id": 200,
+      "location": [
+        1010,
+        271
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        6,
+        22,
+        37
+      ]
+    },
+    {
+      "node_id": 201,
+      "location": [
+        1014,
+        782
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        73,
+        107,
+        111
+      ]
+    },
+    {
+      "node_id": 202,
+      "location": [
+        1014,
+        802
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        12,
+        73,
+        82
+      ]
+    },
+    {
+      "node_id": 203,
+      "location": [
+        1017,
+        470
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        0,
+        54,
+        77
+      ]
+    },
+    {
+      "node_id": 204,
+      "location": [
+        1018,
+        353
+      ],
+      "degree": 3,
+      "kind": "T",
+      "segment_ids": [
+        7,
+        46,
+        76
+      ]
+    }
+  ],
+  "continuity_links": [
+    {
+      "segment_a": 110,
+      "segment_b": 179,
+      "shared_node": 119,
+      "angle_diff_deg": 25.79
+    },
+    {
+      "segment_a": 17,
+      "segment_b": 166,
+      "shared_node": 126,
+      "angle_diff_deg": 20.79
+    },
+    {
+      "segment_a": 89,
+      "segment_b": 91,
+      "shared_node": 127,
+      "angle_diff_deg": 1.68
+    },
+    {
+      "segment_a": 40,
+      "segment_b": 58,
+      "shared_node": 128,
+      "angle_diff_deg": 12.41
+    },
+    {
+      "segment_a": 36,
+      "segment_b": 58,
+      "shared_node": 129,
+      "angle_diff_deg": 6.17
+    },
+    {
+      "segment_a": 57,
+      "segment_b": 91,
+      "shared_node": 130,
+      "angle_diff_deg": 8.04
+    },
+    {
+      "segment_a": 90,
+      "segment_b": 98,
+      "shared_node": 131,
+      "angle_diff_deg": 17.39
+    },
+    {
+      "segment_a": 98,
+      "segment_b": 147,
+      "shared_node": 131,
+      "angle_diff_deg": 28.15
+    },
+    {
+      "segment_a": 2,
+      "segment_b": 41,
+      "shared_node": 132,
+      "angle_diff_deg": 17.95
+    },
+    {
+      "segment_a": 168,
+      "segment_b": 185,
+      "shared_node": 134,
+      "angle_diff_deg": 1.76
+    },
+    {
+      "segment_a": 112,
+      "segment_b": 143,
+      "shared_node": 138,
+      "angle_diff_deg": 21.95
+    },
+    {
+      "segment_a": 120,
+      "segment_b": 122,
+      "shared_node": 141,
+      "angle_diff_deg": 17.22
+    },
+    {
+      "segment_a": 122,
+      "segment_b": 149,
+      "shared_node": 142,
+      "angle_diff_deg": 8.25
+    },
+    {
+      "segment_a": 4,
+      "segment_b": 67,
+      "shared_node": 143,
+      "angle_diff_deg": 7.59
+    },
+    {
+      "segment_a": 35,
+      "segment_b": 70,
+      "shared_node": 144,
+      "angle_diff_deg": 21.92
+    },
+    {
+      "segment_a": 35,
+      "segment_b": 168,
+      "shared_node": 144,
+      "angle_diff_deg": 1.9
+    },
+    {
+      "segment_a": 70,
+      "segment_b": 168,
+      "shared_node": 144,
+      "angle_diff_deg": 23.82
+    },
+    {
+      "segment_a": 151,
+      "segment_b": 178,
+      "shared_node": 146,
+      "angle_diff_deg": 15.38
+    },
+    {
+      "segment_a": 125,
+      "segment_b": 178,
+      "shared_node": 148,
+      "angle_diff_deg": 3.94
+    },
+    {
+      "segment_a": 14,
+      "segment_b": 52,
+      "shared_node": 150,
+      "angle_diff_deg": 4.75
+    },
+    {
+      "segment_a": 44,
+      "segment_b": 182,
+      "shared_node": 151,
+      "angle_diff_deg": 9.24
+    },
+    {
+      "segment_a": 72,
+      "segment_b": 174,
+      "shared_node": 152,
+      "angle_diff_deg": 25.54
+    },
+    {
+      "segment_a": 33,
+      "segment_b": 93,
+      "shared_node": 153,
+      "angle_diff_deg": 13.84
+    },
+    {
+      "segment_a": 86,
+      "segment_b": 96,
+      "shared_node": 154,
+      "angle_diff_deg": 2.42
+    },
+    {
+      "segment_a": 35,
+      "segment_b": 162,
+      "shared_node": 156,
+      "angle_diff_deg": 25.9
+    },
+    {
+      "segment_a": 87,
+      "segment_b": 130,
+      "shared_node": 158,
+      "angle_diff_deg": 20.01
+    },
+    {
+      "segment_a": 33,
+      "segment_b": 53,
+      "shared_node": 159,
+      "angle_diff_deg": 24.45
+    },
+    {
+      "segment_a": 171,
+      "segment_b": 172,
+      "shared_node": 160,
+      "angle_diff_deg": 9.43
+    },
+    {
+      "segment_a": 10,
+      "segment_b": 155,
+      "shared_node": 161,
+      "angle_diff_deg": 20.59
+    },
+    {
+      "segment_a": 86,
+      "segment_b": 133,
+      "shared_node": 162,
+      "angle_diff_deg": 17.96
+    },
+    {
+      "segment_a": 26,
+      "segment_b": 64,
+      "shared_node": 163,
+      "angle_diff_deg": 12.8
+    },
+    {
+      "segment_a": 85,
+      "segment_b": 180,
+      "shared_node": 164,
+      "angle_diff_deg": 19.2
+    },
+    {
+      "segment_a": 10,
+      "segment_b": 27,
+      "shared_node": 165,
+      "angle_diff_deg": 6.46
+    },
+    {
+      "segment_a": 103,
+      "segment_b": 150,
+      "shared_node": 166,
+      "angle_diff_deg": 25.26
+    },
+    {
+      "segment_a": 18,
+      "segment_b": 27,
+      "shared_node": 167,
+      "angle_diff_deg": 4.13
+    },
+    {
+      "segment_a": 115,
+      "segment_b": 136,
+      "shared_node": 170,
+      "angle_diff_deg": 16.32
+    },
+    {
+      "segment_a": 144,
+      "segment_b": 153,
+      "shared_node": 171,
+      "angle_diff_deg": 3.15
+    },
+    {
+      "segment_a": 136,
+      "segment_b": 157,
+      "shared_node": 174,
+      "angle_diff_deg": 16.69
+    },
+    {
+      "segment_a": 18,
+      "segment_b": 19,
+      "shared_node": 175,
+      "angle_diff_deg": 8.66
+    },
+    {
+      "segment_a": 9,
+      "segment_b": 153,
+      "shared_node": 177,
+      "angle_diff_deg": 29.58
+    },
+    {
+      "segment_a": 19,
+      "segment_b": 106,
+      "shared_node": 180,
+      "angle_diff_deg": 29.57
+    },
+    {
+      "segment_a": 5,
+      "segment_b": 118,
+      "shared_node": 182,
+      "angle_diff_deg": 21.26
+    },
+    {
+      "segment_a": 5,
+      "segment_b": 148,
+      "shared_node": 182,
+      "angle_diff_deg": 22.85
+    },
+    {
+      "segment_a": 118,
+      "segment_b": 148,
+      "shared_node": 182,
+      "angle_diff_deg": 1.59
+    },
+    {
+      "segment_a": 106,
+      "segment_b": 186,
+      "shared_node": 183,
+      "angle_diff_deg": 26.63
+    },
+    {
+      "segment_a": 134,
+      "segment_b": 170,
+      "shared_node": 185,
+      "angle_diff_deg": 4.71
+    },
+    {
+      "segment_a": 152,
+      "segment_b": 186,
+      "shared_node": 186,
+      "angle_diff_deg": 5.85
+    },
+    {
+      "segment_a": 116,
+      "segment_b": 142,
+      "shared_node": 188,
+      "angle_diff_deg": 7.85
+    },
+    {
+      "segment_a": 30,
+      "segment_b": 118,
+      "shared_node": 189,
+      "angle_diff_deg": 4.82
+    },
+    {
+      "segment_a": 43,
+      "segment_b": 173,
+      "shared_node": 189,
+      "angle_diff_deg": 8.61
+    },
+    {
+      "segment_a": 1,
+      "segment_b": 79,
+      "shared_node": 190,
+      "angle_diff_deg": 15.22
+    },
+    {
+      "segment_a": 1,
+      "segment_b": 187,
+      "shared_node": 190,
+      "angle_diff_deg": 27.91
+    },
+    {
+      "segment_a": 30,
+      "segment_b": 31,
+      "shared_node": 191,
+      "angle_diff_deg": 14.42
+    },
+    {
+      "segment_a": 88,
+      "segment_b": 142,
+      "shared_node": 192,
+      "angle_diff_deg": 19.76
+    },
+    {
+      "segment_a": 51,
+      "segment_b": 152,
+      "shared_node": 194,
+      "angle_diff_deg": 9.23
+    },
+    {
+      "segment_a": 21,
+      "segment_b": 88,
+      "shared_node": 195,
+      "angle_diff_deg": 0.27
+    },
+    {
+      "segment_a": 21,
+      "segment_b": 82,
+      "shared_node": 196,
+      "angle_diff_deg": 23.84
+    },
+    {
+      "segment_a": 31,
+      "segment_b": 46,
+      "shared_node": 197,
+      "angle_diff_deg": 15.6
+    },
+    {
+      "segment_a": 51,
+      "segment_b": 54,
+      "shared_node": 199,
+      "angle_diff_deg": 28.41
+    },
+    {
+      "segment_a": 73,
+      "segment_b": 107,
+      "shared_node": 201,
+      "angle_diff_deg": 26.68
+    },
+    {
+      "segment_a": 12,
+      "segment_b": 73,
+      "shared_node": 202,
+      "angle_diff_deg": 26.16
+    },
+    {
+      "segment_a": 54,
+      "segment_b": 77,
+      "shared_node": 203,
+      "angle_diff_deg": 17.05
+    }
+  ],
+  "connections": [],
+  "skeleton_edges": 187,
+  "duplicate_edges_removed": 2,
+  "tiny_edges_removed": 0,
+  "self_loop_edges_removed": 0,
+  "bridge_edges": 0,
+  "rejected_candidates": 2,
+  "endpoint_count": 118,
+  "isolated_node_count": 0,
+  "disconnected_segment_count": 23,
+  "suspicious_segments": [
+    8,
+    11,
+    16,
+    29,
+    42,
+    48,
+    60,
+    62,
+    63,
+    65,
+    74,
+    83,
+    92,
+    101,
+    124,
+    128,
+    139,
+    145,
+    158,
+    178,
+    181,
+    184,
+    186
+  ],
+  "node_snap_radius_px": 8.0,
+  "bridge_max_gap_px": 18.0,
+  "signal_stats": {},
+  "connectivity_validation": {
+    "total_nodes": 206,
+    "total_edges": 187,
+    "intersections": 77,
+    "endpoints": 118,
+    "connected_components": 30,
+    "isolated_nodes": 0,
+    "very_short_edges": [
+      {
+        "source": 31,
+        "target": 139,
+        "length_pixels": 9.0,
+        "edge_kind": "geometry_segment",
+        "segment_id": 169
+      },
+      {
+        "source": 38,
+        "target": 142,
+        "length_pixels": 10.071,
+        "edge_kind": "geometry_segment",
+        "segment_id": 149
+      },
+      {
+        "source": 76,
+        "target": 173,
+        "length_pixels": 11.657,
+        "edge_kind": "geometry_segment",
+        "segment_id": 80
+      },
+      {
+        "source": 117,
+        "target": 118,
+        "length_pixels": 6.0,
+        "edge_kind": "geometry_segment",
+        "segment_id": 177
+      },
+      {
+        "source": 130,
+        "target": 131,
+        "length_pixels": 10.0,
+        "edge_kind": "geometry_segment",
+        "segment_id": 147
+      },
+      {
+        "source": 131,
+        "target": 132,
+        "length_pixels": 2.414,
+        "edge_kind": "geometry_segment",
+        "segment_id": 98
+      },
+      {
+        "source": 141,
+        "target": 142,
+        "length_pixels": 9.485,
+        "edge_kind": "geometry_segment",
+        "segment_id": 122
+      },
+      {
+        "source": 178,
+        "target": 179,
+        "length_pixels": 4.0,
+        "edge_kind": "geometry_segment",
+        "segment_id": 131
+      },
+      {
+        "source": 179,
+        "target": 181,
+        "length_pixels": 9.828,
+        "edge_kind": "geometry_segment",
+        "segment_id": 99
+      },
+      {
+        "source": 195,
+        "target": 196,
+        "length_pixels": 2.414,
+        "edge_kind": "geometry_segment",
+        "segment_id": 21
+      },
+      {
+        "source": 198,
+        "target": 200,
+        "length_pixels": 6.0,
+        "edge_kind": "geometry_segment",
+        "segment_id": 6
+      }
+    ],
+    "very_short_edge_count": 11,
+    "suspicious_connections": [],
+    "suspicious_connection_count": 2,
+    "rejected_connection_count": 2,
+    "suspicious_disconnected_components": [],
+    "separate_components_preserved": true
+  },
+  "graph_cleanup": {
+    "isolated_nodes_removed": 0,
+    "self_loop_edges_removed": 0,
+    "accidental_junctions_flagged": [
+      119,
+      145,
+      146,
+      147,
+      148,
+      164,
+      173,
+      183,
+      184,
+      186,
+      187,
+      205
+    ],
+    "duplicate_edges_removed": 2,
+    "tiny_edges_removed": 0,
+    "real_components_preserved": true
+  }
+}

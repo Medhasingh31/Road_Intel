@@ -1,0 +1,3339 @@
+{
+    "network_score": 0.5234,
+    "segment_count": 189,
+    "high_confidence": 7,
+    "low_confidence": 14,
+    "flag_count": 115,
+    "flags": [
+        {
+            "severity": "info",
+            "kind": "LOW_MASK_COVERAGE",
+            "message": "Segment 52 has low mask coverage (0.14). Segment may not be fully supported by the repaired mask.",
+            "segment_id": 52,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "LOW_CONFIDENCE_SEGMENT",
+            "message": "Segment 70 has very low confidence (0.28). Possible noise or occlusion artefact.",
+            "segment_id": 70,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "LOW_MASK_COVERAGE",
+            "message": "Segment 70 has low mask coverage (0.27). Segment may not be fully supported by the repaired mask.",
+            "segment_id": 70,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "LOW_MASK_COVERAGE",
+            "message": "Segment 107 has low mask coverage (0.38). Segment may not be fully supported by the repaired mask.",
+            "segment_id": 107,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "LOW_MASK_COVERAGE",
+            "message": "Segment 123 has low mask coverage (0.40). Segment may not be fully supported by the repaired mask.",
+            "segment_id": 123,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "LOW_MASK_COVERAGE",
+            "message": "Segment 163 has low mask coverage (0.27). Segment may not be fully supported by the repaired mask.",
+            "segment_id": 163,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "LOW_MASK_COVERAGE",
+            "message": "Segment 175 has low mask coverage (0.14). Segment may not be fully supported by the repaired mask.",
+            "segment_id": 175,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 8 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 8,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 11 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 11,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 16 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 16,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 29 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 29,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 42 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 42,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 48 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 48,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 60 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 60,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 62 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 62,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 63 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 63,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 65 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 65,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 74 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 74,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 83 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 83,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 92 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 92,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 101 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 101,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 124 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 124,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 128 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 128,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 139 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 139,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 145 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 145,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 158 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 158,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 178 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 178,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 181 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 181,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 184 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 184,
+            "node_id": null
+        },
+        {
+            "severity": "warning",
+            "kind": "DISCONNECTED_SEGMENT",
+            "message": "Segment 186 has no connections to the road network. Isolated fragment \u2014 may be noise or occluded road.",
+            "segment_id": 186,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "NEAR_MISS_CONNECTION",
+            "message": "Segments 65\u219481 scored 0.542 (gap=17.2px) \u2014 just below connection threshold. Consider lowering TopologyConfig.connection_threshold.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #11 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #12 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #13 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #14 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #15 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #16 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #17 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #18 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #19 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #20 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #21 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #22 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #23 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #24 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #25 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #26 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #27 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #28 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "ISOLATED_COMPONENT",
+            "message": "Connected component #29 has only 2 node(s). May be an isolated road fragment.",
+            "segment_id": null,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 2 has high curvature (0.5498 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 2,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 3 has high curvature (0.5498 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 3,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 4 has high curvature (0.4320 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 4,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 7 has high curvature (0.5890 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 7,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 12 has high curvature (0.4418 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 12,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 15 has high curvature (0.5236 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 15,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 21 has high curvature (0.7854 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 21,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 23 has high curvature (0.4814 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 23,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 27 has high curvature (0.5498 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 27,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 33 has high curvature (0.4960 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 33,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 35 has high curvature (0.4521 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 35,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 36 has high curvature (0.4098 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 36,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 40 has high curvature (0.4134 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 40,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 41 has high curvature (0.5082 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 41,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 45 has high curvature (0.5236 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 45,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 46 has high curvature (0.4110 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 46,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 55 has high curvature (0.6229 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 55,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 59 has high curvature (0.5890 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 59,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 60 has high curvature (0.4945 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 60,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 62 has high curvature (0.5687 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 62,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 67 has high curvature (0.4340 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 67,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 74 has high curvature (0.6676 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 74,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 76 has high curvature (0.5236 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 76,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 77 has high curvature (0.4712 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 77,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 80 has high curvature (0.5236 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 80,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 81 has high curvature (0.4628 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 81,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 83 has high curvature (0.4998 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 83,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 88 has high curvature (0.4654 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 88,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 93 has high curvature (0.4342 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 93,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 94 has high curvature (0.5498 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 94,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 95 has high curvature (0.4123 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 95,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 97 has high curvature (0.5437 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 97,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 98 has high curvature (0.7854 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 98,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 101 has high curvature (0.6147 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 101,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 105 has high curvature (0.5275 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 105,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 106 has high curvature (0.4340 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 106,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 107 has high curvature (0.5766 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 107,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 110 has high curvature (0.4114 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 110,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 112 has high curvature (0.4229 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 112,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 113 has high curvature (0.4998 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 113,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 123 has high curvature (0.4379 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 123,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 125 has high curvature (0.5049 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 125,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 127 has high curvature (0.5236 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 127,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 128 has high curvature (0.4712 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 128,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 129 has high curvature (0.5498 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 129,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 130 has high curvature (0.5984 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 130,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 132 has high curvature (0.5498 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 132,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 133 has high curvature (0.4878 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 133,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 135 has high curvature (0.4158 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 135,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 137 has high curvature (0.4320 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 137,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 142 has high curvature (0.4033 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 142,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 149 has high curvature (0.5610 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 149,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 151 has high curvature (0.5760 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 151,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 156 has high curvature (0.5544 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 156,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 160 has high curvature (0.7140 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 160,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 163 has high curvature (0.5146 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 163,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 165 has high curvature (0.4974 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 165,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 168 has high curvature (0.4508 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 168,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 172 has high curvature (0.5498 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 172,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 174 has high curvature (0.5355 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 174,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 175 has high curvature (0.6619 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 175,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 181 has high curvature (0.4833 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 181,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 182 has high curvature (0.5172 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 182,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 187 has high curvature (0.5236 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 187,
+            "node_id": null
+        },
+        {
+            "severity": "info",
+            "kind": "HIGH_CURVATURE",
+            "message": "Segment 188 has high curvature (0.5760 rad/px). May indicate noise or a sharp turn.",
+            "segment_id": 188,
+            "node_id": null
+        }
+    ],
+    "segments": {
+        "0": {
+            "segment_id": 0,
+            "overall": 0.4613,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0359,
+                "straightness": 0.3619,
+                "connectivity": 0.0,
+                "length_score": 0.9987
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "1": {
+            "segment_id": 1,
+            "overall": 0.5662,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2781,
+                "straightness": 0.8255,
+                "connectivity": 0.0,
+                "length_score": 0.8679
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "2": {
+            "segment_id": 2,
+            "overall": 0.4283,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.163,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.9574
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "3": {
+            "segment_id": 3,
+            "overall": 0.4202,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2863,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.6298
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "4": {
+            "segment_id": 4,
+            "overall": 0.4334,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0649,
+                "straightness": 0.1361,
+                "connectivity": 0.0,
+                "length_score": 0.9998
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "5": {
+            "segment_id": 5,
+            "overall": 0.6605,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.3215,
+                "straightness": 0.504,
+                "connectivity": 0.5,
+                "length_score": 0.9559
+            },
+            "notes": []
+        },
+        "6": {
+            "segment_id": 6,
+            "overall": 0.5003,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0964,
+                "straightness": 1.0,
+                "connectivity": 0.0,
+                "length_score": 0.31
+            },
+            "notes": [
+                "isolated segment",
+                "very short fragment"
+            ]
+        },
+        "7": {
+            "segment_id": 7,
+            "overall": 0.527,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.143,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 0.7338
+            },
+            "notes": []
+        },
+        "8": {
+            "segment_id": 8,
+            "overall": 0.5075,
+            "dimensions": {
+                "mask_coverage": 0.9375,
+                "color_contrast": 0.278,
+                "straightness": 0.4764,
+                "connectivity": 0.0,
+                "length_score": 0.9923
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "9": {
+            "segment_id": 9,
+            "overall": 0.5393,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.3178,
+                "straightness": 0.6634,
+                "connectivity": 0.0,
+                "length_score": 0.7624
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "10": {
+            "segment_id": 10,
+            "overall": 0.4863,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1328,
+                "straightness": 0.3984,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "11": {
+            "segment_id": 11,
+            "overall": 0.4639,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1878,
+                "straightness": 0.2146,
+                "connectivity": 0.0,
+                "length_score": 0.9416
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "12": {
+            "segment_id": 12,
+            "overall": 0.5642,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1608,
+                "straightness": 0.1164,
+                "connectivity": 0.5,
+                "length_score": 0.8953
+            },
+            "notes": []
+        },
+        "13": {
+            "segment_id": 13,
+            "overall": 0.4878,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0987,
+                "straightness": 0.4536,
+                "connectivity": 0.0,
+                "length_score": 0.9997
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "14": {
+            "segment_id": 14,
+            "overall": 0.5267,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2477,
+                "straightness": 0.7382,
+                "connectivity": 0.0,
+                "length_score": 0.6644
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "15": {
+            "segment_id": 15,
+            "overall": 0.3906,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1325,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.641
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "16": {
+            "segment_id": 16,
+            "overall": 0.4124,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0675,
+                "straightness": 0.2146,
+                "connectivity": 0.0,
+                "length_score": 0.6675
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "17": {
+            "segment_id": 17,
+            "overall": 0.6056,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0879,
+                "straightness": 0.4213,
+                "connectivity": 0.5,
+                "length_score": 0.9984
+            },
+            "notes": []
+        },
+        "18": {
+            "segment_id": 18,
+            "overall": 0.6241,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1759,
+                "straightness": 0.4262,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "19": {
+            "segment_id": 19,
+            "overall": 0.7156,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1774,
+                "straightness": 0.2008,
+                "connectivity": 1.0,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "20": {
+            "segment_id": 20,
+            "overall": 0.6354,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1501,
+                "straightness": 0.5419,
+                "connectivity": 0.5,
+                "length_score": 0.9906
+            },
+            "notes": []
+        },
+        "21": {
+            "segment_id": 21,
+            "overall": 0.4591,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0804,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 0.1799
+            },
+            "notes": [
+                "very short fragment"
+            ]
+        },
+        "22": {
+            "segment_id": 22,
+            "overall": 0.5548,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.4717,
+                "straightness": 0.4456,
+                "connectivity": 0.0,
+                "length_score": 0.9357
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "23": {
+            "segment_id": 23,
+            "overall": 0.4731,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.34,
+                "straightness": 0.0373,
+                "connectivity": 0.0,
+                "length_score": 0.9955
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "24": {
+            "segment_id": 24,
+            "overall": 0.5326,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1987,
+                "straightness": 0.6192,
+                "connectivity": 0.0,
+                "length_score": 0.9993
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "25": {
+            "segment_id": 25,
+            "overall": 0.5327,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2183,
+                "straightness": 0.6304,
+                "connectivity": 0.0,
+                "length_score": 0.9449
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "26": {
+            "segment_id": 26,
+            "overall": 0.5407,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.3193,
+                "straightness": 0.5167,
+                "connectivity": 0.0,
+                "length_score": 0.9937
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "27": {
+            "segment_id": 27,
+            "overall": 0.3838,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0947,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.6489
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "28": {
+            "segment_id": 28,
+            "overall": 0.664,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.181,
+                "straightness": 0.7144,
+                "connectivity": 0.5,
+                "length_score": 0.9568
+            },
+            "notes": []
+        },
+        "29": {
+            "segment_id": 29,
+            "overall": 0.5051,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2229,
+                "straightness": 0.4034,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "30": {
+            "segment_id": 30,
+            "overall": 0.6071,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1768,
+                "straightness": 0.3386,
+                "connectivity": 0.5,
+                "length_score": 0.9593
+            },
+            "notes": []
+        },
+        "31": {
+            "segment_id": 31,
+            "overall": 0.6709,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2743,
+                "straightness": 0.6073,
+                "connectivity": 0.5,
+                "length_score": 0.9999
+            },
+            "notes": []
+        },
+        "32": {
+            "segment_id": 32,
+            "overall": 0.6146,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.224,
+                "straightness": 0.2988,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "33": {
+            "segment_id": 33,
+            "overall": 0.5583,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1603,
+                "straightness": 0.0079,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "34": {
+            "segment_id": 34,
+            "overall": 0.4829,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2085,
+                "straightness": 0.275,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "35": {
+            "segment_id": 35,
+            "overall": 0.4504,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1803,
+                "straightness": 0.0959,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "36": {
+            "segment_id": 36,
+            "overall": 0.472,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2248,
+                "straightness": 0.1805,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "37": {
+            "segment_id": 37,
+            "overall": 0.515,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2809,
+                "straightness": 0.4213,
+                "connectivity": 0.0,
+                "length_score": 0.9559
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "38": {
+            "segment_id": 38,
+            "overall": 0.4568,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0839,
+                "straightness": 0.2931,
+                "connectivity": 0.0,
+                "length_score": 0.9606
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "39": {
+            "segment_id": 39,
+            "overall": 0.5171,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1166,
+                "straightness": 0.7228,
+                "connectivity": 0.0,
+                "length_score": 0.8539
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "40": {
+            "segment_id": 40,
+            "overall": 0.4597,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1684,
+                "straightness": 0.1733,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "41": {
+            "segment_id": 41,
+            "overall": 0.5428,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1325,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 0.9126
+            },
+            "notes": []
+        },
+        "42": {
+            "segment_id": 42,
+            "overall": 0.465,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1071,
+                "straightness": 0.439,
+                "connectivity": 0.0,
+                "length_score": 0.777
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "43": {
+            "segment_id": 43,
+            "overall": 0.5305,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1883,
+                "straightness": 0.623,
+                "connectivity": 0.0,
+                "length_score": 0.994
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "44": {
+            "segment_id": 44,
+            "overall": 0.5368,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2813,
+                "straightness": 0.5512,
+                "connectivity": 0.0,
+                "length_score": 0.9783
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "45": {
+            "segment_id": 45,
+            "overall": 0.5245,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1307,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 0.7338
+            },
+            "notes": []
+        },
+        "46": {
+            "segment_id": 46,
+            "overall": 0.6111,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2968,
+                "straightness": 0.1781,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "47": {
+            "segment_id": 47,
+            "overall": 0.4896,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1733,
+                "straightness": 0.3717,
+                "connectivity": 0.0,
+                "length_score": 0.9923
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "48": {
+            "segment_id": 48,
+            "overall": 0.5278,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2517,
+                "straightness": 0.5167,
+                "connectivity": 0.0,
+                "length_score": 0.9993
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "49": {
+            "segment_id": 49,
+            "overall": 0.6335,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.3406,
+                "straightness": 0.2931,
+                "connectivity": 0.5,
+                "length_score": 0.9636
+            },
+            "notes": []
+        },
+        "50": {
+            "segment_id": 50,
+            "overall": 0.5652,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1196,
+                "straightness": 0.9493,
+                "connectivity": 0.0,
+                "length_score": 0.9888
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "51": {
+            "segment_id": 51,
+            "overall": 0.4853,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1621,
+                "straightness": 0.3522,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "52": {
+            "segment_id": 52,
+            "overall": 0.3465,
+            "dimensions": {
+                "mask_coverage": 0.1393,
+                "color_contrast": 0.4205,
+                "straightness": 0.8037,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "low mask coverage",
+                "isolated segment"
+            ]
+        },
+        "53": {
+            "segment_id": 53,
+            "overall": 0.5089,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1752,
+                "straightness": 0.4925,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "54": {
+            "segment_id": 54,
+            "overall": 0.5083,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1609,
+                "straightness": 0.5077,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "55": {
+            "segment_id": 55,
+            "overall": 0.4361,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1839,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.9933
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "56": {
+            "segment_id": 56,
+            "overall": 0.7483,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2437,
+                "straightness": 0.3305,
+                "connectivity": 1.0,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "57": {
+            "segment_id": 57,
+            "overall": 0.5745,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1066,
+                "straightness": 0.3268,
+                "connectivity": 0.5,
+                "length_score": 0.7911
+            },
+            "notes": []
+        },
+        "58": {
+            "segment_id": 58,
+            "overall": 0.4144,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0611,
+                "straightness": 0.2146,
+                "connectivity": 0.0,
+                "length_score": 0.7003
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "59": {
+            "segment_id": 59,
+            "overall": 0.3831,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0488,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.7338
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "60": {
+            "segment_id": 60,
+            "overall": 0.4375,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1856,
+                "straightness": 0.011,
+                "connectivity": 0.0,
+                "length_score": 0.9872
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "61": {
+            "segment_id": 61,
+            "overall": 0.6125,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.3258,
+                "straightness": 1.0,
+                "connectivity": 0.0,
+                "length_score": 0.9734
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "62": {
+            "segment_id": 62,
+            "overall": 0.4194,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1001,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.9938
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "63": {
+            "segment_id": 63,
+            "overall": 0.4704,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1954,
+                "straightness": 0.2559,
+                "connectivity": 0.0,
+                "length_score": 0.9296
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "64": {
+            "segment_id": 64,
+            "overall": 0.6513,
+            "dimensions": {
+                "mask_coverage": 0.9787,
+                "color_contrast": 0.1755,
+                "straightness": 0.6509,
+                "connectivity": 0.5,
+                "length_score": 0.9999
+            },
+            "notes": []
+        },
+        "65": {
+            "segment_id": 65,
+            "overall": 0.4711,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0826,
+                "straightness": 0.3642,
+                "connectivity": 0.0,
+                "length_score": 0.9999
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "66": {
+            "segment_id": 66,
+            "overall": 0.5792,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1412,
+                "straightness": 0.2146,
+                "connectivity": 0.5,
+                "length_score": 0.9377
+            },
+            "notes": []
+        },
+        "67": {
+            "segment_id": 67,
+            "overall": 0.4312,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0576,
+                "straightness": 0.1319,
+                "connectivity": 0.0,
+                "length_score": 0.9994
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "68": {
+            "segment_id": 68,
+            "overall": 0.4701,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0882,
+                "straightness": 0.35,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "69": {
+            "segment_id": 69,
+            "overall": 0.4819,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1199,
+                "straightness": 0.3861,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "70": {
+            "segment_id": 70,
+            "overall": 0.2837,
+            "dimensions": {
+                "mask_coverage": 0.2747,
+                "color_contrast": 0.2768,
+                "straightness": 0.3064,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "low mask coverage",
+                "isolated segment"
+            ]
+        },
+        "71": {
+            "segment_id": 71,
+            "overall": 0.5909,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1421,
+                "straightness": 0.4764,
+                "connectivity": 0.5,
+                "length_score": 0.6599
+            },
+            "notes": []
+        },
+        "72": {
+            "segment_id": 72,
+            "overall": 0.505,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.3071,
+                "straightness": 0.2906,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "73": {
+            "segment_id": 73,
+            "overall": 0.6839,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1152,
+                "straightness": 1.0,
+                "connectivity": 0.5,
+                "length_score": 0.8581
+            },
+            "notes": []
+        },
+        "74": {
+            "segment_id": 74,
+            "overall": 0.4965,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.5073,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.9501
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "75": {
+            "segment_id": 75,
+            "overall": 0.6424,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1145,
+                "straightness": 0.6304,
+                "connectivity": 0.5,
+                "length_score": 0.9995
+            },
+            "notes": []
+        },
+        "76": {
+            "segment_id": 76,
+            "overall": 0.5316,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.166,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 0.7338
+            },
+            "notes": []
+        },
+        "77": {
+            "segment_id": 77,
+            "overall": 0.51,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0479,
+                "straightness": 0.0575,
+                "connectivity": 0.5,
+                "length_score": 0.6675
+            },
+            "notes": []
+        },
+        "78": {
+            "segment_id": 78,
+            "overall": 0.597,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1364,
+                "straightness": 0.2982,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "79": {
+            "segment_id": 79,
+            "overall": 0.5446,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2244,
+                "straightness": 0.6668,
+                "connectivity": 0.0,
+                "length_score": 0.997
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "80": {
+            "segment_id": 80,
+            "overall": 0.5535,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.3515,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 0.5821
+            },
+            "notes": []
+        },
+        "81": {
+            "segment_id": 81,
+            "overall": 0.4602,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2453,
+                "straightness": 0.0744,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "82": {
+            "segment_id": 82,
+            "overall": 0.4931,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1836,
+                "straightness": 0.3757,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "83": {
+            "segment_id": 83,
+            "overall": 0.3965,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1449,
+                "straightness": 0.0004,
+                "connectivity": 0.0,
+                "length_score": 0.6751
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "84": {
+            "segment_id": 84,
+            "overall": 0.6875,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1105,
+                "straightness": 1.0,
+                "connectivity": 0.5,
+                "length_score": 0.904
+            },
+            "notes": []
+        },
+        "85": {
+            "segment_id": 85,
+            "overall": 0.6649,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0881,
+                "straightness": 0.8347,
+                "connectivity": 0.5,
+                "length_score": 0.9704
+            },
+            "notes": []
+        },
+        "86": {
+            "segment_id": 86,
+            "overall": 0.4709,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1626,
+                "straightness": 0.2559,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "87": {
+            "segment_id": 87,
+            "overall": 0.4875,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1441,
+                "straightness": 0.3958,
+                "connectivity": 0.0,
+                "length_score": 0.9931
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "88": {
+            "segment_id": 88,
+            "overall": 0.5791,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.224,
+                "straightness": 0.0692,
+                "connectivity": 0.5,
+                "length_score": 0.9891
+            },
+            "notes": []
+        },
+        "89": {
+            "segment_id": 89,
+            "overall": 0.7804,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2143,
+                "straightness": 0.5836,
+                "connectivity": 1.0,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "90": {
+            "segment_id": 90,
+            "overall": 0.548,
+            "dimensions": {
+                "mask_coverage": 0.6842,
+                "color_contrast": 0.4441,
+                "straightness": 0.2608,
+                "connectivity": 0.5,
+                "length_score": 0.8984
+            },
+            "notes": []
+        },
+        "91": {
+            "segment_id": 91,
+            "overall": 0.6283,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1218,
+                "straightness": 0.7382,
+                "connectivity": 0.5,
+                "length_score": 0.6826
+            },
+            "notes": []
+        },
+        "92": {
+            "segment_id": 92,
+            "overall": 0.5387,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1602,
+                "straightness": 0.7382,
+                "connectivity": 0.0,
+                "length_score": 0.9595
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "93": {
+            "segment_id": 93,
+            "overall": 0.348,
+            "dimensions": {
+                "mask_coverage": 0.625,
+                "color_contrast": 0.2039,
+                "straightness": 0.1316,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "94": {
+            "segment_id": 94,
+            "overall": 0.4989,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0548,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 0.6298
+            },
+            "notes": []
+        },
+        "95": {
+            "segment_id": 95,
+            "overall": 0.5034,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.3861,
+                "straightness": 0.1753,
+                "connectivity": 0.0,
+                "length_score": 0.9992
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "96": {
+            "segment_id": 96,
+            "overall": 0.5109,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2559,
+                "straightness": 0.3984,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "97": {
+            "segment_id": 97,
+            "overall": 0.5167,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0729,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 0.771
+            },
+            "notes": []
+        },
+        "98": {
+            "segment_id": 98,
+            "overall": 0.4501,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0353,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 0.1799
+            },
+            "notes": [
+                "very short fragment"
+            ]
+        },
+        "99": {
+            "segment_id": 99,
+            "overall": 0.63,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1763,
+                "straightness": 0.8037,
+                "connectivity": 0.5,
+                "length_score": 0.4914
+            },
+            "notes": []
+        },
+        "100": {
+            "segment_id": 100,
+            "overall": 0.5746,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1667,
+                "straightness": 0.2146,
+                "connectivity": 0.5,
+                "length_score": 0.8406
+            },
+            "notes": []
+        },
+        "101": {
+            "segment_id": 101,
+            "overall": 0.4301,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1597,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.9813
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "102": {
+            "segment_id": 102,
+            "overall": 0.6188,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1482,
+                "straightness": 0.4345,
+                "connectivity": 0.5,
+                "length_score": 0.9901
+            },
+            "notes": []
+        },
+        "103": {
+            "segment_id": 103,
+            "overall": 0.5832,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0978,
+                "straightness": 0.2573,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "104": {
+            "segment_id": 104,
+            "overall": 0.4645,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.091,
+                "straightness": 0.3088,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "105": {
+            "segment_id": 105,
+            "overall": 0.4549,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2743,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "106": {
+            "segment_id": 106,
+            "overall": 0.5743,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.148,
+                "straightness": 0.1319,
+                "connectivity": 0.5,
+                "length_score": 0.9993
+            },
+            "notes": []
+        },
+        "107": {
+            "segment_id": 107,
+            "overall": 0.5397,
+            "dimensions": {
+                "mask_coverage": 0.3812,
+                "color_contrast": 0.3767,
+                "straightness": 0.0,
+                "connectivity": 1.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "low mask coverage"
+            ]
+        },
+        "108": {
+            "segment_id": 108,
+            "overall": 0.569,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1636,
+                "straightness": 0.2146,
+                "connectivity": 0.5,
+                "length_score": 0.7911
+            },
+            "notes": []
+        },
+        "109": {
+            "segment_id": 109,
+            "overall": 0.5605,
+            "dimensions": {
+                "mask_coverage": 0.7805,
+                "color_contrast": 0.2444,
+                "straightness": 0.3498,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "110": {
+            "segment_id": 110,
+            "overall": 0.4544,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1539,
+                "straightness": 0.1772,
+                "connectivity": 0.0,
+                "length_score": 0.97
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "111": {
+            "segment_id": 111,
+            "overall": 0.6172,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0866,
+                "straightness": 0.6858,
+                "connectivity": 0.5,
+                "length_score": 0.7202
+            },
+            "notes": []
+        },
+        "112": {
+            "segment_id": 112,
+            "overall": 0.4355,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1624,
+                "straightness": 0.1542,
+                "connectivity": 0.0,
+                "length_score": 0.799
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "113": {
+            "segment_id": 113,
+            "overall": 0.528,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.177,
+                "straightness": 0.0004,
+                "connectivity": 0.5,
+                "length_score": 0.6751
+            },
+            "notes": []
+        },
+        "114": {
+            "segment_id": 114,
+            "overall": 0.5594,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0956,
+                "straightness": 0.275,
+                "connectivity": 0.5,
+                "length_score": 0.7405
+            },
+            "notes": []
+        },
+        "115": {
+            "segment_id": 115,
+            "overall": 0.4739,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0909,
+                "straightness": 0.3717,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "116": {
+            "segment_id": 116,
+            "overall": 0.4692,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0848,
+                "straightness": 0.35,
+                "connectivity": 0.0,
+                "length_score": 0.997
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "117": {
+            "segment_id": 117,
+            "overall": 0.5007,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2812,
+                "straightness": 0.2973,
+                "connectivity": 0.0,
+                "length_score": 0.9987
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "118": {
+            "segment_id": 118,
+            "overall": 0.5232,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0718,
+                "straightness": 0.7257,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "119": {
+            "segment_id": 119,
+            "overall": 0.6346,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2351,
+                "straightness": 0.4288,
+                "connectivity": 0.5,
+                "length_score": 0.9822
+            },
+            "notes": []
+        },
+        "120": {
+            "segment_id": 120,
+            "overall": 0.6153,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1762,
+                "straightness": 0.367,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "121": {
+            "segment_id": 121,
+            "overall": 0.5774,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1527,
+                "straightness": 0.3455,
+                "connectivity": 0.5,
+                "length_score": 0.7003
+            },
+            "notes": []
+        },
+        "122": {
+            "segment_id": 122,
+            "overall": 0.7075,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.193,
+                "straightness": 0.4764,
+                "connectivity": 1.0,
+                "length_score": 0.4743
+            },
+            "notes": []
+        },
+        "123": {
+            "segment_id": 123,
+            "overall": 0.4142,
+            "dimensions": {
+                "mask_coverage": 0.4012,
+                "color_contrast": 0.251,
+                "straightness": 0.1242,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": [
+                "low mask coverage"
+            ]
+        },
+        "124": {
+            "segment_id": 124,
+            "overall": 0.521,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0904,
+                "straightness": 0.7228,
+                "connectivity": 0.0,
+                "length_score": 0.9449
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "125": {
+            "segment_id": 125,
+            "overall": 0.3401,
+            "dimensions": {
+                "mask_coverage": 0.75,
+                "color_contrast": 0.1735,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.8044
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "126": {
+            "segment_id": 126,
+            "overall": 0.5115,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2555,
+                "straightness": 0.411,
+                "connectivity": 0.0,
+                "length_score": 0.988
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "127": {
+            "segment_id": 127,
+            "overall": 0.5236,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1261,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 0.7338
+            },
+            "notes": []
+        },
+        "128": {
+            "segment_id": 128,
+            "overall": 0.4581,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2477,
+                "straightness": 0.0575,
+                "connectivity": 0.0,
+                "length_score": 0.9992
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "129": {
+            "segment_id": 129,
+            "overall": 0.4021,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1957,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.6298
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "130": {
+            "segment_id": 130,
+            "overall": 0.3581,
+            "dimensions": {
+                "mask_coverage": 0.8261,
+                "color_contrast": 0.0739,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.9553
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "131": {
+            "segment_id": 131,
+            "overall": 0.6268,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1433,
+                "straightness": 1.0,
+                "connectivity": 0.5,
+                "length_score": 0.2315
+            },
+            "notes": [
+                "very short fragment"
+            ]
+        },
+        "132": {
+            "segment_id": 132,
+            "overall": 0.4147,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2586,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.6298
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "133": {
+            "segment_id": 133,
+            "overall": 0.6853,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1583,
+                "straightness": 0.0244,
+                "connectivity": 1.0,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "134": {
+            "segment_id": 134,
+            "overall": 0.7781,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1606,
+                "straightness": 0.641,
+                "connectivity": 1.0,
+                "length_score": 0.998
+            },
+            "notes": []
+        },
+        "135": {
+            "segment_id": 135,
+            "overall": 0.4889,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.3585,
+                "straightness": 0.1684,
+                "connectivity": 0.0,
+                "length_score": 0.919
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "136": {
+            "segment_id": 136,
+            "overall": 0.4957,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0843,
+                "straightness": 0.5258,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "137": {
+            "segment_id": 137,
+            "overall": 0.5629,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.107,
+                "straightness": 0.1361,
+                "connectivity": 0.5,
+                "length_score": 0.9606
+            },
+            "notes": []
+        },
+        "138": {
+            "segment_id": 138,
+            "overall": 0.6241,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1887,
+                "straightness": 0.4456,
+                "connectivity": 0.5,
+                "length_score": 0.9449
+            },
+            "notes": []
+        },
+        "139": {
+            "segment_id": 139,
+            "overall": 0.4684,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1173,
+                "straightness": 0.3088,
+                "connectivity": 0.0,
+                "length_score": 0.9863
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "140": {
+            "segment_id": 140,
+            "overall": 0.4981,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2022,
+                "straightness": 0.3841,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "141": {
+            "segment_id": 141,
+            "overall": 0.5619,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1649,
+                "straightness": 0.2146,
+                "connectivity": 0.5,
+                "length_score": 0.7174
+            },
+            "notes": []
+        },
+        "142": {
+            "segment_id": 142,
+            "overall": 0.5806,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1335,
+                "straightness": 0.1934,
+                "connectivity": 0.5,
+                "length_score": 0.9991
+            },
+            "notes": []
+        },
+        "143": {
+            "segment_id": 143,
+            "overall": 0.6711,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1509,
+                "straightness": 0.7756,
+                "connectivity": 0.5,
+                "length_score": 0.9957
+            },
+            "notes": []
+        },
+        "144": {
+            "segment_id": 144,
+            "overall": 0.485,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2254,
+                "straightness": 0.2707,
+                "connectivity": 0.0,
+                "length_score": 0.993
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "145": {
+            "segment_id": 145,
+            "overall": 0.4751,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0991,
+                "straightness": 0.3717,
+                "connectivity": 0.0,
+                "length_score": 0.9949
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "146": {
+            "segment_id": 146,
+            "overall": 0.482,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1155,
+                "straightness": 0.5512,
+                "connectivity": 0.0,
+                "length_score": 0.7624
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "147": {
+            "segment_id": 147,
+            "overall": 0.5281,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1404,
+                "straightness": 1.0,
+                "connectivity": 0.0,
+                "length_score": 0.5
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "148": {
+            "segment_id": 148,
+            "overall": 0.6789,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2981,
+                "straightness": 0.6858,
+                "connectivity": 0.5,
+                "length_score": 0.9137
+            },
+            "notes": []
+        },
+        "149": {
+            "segment_id": 149,
+            "overall": 0.375,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1234,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.5036
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "150": {
+            "segment_id": 150,
+            "overall": 0.4927,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.177,
+                "straightness": 0.382,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "151": {
+            "segment_id": 151,
+            "overall": 0.4167,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.161,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.8451
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "152": {
+            "segment_id": 152,
+            "overall": 0.6476,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1617,
+                "straightness": 0.6014,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "153": {
+            "segment_id": 153,
+            "overall": 0.4869,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1763,
+                "straightness": 0.3444,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "154": {
+            "segment_id": 154,
+            "overall": 0.5111,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1277,
+                "straightness": 0.5716,
+                "connectivity": 0.0,
+                "length_score": 0.9982
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "155": {
+            "segment_id": 155,
+            "overall": 0.4557,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1001,
+                "straightness": 0.3128,
+                "connectivity": 0.0,
+                "length_score": 0.8872
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "156": {
+            "segment_id": 156,
+            "overall": 0.4094,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0979,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.8984
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "157": {
+            "segment_id": 157,
+            "overall": 0.4627,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1452,
+                "straightness": 0.2243,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "158": {
+            "segment_id": 158,
+            "overall": 0.5143,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1595,
+                "straightness": 0.5512,
+                "connectivity": 0.0,
+                "length_score": 0.9976
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "159": {
+            "segment_id": 159,
+            "overall": 0.5832,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.3038,
+                "straightness": 0.8347,
+                "connectivity": 0.0,
+                "length_score": 0.9727
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "160": {
+            "segment_id": 160,
+            "overall": 0.5576,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2996,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 0.7271
+            },
+            "notes": []
+        },
+        "161": {
+            "segment_id": 161,
+            "overall": 0.5966,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1775,
+                "straightness": 0.2405,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "162": {
+            "segment_id": 162,
+            "overall": 0.528,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1316,
+                "straightness": 0.6858,
+                "connectivity": 0.0,
+                "length_score": 0.9884
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "163": {
+            "segment_id": 163,
+            "overall": 0.3571,
+            "dimensions": {
+                "mask_coverage": 0.2653,
+                "color_contrast": 0.2627,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": [
+                "low mask coverage"
+            ]
+        },
+        "164": {
+            "segment_id": 164,
+            "overall": 0.6528,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2899,
+                "straightness": 0.4764,
+                "connectivity": 0.5,
+                "length_score": 0.9837
+            },
+            "notes": []
+        },
+        "165": {
+            "segment_id": 165,
+            "overall": 0.3963,
+            "dimensions": {
+                "mask_coverage": 0.875,
+                "color_contrast": 0.1683,
+                "straightness": 0.0052,
+                "connectivity": 0.0,
+                "length_score": 0.9935
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "166": {
+            "segment_id": 166,
+            "overall": 0.6103,
+            "dimensions": {
+                "mask_coverage": 0.9925,
+                "color_contrast": 0.1742,
+                "straightness": 0.3515,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "167": {
+            "segment_id": 167,
+            "overall": 0.7229,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2408,
+                "straightness": 1.0,
+                "connectivity": 0.5,
+                "length_score": 0.998
+            },
+            "notes": []
+        },
+        "168": {
+            "segment_id": 168,
+            "overall": 0.4591,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2216,
+                "straightness": 0.0984,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "169": {
+            "segment_id": 169,
+            "overall": 0.5066,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0581,
+                "straightness": 1.0,
+                "connectivity": 0.0,
+                "length_score": 0.4502
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "170": {
+            "segment_id": 170,
+            "overall": 0.5529,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.3275,
+                "straightness": 0.5842,
+                "connectivity": 0.0,
+                "length_score": 0.9975
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "171": {
+            "segment_id": 171,
+            "overall": 0.4859,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1879,
+                "straightness": 0.3354,
+                "connectivity": 0.0,
+                "length_score": 0.9801
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "172": {
+            "segment_id": 172,
+            "overall": 0.4444,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2489,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.946
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "173": {
+            "segment_id": 173,
+            "overall": 0.5017,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.123,
+                "straightness": 0.5219,
+                "connectivity": 0.0,
+                "length_score": 0.9876
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "174": {
+            "segment_id": 174,
+            "overall": 0.4217,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1271,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.9631
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "175": {
+            "segment_id": 175,
+            "overall": 0.3131,
+            "dimensions": {
+                "mask_coverage": 0.1413,
+                "color_contrast": 0.2287,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": [
+                "low mask coverage"
+            ]
+        },
+        "176": {
+            "segment_id": 176,
+            "overall": 0.7166,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2829,
+                "straightness": 0.9003,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "177": {
+            "segment_id": 177,
+            "overall": 0.486,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0251,
+                "straightness": 1.0,
+                "connectivity": 0.0,
+                "length_score": 0.31
+            },
+            "notes": [
+                "isolated segment",
+                "very short fragment"
+            ]
+        },
+        "178": {
+            "segment_id": 178,
+            "overall": 0.5006,
+            "dimensions": {
+                "mask_coverage": 0.8919,
+                "color_contrast": 0.286,
+                "straightness": 0.5063,
+                "connectivity": 0.0,
+                "length_score": 0.9988
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "179": {
+            "segment_id": 179,
+            "overall": 0.506,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1824,
+                "straightness": 0.4636,
+                "connectivity": 0.0,
+                "length_score": 0.9998
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "180": {
+            "segment_id": 180,
+            "overall": 0.6081,
+            "dimensions": {
+                "mask_coverage": 0.9231,
+                "color_contrast": 0.0824,
+                "straightness": 0.6073,
+                "connectivity": 0.5,
+                "length_score": 0.9858
+            },
+            "notes": []
+        },
+        "181": {
+            "segment_id": 181,
+            "overall": 0.3922,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.0581,
+                "straightness": 0.0334,
+                "connectivity": 0.0,
+                "length_score": 0.7561
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "182": {
+            "segment_id": 182,
+            "overall": 0.4691,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.3458,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.9998
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "183": {
+            "segment_id": 183,
+            "overall": 0.6299,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1417,
+                "straightness": 0.5104,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "184": {
+            "segment_id": 184,
+            "overall": 0.5146,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.2459,
+                "straightness": 0.4361,
+                "connectivity": 0.0,
+                "length_score": 0.9997
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "185": {
+            "segment_id": 185,
+            "overall": 0.593,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.1719,
+                "straightness": 0.2244,
+                "connectivity": 0.5,
+                "length_score": 1.0
+            },
+            "notes": []
+        },
+        "186": {
+            "segment_id": 186,
+            "overall": 0.5478,
+            "dimensions": {
+                "mask_coverage": 0.9355,
+                "color_contrast": 0.3212,
+                "straightness": 0.6858,
+                "connectivity": 0.0,
+                "length_score": 1.0
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        },
+        "187": {
+            "segment_id": 187,
+            "overall": 0.5586,
+            "dimensions": {
+                "mask_coverage": 0.95,
+                "color_contrast": 0.2765,
+                "straightness": 0.0,
+                "connectivity": 0.5,
+                "length_score": 0.9327
+            },
+            "notes": []
+        },
+        "188": {
+            "segment_id": 188,
+            "overall": 0.4397,
+            "dimensions": {
+                "mask_coverage": 1.0,
+                "color_contrast": 0.276,
+                "straightness": 0.0,
+                "connectivity": 0.0,
+                "length_score": 0.8451
+            },
+            "notes": [
+                "isolated segment"
+            ]
+        }
+    },
+    "dimension_weights": {
+        "mask_coverage": 0.3,
+        "color_contrast": 0.2,
+        "straightness": 0.15,
+        "connectivity": 0.25,
+        "length_score": 0.1
+    },
+    "thresholds": {
+        "min_segment_length_px": 10.0,
+        "max_curvature_rad_per_px": 0.5
+    }
+}

@@ -1,0 +1,36 @@
+{
+  "segment_count": 0,
+  "junction_count": 0,
+  "endpoint_count": 0,
+  "total_length_pixels": 0,
+  "metadata": {
+    "image_shape": [
+      2048,
+      2048
+    ],
+    "input_mask_shape": [
+      2048,
+      2048
+    ],
+    "input_road_pixels": 0,
+    "clean_mask_connected_components": 0,
+    "raw_skeleton_pixels": 0,
+    "pruned_skeleton_pixels": 0,
+    "skeleton_connected_components": 0,
+    "spurs_removed_pixels": 0,
+    "unsupported_branch_pixels_removed": 0,
+    "internal_branch_pixels_removed": 0,
+    "net_skeleton_pixel_delta": 0,
+    "dead_end_spur_pixels_removed": 0,
+    "small_component_pixels_removed": 0,
+    "small_gaps_bridged": 0,
+    "clean_mask_pixels": 0,
+    "segment_count": 0,
+    "junction_pixel_count": 0,
+    "junction_count": 0,
+    "endpoint_count": 0,
+    "total_length_pixels": 0,
+    "mean_width_pixels": 0.0
+  },
+  "segments": []
+}
