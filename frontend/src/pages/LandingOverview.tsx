@@ -230,7 +230,7 @@ export default function LandingOverview() {
             <div className="eyebrow">PLATFORM MODULES</div>
             <h2>One console, from raw tile to routable graph.</h2>
             <p>
-              Six modules, each mapped to a stage of turning pixels into infrastructure intelligence
+              Five modules, each mapped to a stage of turning pixels into infrastructure intelligence
               — no separate tools, no manual digitizing.
             </p>
           </div>
@@ -247,7 +247,7 @@ export default function LandingOverview() {
                 Load, tile, and inspect satellite imagery in one workspace shared across every
                 downstream module.
               </p>
-              <span className="cap-tag">Module 02</span>
+              <span className="cap-tag">Module 02 · Run First</span>
             </div>
             <div className="cap-card" onClick={() => handleModuleClick('/routes')}>
               <div className="cap-icon">
@@ -261,7 +261,7 @@ export default function LandingOverview() {
                 Drop a start and destination pin and get feasible routes scored against terrain,
                 canopy, and obstacle penalties.
               </p>
-              <span className="cap-tag">Module 03</span>
+              <span className="cap-tag">Module 03 · Post-Analysis</span>
             </div>
             <div className="cap-card" onClick={() => handleModuleClick('/classification')}>
               <div className="cap-icon">
@@ -275,7 +275,7 @@ export default function LandingOverview() {
                 Segments are tiered — arterial, collector, local, minor — with surface-quality
                 confidence for each.
               </p>
-              <span className="cap-tag">Module 04</span>
+              <span className="cap-tag">Module 04 · Post-Analysis</span>
             </div>
             <div className="cap-card" onClick={() => handleModuleClick('/network')}>
               <div className="cap-icon">
@@ -291,7 +291,7 @@ export default function LandingOverview() {
                 Converts extracted roads into a topological graph — nodes, edges, junctions, gamma
                 index, dead ends.
               </p>
-              <span className="cap-tag">Module 05</span>
+              <span className="cap-tag">Module 05 · Post-Analysis</span>
             </div>
             <div className="cap-card" onClick={() => handleModuleClick('/comparison')}>
               <div className="cap-icon">
@@ -305,7 +305,7 @@ export default function LandingOverview() {
                 Run two epochs of the same region side by side to surface what infrastructure
                 changed, and where.
               </p>
-              <span className="cap-tag">Module 06</span>
+              <span className="cap-tag">Module 06 · Post-Analysis</span>
             </div>
           </div>
         </div>
@@ -414,8 +414,8 @@ export default function LandingOverview() {
             <a href="#" className="btn btn-primary" onClick={handleCreateProjectClick}>
               Create Project →
             </a>
-            <a href="#" className="btn btn-ghost">
-              Request access
+            <a href="#capabilities" className="btn btn-ghost">
+              Explore modules
             </a>
           </div>
         </div>

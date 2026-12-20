@@ -1,0 +1,8468 @@
+{
+  "segment_count": 25,
+  "junction_count": 6,
+  "endpoint_count": 33,
+  "total_length_pixels": 1001.49,
+  "metadata": {
+    "image_shape": [
+      1024,
+      1024
+    ],
+    "input_mask_shape": [
+      1024,
+      1024
+    ],
+    "input_road_pixels": 4772,
+    "clean_mask_connected_components": 14,
+    "raw_skeleton_pixels": 913,
+    "pruned_skeleton_pixels": 949,
+    "skeleton_connected_components": 14,
+    "spurs_removed_pixels": 0,
+    "unsupported_branch_pixels_removed": 0,
+    "internal_branch_pixels_removed": 0,
+    "net_skeleton_pixel_delta": 36,
+    "dead_end_spur_pixels_removed": 0,
+    "small_component_pixels_removed": 0,
+    "small_gaps_bridged": 1,
+    "probability_bridge_pixels_added": 33,
+    "probability_bridges_accepted": 1,
+    "probability_bridges_rejected": 594,
+    "probability_bridge_diagnostics": [
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          46,
+          180
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          60,
+          178
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          63,
+          197
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          67,
+          200
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          156,
+          160
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          90,
+          498
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          114,
+          523
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          118,
+          506
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          187,
+          552
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          189,
+          564
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          255,
+          122
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          263,
+          124
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "border_truncated",
+        "start": [
+          0,
+          188
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "low_prob",
+        "gap_px": 14.142135623730951,
+        "endpoint_probability": 0.13801029324531555,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          60,
+          178
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "low_prob",
+        "gap_px": 24.041630560342615,
+        "endpoint_probability": 0.16941630840301514,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          63,
+          197
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "direction_opposed",
+        "gap_px": 29.0,
+        "alignment": 0.0,
+        "direction_opposition_deg": 180.0
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 111.80339887498948,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          156,
+          160
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 321.02959365142647,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          90,
+          498
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 349.67556391603915,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          114,
+          523
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 333.8562564937192,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          118,
+          506
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 397.82533855952414,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          187,
+          552
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 409.76212611709246,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          189,
+          564
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 216.8985938174796,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          255,
+          122
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 224.1093483101497,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          263,
+          124
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 245.446531855718,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 251.03386225766437,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 269.1337957224993,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 310.5382424114621,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 328.63505595112645,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 360.0347205478938,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 728.305567739256,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 753.2018321804588,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 437.7761985307104,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 670.1440143730301,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 857.3447381304676,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 895.0318430089512,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 584.8709259315256,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 613.560917920951,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 683.3220324268785,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 718.167807688426,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 688.3516543163095,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 714.547409203896,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 764.5554263753544,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 799.1726972313306,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 811.4788968297328,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 846.0472800027195,
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          63,
+          197
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          67,
+          200
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          156,
+          160
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 321.40317359976393,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          90,
+          498
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 349.2005154635371,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          114,
+          523
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 333.08857680803163,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          118,
+          506
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 394.9746827329569,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          187,
+          552
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 406.98525771826183,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          189,
+          564
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 202.88173895153798,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          255,
+          122
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 210.05951537600004,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          263,
+          124
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 231.38712150852302,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 236.98523160737253,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 258.4975821937219,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 301.4398779192959,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 314.49801271232224,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 345.8973836269942,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 721.826156356224,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 746.9169967272134,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 423.6696826538335,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 656.0190546013126,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 849.9458806300552,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 887.9335560727503,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 571.4910323005953,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 599.8108035039049,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 670.340958020618,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 705.0510619806199,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 674.2966706131656,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 700.4470001363416,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 750.4165509901817,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 785.0305726530655,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 797.3368171607278,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 831.9062447175162,
+        "start": [
+          60,
+          178
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          67,
+          200
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          156,
+          160
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 302.20853727186466,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          90,
+          498
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 329.9651496749316,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          114,
+          523
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 313.8566551787615,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          118,
+          506
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 376.03324321128844,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          187,
+          552
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 388.0270609119936,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          189,
+          564
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 206.1286006356226,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          255,
+          122
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 212.90608258102915,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          263,
+          124
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 234.0299126180241,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 239.74152748324602,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 245.75801105966008,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 286.5658737533135,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 315.32998588779975,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 346.6597755725345,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 704.5771781714193,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 729.5375247374188,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 425.20818430505307,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 656.9756464283893,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 833.3942644391069,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 871.1417795054947,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 565.211464851873,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 595.2789262186257,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 662.6077270904709,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 697.7571210672091,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 672.1324274278098,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 698.9363347258461,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 749.9633324369933,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 785.007643274892,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 797.3405796772167,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 832.0877357586759,
+        "start": [
+          63,
+          197
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          156,
+          160
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 298.88626599427414,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          90,
+          498
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 326.40159313336693,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          114,
+          523
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 310.2208890452092,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          118,
+          506
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 371.8924575734227,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          187,
+          552
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 383.9010289124008,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          189,
+          564
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 203.53869410998982,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          255,
+          122
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 210.2189334955346,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          263,
+          124
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 231.27689032845456,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 237.00843866833097,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 240.7862122298534,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 281.5759222660915,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 312.14419744726956,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 343.4472302989209,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 699.8114031651671,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 724.7965231704688,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 422.12912716371517,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 653.7415391421904,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 828.5270061983496,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 866.3053734105544,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 560.7896218725878,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 591.0972847171606,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 658.0045592547212,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 693.2027120547062,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 668.3210306432081,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 695.2359311773234,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 746.4502662602513,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 781.5727733231244,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 793.9099445151194,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 828.6887232248307,
+        "start": [
+          67,
+          200
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 344.3835071544513,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          90,
+          498
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 365.4216742340279,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          114,
+          523
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 348.08045047086455,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          118,
+          506
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 393.2238548206352,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          187,
+          552
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 405.34553161469535,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          189,
+          564
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 106.04244433244644,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          255,
+          122
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 112.89375536317321,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          263,
+          124
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 134.1044369139217,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 139.77839604173457,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 201.22872558360052,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 255.64428411368795,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 216.8432613663611,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 248.2438317461282,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 687.4510891692587,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 713.7597635059012,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 326.0490760606446,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 558.3484575066004,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 807.6756774844715,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 847.6803642883325,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 482.0311193273729,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 506.7316844248048,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 584.2165694329458,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 617.6285291338152,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 578.0034601972552,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 603.6041749358598,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 652.9816230185961,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 687.4569077404052,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 699.7556716454679,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 734.28604780426,
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          114,
+          523
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "direction_opposed",
+        "gap_px": 29.120439557122072,
+        "alignment": 0.29971807411207985,
+        "direction_opposition_deg": 135.0
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 111.01801655587259,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          187,
+          552
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 118.98319209031165,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          189,
+          564
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 410.61052105371095,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          255,
+          122
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 412.0740224765449,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          263,
+          124
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 424.87645263064417,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 429.83950493178264,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 253.9310930154084,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 222.9484245290825,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 466.4000428816447,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 489.494637355712,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 469.7584485669204,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 489.84181120030985,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 561.7437138055041,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 758.3013912686696,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 610.1704679841528,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 640.6137681942217,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 571.3860341310417,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 624.6062759851201,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 631.9311671376876,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 670.7585258496533,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 728.2417181128804,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 762.0931701570353,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 824.2117446384758,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 862.9212015010409,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 874.8176952942824,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 909.9274696370036,
+        "start": [
+          90,
+          498
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "direction_opposed",
+        "gap_px": 17.46424919657298,
+        "alignment": -0.7498858914749358,
+        "direction_opposition_deg": 45.00000000000001
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 78.54934754662193,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          187,
+          552
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 85.47514258543241,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          189,
+          564
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 425.0670535339101,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          255,
+          122
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 425.9131366839957,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          263,
+          124
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 437.3888430218585,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 442.1097148898676,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 256.12496949731394,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 217.91970998512272,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 473.22299183365976,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 494.75044214229865,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 435.7636974324502,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 455.60070236995904,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 564.6459067415614,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 754.3208866258444,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 576.3896251668657,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 606.4791834844788,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 559.236086103177,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 614.1807551527481,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 614.8333107436519,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 653.5870255750186,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 719.461604256961,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 753.7406715840667,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 816.5206672215958,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 855.3233306767681,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 867.0784278253035,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 901.9717290469807,
+        "start": [
+          114,
+          523
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          187,
+          552
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          189,
+          564
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 407.7070026379238,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          255,
+          122
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 408.59393044929095,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          263,
+          124
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 420.1809134170661,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 424.9258758889602,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 240.46829312822095,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 204.20088148683394,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 456.7986427300326,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 478.6282482261155,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 442.4036618293298,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 462.9049578477206,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 549.0537314325438,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 740.6787427758408,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 582.494635168428,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 613.4313327504555,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 548.6073276944084,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 602.8440926143343,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 606.5847014226455,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 645.3874805107394,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 707.5026501717149,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 741.6265906775458,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 804.1722452310823,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 842.9478038407835,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 854.7572754881937,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 889.7370398044582,
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          189,
+          564
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 435.343542504078,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          255,
+          122
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 434.69529558070906,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          263,
+          124
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 442.75614055594986,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 446.7986123523662,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 244.9693858423946,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 193.38303958723992,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 464.5621594576984,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 482.0995747768297,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 359.6109008358896,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 380.4024184991468,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 545.5868400172424,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 718.5332281808545,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 499.5768209194658,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 530.7099019238289,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 508.50860366369415,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 566.3532466579493,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 554.4240254534429,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 592.8389325946804,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 674.1253592619106,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 709.045132555044,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 772.8001035196618,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 811.6008871360356,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 823.0218709123105,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 857.3383229507474,
+        "start": [
+          187,
+          552
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 446.90043633901274,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          255,
+          122
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 446.1793361418702,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          263,
+          124
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 454.0495567666596,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 458.04912400309206,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 255.55038642115179,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 203.03940504246953,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 474.8494498259422,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 492.0162598939186,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 350.8446949862574,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 371.22769293251815,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 554.7981614965933,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 725.4970709796146,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 491.1873369703254,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 521.8055193268849,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 513.179305896097,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 571.4962817026897,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 556.9003501525206,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 595.1890455981192,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 679.6035609088581,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 714.6054855652873,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 778.4805713696393,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 817.2563857199282,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 828.613902852227,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 862.8122623143461,
+        "start": [
+          189,
+          564
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          263,
+          124
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 201.89601283829256,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 262.29182221335077,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 115.03912377969506,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 146.01369798755184,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 683.6870629169459,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 710.8825500742017,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 221.6235547048192,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 454.2708443208743,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 792.1142594348369,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 833.9958033467555,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 401.47353586506796,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 417.85164831552356,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 508.55284877778433,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 539.1196527673611,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 480.3509133956133,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 504.12002539077935,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 551.0499069957276,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 584.6879509618784,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 596.9229431006987,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 631.1204322472851,
+        "start": [
+          255,
+          122
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          284,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 199.3037882229036,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 259.6247291765559,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 107.00467279516349,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 138.05795884337854,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 679.2760852554726,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 706.5083155915435,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 214.04905979704745,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 446.67885555508445,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 786.8729249376928,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 828.8479957145339,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 393.3611572079785,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 409.60957020069736,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 500.53771086702346,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 531.0235399678625,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 472.2255816873965,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 496.08164650589526,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 543.1942562288375,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 576.9228717948354,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 589.1663602073696,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 623.407571336762,
+        "start": [
+          263,
+          124
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          289,
+          117
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 203.24615617521528,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 263.0171097096157,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 86.14522621712709,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 117.0,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 676.9202316373769,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 704.247825697744,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 192.67589366602144,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 425.31047482985883,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 781.826067613507,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 824.0885874710316,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 376.10902674623486,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 390.6212999824766,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 483.9969008165238,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 513.8491996685409,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 451.6015943284523,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 475.17786143716756,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 521.9818004490195,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 555.6302727533841,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 567.8679423950607,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 602.0830507496453,
+        "start": [
+          284,
+          120
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 206.54539452623968,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          274,
+          323
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 266.12027356065903,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 81.39410298049853,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 112.04017136723775,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 678.4283307763613,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 705.7768769235785,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 187.2591786802452,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 419.90594184888596,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 782.5867364068982,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 824.9242389456138,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 372.99329752691267,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 386.76220084180926,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 481.1330377348868,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 510.7337858415086,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 446.884772620415,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 470.2722615677008,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 516.8142799884694,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 550.3680586661984,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 562.59754709739,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 596.7729886648691,
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          281,
+          383
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 220.04544985070697,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 239.45354455509738,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 489.29541179128177,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 516.0348825418685,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 308.58548248418947,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 507.74009099144416,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 606.7495364645943,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 647.0680026086902,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 348.8624370722649,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 392.75692228145385,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 433.3358974283114,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 470.7185995900311,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 488.6972477925367,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 520.8886637276722,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 580.6771908728635,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 618.8844803353853,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 631.0507111159926,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 666.4780566530304,
+        "start": [
+          274,
+          323
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 272.91940202191563,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          370,
+          125
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 289.0830330545188,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 432.010416541083,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 458.48118827275783,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 352.5251764058845,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 536.49697110049,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 552.8996292275841,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 592.4457781096934,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 353.2930794680247,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 403.71400768365714,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 425.7945513977369,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 464.24670165764235,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 505.8003558717609,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 539.4293280866364,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 601.332686621973,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 640.0195309519859,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 651.9386474201388,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 687.0880584029968,
+        "start": [
+          281,
+          383
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          401,
+          120
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 653.1722590557563,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 680.6232437993872,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 110.38568747804219,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 341.67235767618075,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 746.6625743935476,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 789.7727521255719,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 298.73901653449957,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 307.7174028227848,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 408.31360496559506,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 435.9495383642469,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 365.4928179868929,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 389.08225351460067,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 436.57072737415643,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 470.7122263124254,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 482.99585919550077,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 517.4640084102468,
+        "start": [
+          370,
+          125
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 653.9755347105884,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          473,
+          770
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 681.3648068399189,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 79.7057087039567,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 310.31919051196303,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 742.6068946623105,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 785.9370203775873,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 276.20463428407567,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 281.05515472945876,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 386.25639153287807,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 412.4196891517184,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 335.1611552671341,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 358.235955761004,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 405.2653451752321,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 439.33131006109727,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 451.6115587537591,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 486.0668678278741,
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          478,
+          797
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 682.0007331374359,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 753.2927717693832,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 141.35416513141735,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 171.18703221914913,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 505.1663092487463,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 564.8114729712916,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 474.19194425886235,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 500.6815355093495,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 665.3307448179439,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 698.2585481037809,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 758.516974101437,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 792.5351727210598,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 800.765258986677,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 828.0585728075038,
+        "start": [
+          473,
+          770
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 709.0112834080992,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          474,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 777.5680034569324,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 126.17844506887855,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 151.17208737065187,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 529.6687644179143,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 588.865009998047,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 495.5643247853905,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 521.018233845995,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 688.3727188086408,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 721.0110956150397,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 780.7752557554575,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 814.3967092271432,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 822.4335839446247,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 849.2496688253697,
+        "start": [
+          478,
+          797
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          704,
+          53
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 758.2084146196216,
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 801.7742824511148,
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 247.40654801358835,
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 235.35717537394095,
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 355.225280631883,
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 375.5276288104512,
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 269.2582403567252,
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 288.5307609250702,
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 331.0,
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 363.6660556059639,
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 375.8324094593227,
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 409.76578676116924,
+        "start": [
+          474,
+          88
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 790.1423922306662,
+        "start": [
+          704,
+          53
+        ],
+        "end": [
+          598,
+          836
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 831.911653963328,
+        "start": [
+          704,
+          53
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 248.28411145298847,
+        "start": [
+          704,
+          53
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 188.939143641544,
+        "start": [
+          704,
+          53
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 304.00657887618155,
+        "start": [
+          704,
+          53
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 298.69047524151154,
+        "start": [
+          704,
+          53
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 109.20164833920778,
+        "start": [
+          704,
+          53
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 97.082439194738,
+        "start": [
+          704,
+          53
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 106.89246933250256,
+        "start": [
+          704,
+          53
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 133.63382805263043,
+        "start": [
+          704,
+          53
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 145.34441853748632,
+        "start": [
+          704,
+          53
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 178.02527910383964,
+        "start": [
+          704,
+          53
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          598,
+          836
+        ],
+        "end": [
+          605,
+          879
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 549.4815738493876,
+        "start": [
+          598,
+          836
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 602.8938546709528,
+        "start": [
+          598,
+          836
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 491.02443931030564,
+        "start": [
+          598,
+          836
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 508.4142012178653,
+        "start": [
+          598,
+          836
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 691.5056037372366,
+        "start": [
+          598,
+          836
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 721.2003882417147,
+        "start": [
+          598,
+          836
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 776.114038012456,
+        "start": [
+          598,
+          836
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 806.2387983717975,
+        "start": [
+          598,
+          836
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 812.7299674553658,
+        "start": [
+          598,
+          836
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 835.7344075721664,
+        "start": [
+          598,
+          836
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 592.2161767462959,
+        "start": [
+          605,
+          879
+        ],
+        "end": [
+          621,
+          287
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 645.0992171751567,
+        "start": [
+          605,
+          879
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 531.6812955145216,
+        "start": [
+          605,
+          879
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 547.9242648395852,
+        "start": [
+          605,
+          879
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 732.4493156526258,
+        "start": [
+          605,
+          879
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 761.7296108200075,
+        "start": [
+          605,
+          879
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 815.8927625613552,
+        "start": [
+          605,
+          879
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 845.4543157379942,
+        "start": [
+          605,
+          879
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 851.6994775153969,
+        "start": [
+          605,
+          879
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 874.0537740894436,
+        "start": [
+          605,
+          879
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          621,
+          287
+        ],
+        "end": [
+          657,
+          236
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 110.11357772772621,
+        "start": [
+          621,
+          287
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 137.7425134081704,
+        "start": [
+          621,
+          287
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 171.49344010777787,
+        "start": [
+          621,
+          287
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 206.7849124090053,
+        "start": [
+          621,
+          287
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 271.02951868754076,
+        "start": [
+          621,
+          287
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 309.02588888311607,
+        "start": [
+          621,
+          287
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 319.62478001556764,
+        "start": [
+          621,
+          287
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 352.5478690901421,
+        "start": [
+          621,
+          287
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 130.5450113945378,
+        "start": [
+          657,
+          236
+        ],
+        "end": [
+          706,
+          357
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 142.61135999632006,
+        "start": [
+          657,
+          236
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 109.60383204979651,
+        "start": [
+          657,
+          236
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 144.9586147836685,
+        "start": [
+          657,
+          236
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 209.30360723121808,
+        "start": [
+          657,
+          236
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 247.58836806279893,
+        "start": [
+          657,
+          236
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 258.44341740504825,
+        "start": [
+          657,
+          236
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 291.92636057745796,
+        "start": [
+          657,
+          236
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          706,
+          357
+        ],
+        "end": [
+          744,
+          349
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 200.9601950635996,
+        "start": [
+          706,
+          357
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 230.18470844085192,
+        "start": [
+          706,
+          357
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 286.6391459657944,
+        "start": [
+          706,
+          357
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 319.1269339933563,
+        "start": [
+          706,
+          357
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 326.93271479006194,
+        "start": [
+          706,
+          357
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 353.8714455844099,
+        "start": [
+          706,
+          357
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 191.26160095534075,
+        "start": [
+          744,
+          349
+        ],
+        "end": [
+          734,
+          158
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 216.52020690919358,
+        "start": [
+          744,
+          349
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 268.0335799857921,
+        "start": [
+          744,
+          349
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 297.88924116187883,
+        "start": [
+          744,
+          349
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 304.6653902234384,
+        "start": [
+          744,
+          349
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 329.3098844553561,
+        "start": [
+          744,
+          349
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          734,
+          158
+        ],
+        "end": [
+          759,
+          133
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 99.70456358662827,
+        "start": [
+          734,
+          158
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 138.10503249338888,
+        "start": [
+          734,
+          158
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 149.164338901763,
+        "start": [
+          734,
+          158
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 183.21571984958058,
+        "start": [
+          734,
+          158
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 64.35060217278468,
+        "start": [
+          759,
+          133
+        ],
+        "end": [
+          805,
+          88
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 102.82509421342633,
+        "start": [
+          759,
+          133
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 114.0175425099138,
+        "start": [
+          759,
+          133
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 148.38463532320318,
+        "start": [
+          759,
+          133
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          805,
+          88
+        ],
+        "end": [
+          837,
+          66
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 50.60632371551998,
+        "start": [
+          805,
+          88
+        ],
+        "end": [
+          849,
+          63
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 85.86617494683223,
+        "start": [
+          805,
+          88
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": true,
+        "gap_px": 12.36931687685298,
+        "path_length_px": 13.242640687119286,
+        "mean_probability": 0.27045658230781555,
+        "alignment": 0.5500142753744386,
+        "direction_opposition_deg": 45.00000000000001,
+        "endpoint_probability": 0.37974420189857483,
+        "start": [
+          837,
+          66
+        ],
+        "end": [
+          849,
+          63
+        ],
+        "reason": "accepted",
+        "path": [
+          [
+            837,
+            66
+          ],
+          [
+            838,
+            66
+          ],
+          [
+            839,
+            66
+          ],
+          [
+            840,
+            66
+          ],
+          [
+            841,
+            66
+          ],
+          [
+            842,
+            66
+          ],
+          [
+            843,
+            66
+          ],
+          [
+            844,
+            65
+          ],
+          [
+            845,
+            64
+          ],
+          [
+            846,
+            63
+          ],
+          [
+            847,
+            63
+          ],
+          [
+            848,
+            63
+          ],
+          [
+            849,
+            63
+          ]
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "too_long",
+        "gap_px": 47.75981574503821,
+        "start": [
+          837,
+          66
+        ],
+        "end": [
+          882,
+          50
+        ]
+      },
+      {
+        "accepted": false,
+        "reason": "same_component",
+        "start": [
+          849,
+          63
+        ],
+        "end": [
+          882,
+          50
+        ]
+      }
+    ],
+    "probability_bridge_rejection_reasons": {
+      "accepted": 1,
+      "border_truncated": 33,
+      "direction_opposed": 3,
+      "low_prob": 2,
+      "same_component": 27,
+      "too_long": 529
+    },
+    "clean_mask_pixels": 4833,
+    "segment_count": 25,
+    "junction_pixel_count": 53,
+    "junction_count": 6,
+    "endpoint_count": 33,
+    "total_length_pixels": 1001.49,
+    "mean_width_pixels": 5.09
+  },
+  "segments": [
+    {
+      "segment_id": 0,
+      "num_pixels": 39,
+      "length_pixels": 41.31,
+      "direction_deg": 101.34,
+      "curvature": 0.318405,
+      "width_pixels": 3.55,
+      "bbox": [
+        706,
+        349,
+        744,
+        357
+      ],
+      "mean_color": [
+        132.5,
+        127.2,
+        99.2
+      ],
+      "is_bridge": false,
+      "start": [
+        706,
+        357
+      ],
+      "end": [
+        744,
+        349
+      ]
+    },
+    {
+      "segment_id": 1,
+      "num_pixels": 6,
+      "length_pixels": 5.0,
+      "direction_deg": 90.0,
+      "curvature": 0.0,
+      "width_pixels": 4.6,
+      "bbox": [
+        60,
+        178,
+        65,
+        178
+      ],
+      "mean_color": [
+        105.0,
+        107.5,
+        86.0
+      ],
+      "is_bridge": false,
+      "start": [
+        60,
+        178
+      ],
+      "end": [
+        65,
+        178
+      ]
+    },
+    {
+      "segment_id": 2,
+      "num_pixels": 21,
+      "length_pixels": 21.66,
+      "direction_deg": 97.43,
+      "curvature": 0.24802,
+      "width_pixels": 4.0,
+      "bbox": [
+        264,
+        117,
+        284,
+        120
+      ],
+      "mean_color": [
+        121.0,
+        118.6,
+        96.3
+      ],
+      "is_bridge": false,
+      "start": [
+        284,
+        118
+      ],
+      "end": [
+        264,
+        120
+      ]
+    },
+    {
+      "segment_id": 3,
+      "num_pixels": 2,
+      "length_pixels": 1.41,
+      "direction_deg": 135.0,
+      "curvature": 0.0,
+      "width_pixels": 4.39,
+      "bbox": [
+        284,
+        119,
+        285,
+        120
+      ],
+      "mean_color": [
+        106.0,
+        107.0,
+        89.0
+      ],
+      "is_bridge": false,
+      "start": [
+        285,
+        119
+      ],
+      "end": [
+        284,
+        120
+      ]
+    },
+    {
+      "segment_id": 4,
+      "num_pixels": 35,
+      "length_pixels": 41.46,
+      "direction_deg": 122.69,
+      "curvature": 0.380799,
+      "width_pixels": 7.77,
+      "bbox": [
+        805,
+        68,
+        837,
+        88
+      ],
+      "mean_color": [
+        116.6,
+        114.8,
+        93.2
+      ],
+      "is_bridge": false,
+      "start": [
+        805,
+        88
+      ],
+      "end": [
+        837,
+        68
+      ]
+    },
+    {
+      "segment_id": 5,
+      "num_pixels": 48,
+      "length_pixels": 51.56,
+      "direction_deg": 98.84,
+      "curvature": 0.22196,
+      "width_pixels": 4.16,
+      "bbox": [
+        0,
+        178,
+        46,
+        188
+      ],
+      "mean_color": [
+        120.5,
+        118.9,
+        96.8
+      ],
+      "is_bridge": false,
+      "start": [
+        0,
+        188
+      ],
+      "end": [
+        46,
+        180
+      ]
+    },
+    {
+      "segment_id": 6,
+      "num_pixels": 34,
+      "length_pixels": 38.38,
+      "direction_deg": 109.86,
+      "curvature": 0.539961,
+      "width_pixels": 7.54,
+      "bbox": [
+        849,
+        50,
+        882,
+        63
+      ],
+      "mean_color": [
+        112.9,
+        112.1,
+        90.1
+      ],
+      "is_bridge": true,
+      "start": [
+        849,
+        63
+      ],
+      "end": [
+        882,
+        50
+      ]
+    },
+    {
+      "segment_id": 7,
+      "num_pixels": 4,
+      "length_pixels": 3.0,
+      "direction_deg": 90.0,
+      "curvature": 0.0,
+      "width_pixels": 4.39,
+      "bbox": [
+        63,
+        197,
+        66,
+        197
+      ],
+      "mean_color": [
+        107.5,
+        112.5,
+        93.0
+      ],
+      "is_bridge": false,
+      "start": [
+        66,
+        197
+      ],
+      "end": [
+        63,
+        197
+      ]
+    },
+    {
+      "segment_id": 8,
+      "num_pixels": 19,
+      "length_pixels": 19.66,
+      "direction_deg": 4.56,
+      "curvature": 0.323399,
+      "width_pixels": 6.29,
+      "bbox": [
+        66,
+        179,
+        68,
+        197
+      ],
+      "mean_color": [
+        113.3,
+        116.1,
+        96.3
+      ],
+      "is_bridge": false,
+      "start": [
+        66,
+        197
+      ],
+      "end": [
+        66,
+        179
+      ]
+    },
+    {
+      "segment_id": 9,
+      "num_pixels": 4,
+      "length_pixels": 3.41,
+      "direction_deg": 17.61,
+      "curvature": 0.392699,
+      "width_pixels": 4.39,
+      "bbox": [
+        66,
+        197,
+        67,
+        200
+      ],
+      "mean_color": [
+        145.5,
+        148.5,
+        127.5
+      ],
+      "is_bridge": false,
+      "start": [
+        66,
+        197
+      ],
+      "end": [
+        67,
+        200
+      ]
+    },
+    {
+      "segment_id": 10,
+      "num_pixels": 68,
+      "length_pixels": 85.64,
+      "direction_deg": 53.26,
+      "curvature": 0.464099,
+      "width_pixels": 7.28,
+      "bbox": [
+        118,
+        506,
+        183,
+        553
+      ],
+      "mean_color": [
+        114.1,
+        111.6,
+        91.1
+      ],
+      "is_bridge": false,
+      "start": [
+        118,
+        506
+      ],
+      "end": [
+        183,
+        553
+      ]
+    },
+    {
+      "segment_id": 11,
+      "num_pixels": 28,
+      "length_pixels": 29.07,
+      "direction_deg": 10.52,
+      "curvature": 0.302076,
+      "width_pixels": 2.8,
+      "bbox": [
+        473,
+        770,
+        478,
+        797
+      ],
+      "mean_color": [
+        165.3,
+        163.6,
+        142.0
+      ],
+      "is_bridge": false,
+      "start": [
+        478,
+        797
+      ],
+      "end": [
+        473,
+        770
+      ]
+    },
+    {
+      "segment_id": 12,
+      "num_pixels": 3,
+      "length_pixels": 2.41,
+      "direction_deg": 118.15,
+      "curvature": 0.785398,
+      "width_pixels": 8.39,
+      "bbox": [
+        185,
+        552,
+        187,
+        553
+      ],
+      "mean_color": [
+        119.0,
+        118.0,
+        97.0
+      ],
+      "is_bridge": false,
+      "start": [
+        185,
+        553
+      ],
+      "end": [
+        187,
+        552
+      ]
+    },
+    {
+      "segment_id": 13,
+      "num_pixels": 61,
+      "length_pixels": 64.56,
+      "direction_deg": 9.28,
+      "curvature": 0.266237,
+      "width_pixels": 4.71,
+      "bbox": [
+        273,
+        323,
+        282,
+        383
+      ],
+      "mean_color": [
+        119.5,
+        118.6,
+        96.0
+      ],
+      "is_bridge": false,
+      "start": [
+        274,
+        323
+      ],
+      "end": [
+        281,
+        383
+      ]
+    },
+    {
+      "segment_id": 14,
+      "num_pixels": 31,
+      "length_pixels": 38.28,
+      "direction_deg": 134.01,
+      "curvature": 0.433323,
+      "width_pixels": 6.45,
+      "bbox": [
+        734,
+        133,
+        759,
+        158
+      ],
+      "mean_color": [
+        106.1,
+        105.8,
+        84.0
+      ],
+      "is_bridge": false,
+      "start": [
+        734,
+        158
+      ],
+      "end": [
+        759,
+        133
+      ]
+    },
+    {
+      "segment_id": 15,
+      "num_pixels": 52,
+      "length_pixels": 65.91,
+      "direction_deg": 144.51,
+      "curvature": 0.424115,
+      "width_pixels": 3.96,
+      "bbox": [
+        621,
+        236,
+        657,
+        287
+      ],
+      "mean_color": [
+        128.8,
+        124.3,
+        103.5
+      ],
+      "is_bridge": false,
+      "start": [
+        621,
+        287
+      ],
+      "end": [
+        657,
+        236
+      ]
+    },
+    {
+      "segment_id": 16,
+      "num_pixels": 3,
+      "length_pixels": 2.41,
+      "direction_deg": 151.85,
+      "curvature": 0.785398,
+      "width_pixels": 5.6,
+      "bbox": [
+        263,
+        122,
+        264,
+        124
+      ],
+      "mean_color": [
+        127.0,
+        125.0,
+        104.0
+      ],
+      "is_bridge": false,
+      "start": [
+        264,
+        122
+      ],
+      "end": [
+        263,
+        124
+      ]
+    },
+    {
+      "segment_id": 17,
+      "num_pixels": 33,
+      "length_pixels": 39.04,
+      "direction_deg": 51.01,
+      "curvature": 0.405367,
+      "width_pixels": 9.94,
+      "bbox": [
+        90,
+        498,
+        114,
+        523
+      ],
+      "mean_color": [
+        105.6,
+        102.9,
+        83.6
+      ],
+      "is_bridge": false,
+      "start": [
+        90,
+        498
+      ],
+      "end": [
+        114,
+        523
+      ]
+    },
+    {
+      "segment_id": 18,
+      "num_pixels": 44,
+      "length_pixels": 45.9,
+      "direction_deg": 9.03,
+      "curvature": 0.243099,
+      "width_pixels": 2.0,
+      "bbox": [
+        598,
+        836,
+        605,
+        879
+      ],
+      "mean_color": [
+        219.9,
+        210.7,
+        189.9
+      ],
+      "is_bridge": false,
+      "start": [
+        605,
+        879
+      ],
+      "end": [
+        598,
+        836
+      ]
+    },
+    {
+      "segment_id": 19,
+      "num_pixels": 9,
+      "length_pixels": 8.41,
+      "direction_deg": 96.74,
+      "curvature": 0.224399,
+      "width_pixels": 5.0,
+      "bbox": [
+        255,
+        121,
+        263,
+        122
+      ],
+      "mean_color": [
+        117.0,
+        115.3,
+        93.7
+      ],
+      "is_bridge": false,
+      "start": [
+        255,
+        122
+      ],
+      "end": [
+        263,
+        121
+      ]
+    },
+    {
+      "segment_id": 20,
+      "num_pixels": 4,
+      "length_pixels": 3.41,
+      "direction_deg": 107.61,
+      "curvature": 0.392699,
+      "width_pixels": 2.0,
+      "bbox": [
+        286,
+        117,
+        289,
+        118
+      ],
+      "mean_color": [
+        123.5,
+        124.0,
+        104.5
+      ],
+      "is_bridge": false,
+      "start": [
+        289,
+        117
+      ],
+      "end": [
+        286,
+        118
+      ]
+    },
+    {
+      "segment_id": 21,
+      "num_pixels": 32,
+      "length_pixels": 33.07,
+      "direction_deg": 99.38,
+      "curvature": 0.261799,
+      "width_pixels": 3.71,
+      "bbox": [
+        370,
+        120,
+        401,
+        125
+      ],
+      "mean_color": [
+        148.1,
+        148.5,
+        123.6
+      ],
+      "is_bridge": false,
+      "start": [
+        401,
+        120
+      ],
+      "end": [
+        370,
+        125
+      ]
+    },
+    {
+      "segment_id": 22,
+      "num_pixels": 91,
+      "length_pixels": 97.46,
+      "direction_deg": 100.48,
+      "curvature": 0.273566,
+      "width_pixels": 4.67,
+      "bbox": [
+        66,
+        160,
+        156,
+        178
+      ],
+      "mean_color": [
+        126.5,
+        125.0,
+        103.0
+      ],
+      "is_bridge": false,
+      "start": [
+        156,
+        160
+      ],
+      "end": [
+        66,
+        178
+      ]
+    },
+    {
+      "segment_id": 23,
+      "num_pixels": 231,
+      "length_pixels": 246.98,
+      "direction_deg": 99.81,
+      "curvature": 0.277805,
+      "width_pixels": 3.5,
+      "bbox": [
+        474,
+        51,
+        704,
+        88
+      ],
+      "mean_color": [
+        130.0,
+        124.1,
+        98.5
+      ],
+      "is_bridge": false,
+      "start": [
+        704,
+        53
+      ],
+      "end": [
+        474,
+        88
+      ]
+    },
+    {
+      "segment_id": 24,
+      "num_pixels": 11,
+      "length_pixels": 12.07,
+      "direction_deg": 27.59,
+      "curvature": 0.610865,
+      "width_pixels": 6.13,
+      "bbox": [
+        184,
+        554,
+        189,
+        564
+      ],
+      "mean_color": [
+        125.5,
+        122.0,
+        101.0
+      ],
+      "is_bridge": false,
+      "start": [
+        184,
+        554
+      ],
+      "end": [
+        189,
+        564
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4892 @@
+{
+  "enabled": true,
+  "profile": "aggressive",
+  "metrics_before": {
+    "skeleton_pixels": 949,
+    "endpoints": 33,
+    "junctions": 6,
+    "junction_pixels": 53,
+    "connected_components": 14,
+    "segments": 25,
+    "total_length_pixels": 1001.49
+  },
+  "metrics_after": {
+    "skeleton_pixels": 1357,
+    "endpoints": 20,
+    "junctions": 9,
+    "junction_pixels": 60,
+    "connected_components": 7,
+    "segments": 22,
+    "total_length_pixels": 1497.89
+  },
+  "config": {
+    "profile": "aggressive",
+    "tangent_lookahead_px": 8,
+    "endpoint_prob_radius_px": 3,
+    "nearest_endpoints_k": 5,
+    "min_gap_px": 2.0,
+    "max_gap_px": 120.0,
+    "max_angle_deviation_deg": 65.0,
+    "max_direction_mismatch_deg": 78.0,
+    "same_component_min_detour_ratio": 3.0,
+    "max_parallel_lateral_ratio": 0.75,
+    "enable_t_junction_snapping": true,
+    "t_junction_max_gap_px": 60.0,
+    "t_junction_max_approach_deg": 60.0,
+    "t_junction_min_incident_deg": 25.0,
+    "t_junction_min_junction_clearance_px": 4.0,
+    "t_junction_prob_margin": 0.0,
+    "min_endpoint_prob": 0.08,
+    "min_gap_mean_prob": 0.06,
+    "min_gap_p25_prob": 0.0,
+    "short_occlusion_max_gap_px": 40.0,
+    "short_occlusion_min_endpoint_prob": 0.18,
+    "short_occlusion_max_angle_deg": 42.0,
+    "min_mask_support_ratio": 0.0,
+    "max_path_ratio": 1.8,
+    "crossing_clearance_px": 1,
+    "max_junction_degree": 5,
+    "enable_short_branch_recovery": true,
+    "short_branch_min_length_px": 3.0,
+    "short_branch_max_length_px": 36.0,
+    "short_branch_min_prob": 0.14,
+    "short_branch_min_mask_support": 0.35,
+    "min_segment_length_px": 2.0,
+    "width_sample_stride": 5
+  },
+  "endpoint_count": 33,
+  "accepted_connection_count": 7,
+  "rejected_connection_count": 53,
+  "recovered_branch_count": 0,
+  "rejection_reasons": {
+    "incompatible_direction": 46,
+    "crosses_unrelated_structure": 5,
+    "duplicate_endpoint_match": 2
+  },
+  "accepted_connections": [
+    {
+      "start": [
+        46,
+        180
+      ],
+      "end": [
+        60,
+        178
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 14.14,
+      "angle_a_deg": 28.43,
+      "angle_b_deg": 8.13,
+      "direction_mismatch_deg": 20.3,
+      "endpoint_confidence": 0.3219,
+      "path_mean_prob": 0.1759,
+      "path_p25_prob": 0.1496,
+      "mask_support": 0.2308,
+      "path_ratio": 1.049,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.5443,
+      "accepted": true,
+      "reason": "accepted",
+      "path": [
+        [
+          46,
+          180
+        ],
+        [
+          47,
+          180
+        ],
+        [
+          48,
+          180
+        ],
+        [
+          49,
+          180
+        ],
+        [
+          50,
+          180
+        ],
+        [
+          51,
+          180
+        ],
+        [
+          52,
+          180
+        ],
+        [
+          53,
+          180
+        ],
+        [
+          54,
+          180
+        ],
+        [
+          55,
+          180
+        ],
+        [
+          56,
+          180
+        ],
+        [
+          57,
+          180
+        ],
+        [
+          58,
+          180
+        ],
+        [
+          59,
+          179
+        ],
+        [
+          60,
+          178
+        ]
+      ]
+    },
+    {
+      "start": [
+        759,
+        133
+      ],
+      "end": [
+        805,
+        88
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 64.35,
+      "angle_a_deg": 10.07,
+      "angle_b_deg": 42.79,
+      "direction_mismatch_deg": 52.85,
+      "endpoint_confidence": 0.374,
+      "path_mean_prob": 0.4908,
+      "path_p25_prob": 0.2657,
+      "mask_support": 0.0588,
+      "path_ratio": 1.059,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.5055,
+      "accepted": true,
+      "reason": "accepted",
+      "path": [
+        [
+          759,
+          133
+        ],
+        [
+          760,
+          132
+        ],
+        [
+          761,
+          131
+        ],
+        [
+          762,
+          130
+        ],
+        [
+          763,
+          129
+        ],
+        [
+          764,
+          128
+        ],
+        [
+          765,
+          127
+        ],
+        [
+          766,
+          126
+        ],
+        [
+          767,
+          125
+        ],
+        [
+          768,
+          124
+        ],
+        [
+          769,
+          123
+        ],
+        [
+          770,
+          122
+        ],
+        [
+          771,
+          121
+        ],
+        [
+          772,
+          120
+        ],
+        [
+          773,
+          119
+        ],
+        [
+          774,
+          118
+        ],
+        [
+          775,
+          117
+        ],
+        [
+          776,
+          116
+        ],
+        [
+          776,
+          115
+        ],
+        [
+          777,
+          114
+        ],
+        [
+          778,
+          113
+        ],
+        [
+          779,
+          113
+        ],
+        [
+          780,
+          112
+        ],
+        [
+          781,
+          112
+        ],
+        [
+          782,
+          112
+        ],
+        [
+          783,
+          112
+        ],
+        [
+          784,
+          112
+        ],
+        [
+          785,
+          112
+        ],
+        [
+          786,
+          112
+        ],
+        [
+          787,
+          111
+        ],
+        [
+          788,
+          110
+        ],
+        [
+          789,
+          109
+        ],
+        [
+          790,
+          108
+        ],
+        [
+          791,
+          107
+        ],
+        [
+          791,
+          106
+        ],
+        [
+          791,
+          105
+        ],
+        [
+          791,
+          104
+        ],
+        [
+          791,
+          103
+        ],
+        [
+          792,
+          102
+        ],
+        [
+          793,
+          101
+        ],
+        [
+          793,
+          100
+        ],
+        [
+          794,
+          99
+        ],
+        [
+          795,
+          98
+        ],
+        [
+          796,
+          97
+        ],
+        [
+          797,
+          96
+        ],
+        [
+          798,
+          95
+        ],
+        [
+          799,
+          94
+        ],
+        [
+          800,
+          93
+        ],
+        [
+          801,
+          92
+        ],
+        [
+          802,
+          91
+        ],
+        [
+          803,
+          90
+        ],
+        [
+          804,
+          89
+        ],
+        [
+          805,
+          88
+        ]
+      ]
+    },
+    {
+      "start": [
+        401,
+        120
+      ],
+      "end": [
+        474,
+        88
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 79.71,
+      "angle_a_deg": 17.36,
+      "angle_b_deg": 11.26,
+      "direction_mismatch_deg": 6.1,
+      "endpoint_confidence": 0.4295,
+      "path_mean_prob": 0.2382,
+      "path_p25_prob": 0.208,
+      "mask_support": 0.0395,
+      "path_ratio": 1.112,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.4236,
+      "accepted": true,
+      "reason": "accepted",
+      "path": [
+        [
+          401,
+          120
+        ],
+        [
+          402,
+          119
+        ],
+        [
+          403,
+          119
+        ],
+        [
+          404,
+          119
+        ],
+        [
+          405,
+          119
+        ],
+        [
+          406,
+          119
+        ],
+        [
+          407,
+          118
+        ],
+        [
+          408,
+          118
+        ],
+        [
+          409,
+          118
+        ],
+        [
+          410,
+          118
+        ],
+        [
+          411,
+          118
+        ],
+        [
+          412,
+          117
+        ],
+        [
+          413,
+          117
+        ],
+        [
+          414,
+          117
+        ],
+        [
+          415,
+          117
+        ],
+        [
+          416,
+          117
+        ],
+        [
+          417,
+          117
+        ],
+        [
+          418,
+          117
+        ],
+        [
+          419,
+          117
+        ],
+        [
+          420,
+          117
+        ],
+        [
+          421,
+          117
+        ],
+        [
+          422,
+          117
+        ],
+        [
+          423,
+          117
+        ],
+        [
+          424,
+          117
+        ],
+        [
+          425,
+          117
+        ],
+        [
+          426,
+          117
+        ],
+        [
+          427,
+          117
+        ],
+        [
+          428,
+          116
+        ],
+        [
+          429,
+          115
+        ],
+        [
+          430,
+          115
+        ],
+        [
+          431,
+          115
+        ],
+        [
+          432,
+          115
+        ],
+        [
+          433,
+          114
+        ],
+        [
+          434,
+          114
+        ],
+        [
+          435,
+          114
+        ],
+        [
+          436,
+          114
+        ],
+        [
+          437,
+          114
+        ],
+        [
+          438,
+          114
+        ],
+        [
+          439,
+          114
+        ],
+        [
+          440,
+          114
+        ],
+        [
+          441,
+          114
+        ],
+        [
+          442,
+          114
+        ],
+        [
+          443,
+          114
+        ],
+        [
+          444,
+          113
+        ],
+        [
+          445,
+          112
+        ],
+        [
+          446,
+          112
+        ],
+        [
+          447,
+          112
+        ],
+        [
+          448,
+          112
+        ],
+        [
+          449,
+          112
+        ],
+        [
+          450,
+          112
+        ],
+        [
+          451,
+          112
+        ],
+        [
+          452,
+          112
+        ],
+        [
+          453,
+          112
+        ],
+        [
+          454,
+          112
+        ],
+        [
+          455,
+          111
+        ],
+        [
+          456,
+          110
+        ],
+        [
+          457,
+          109
+        ],
+        [
+          458,
+          108
+        ],
+        [
+          459,
+          107
+        ],
+        [
+          460,
+          106
+        ],
+        [
+          461,
+          105
+        ],
+        [
+          462,
+          104
+        ],
+        [
+          463,
+          103
+        ],
+        [
+          464,
+          102
+        ],
+        [
+          465,
+          101
+        ],
+        [
+          466,
+          100
+        ],
+        [
+          467,
+          99
+        ],
+        [
+          468,
+          98
+        ],
+        [
+          469,
+          97
+        ],
+        [
+          470,
+          96
+        ],
+        [
+          471,
+          95
+        ],
+        [
+          472,
+          94
+        ],
+        [
+          472,
+          93
+        ],
+        [
+          472,
+          92
+        ],
+        [
+          472,
+          91
+        ],
+        [
+          473,
+          90
+        ],
+        [
+          474,
+          89
+        ],
+        [
+          474,
+          88
+        ]
+      ]
+    },
+    {
+      "start": [
+        289,
+        117
+      ],
+      "end": [
+        370,
+        125
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 81.39,
+      "angle_a_deg": 14.86,
+      "angle_b_deg": 16.58,
+      "direction_mismatch_deg": 1.72,
+      "endpoint_confidence": 0.3395,
+      "path_mean_prob": 0.208,
+      "path_p25_prob": 0.0493,
+      "mask_support": 0.075,
+      "path_ratio": 1.107,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.4083,
+      "accepted": true,
+      "reason": "accepted",
+      "path": [
+        [
+          289,
+          117
+        ],
+        [
+          290,
+          117
+        ],
+        [
+          291,
+          117
+        ],
+        [
+          292,
+          117
+        ],
+        [
+          293,
+          117
+        ],
+        [
+          294,
+          117
+        ],
+        [
+          295,
+          117
+        ],
+        [
+          296,
+          117
+        ],
+        [
+          297,
+          117
+        ],
+        [
+          298,
+          117
+        ],
+        [
+          299,
+          117
+        ],
+        [
+          300,
+          117
+        ],
+        [
+          301,
+          117
+        ],
+        [
+          302,
+          117
+        ],
+        [
+          303,
+          117
+        ],
+        [
+          304,
+          118
+        ],
+        [
+          305,
+          119
+        ],
+        [
+          306,
+          120
+        ],
+        [
+          307,
+          121
+        ],
+        [
+          308,
+          122
+        ],
+        [
+          309,
+          123
+        ],
+        [
+          310,
+          124
+        ],
+        [
+          311,
+          125
+        ],
+        [
+          312,
+          126
+        ],
+        [
+          313,
+          127
+        ],
+        [
+          314,
+          128
+        ],
+        [
+          315,
+          129
+        ],
+        [
+          316,
+          130
+        ],
+        [
+          317,
+          131
+        ],
+        [
+          318,
+          132
+        ],
+        [
+          319,
+          132
+        ],
+        [
+          320,
+          132
+        ],
+        [
+          321,
+          132
+        ],
+        [
+          322,
+          132
+        ],
+        [
+          323,
+          132
+        ],
+        [
+          324,
+          132
+        ],
+        [
+          325,
+          132
+        ],
+        [
+          326,
+          132
+        ],
+        [
+          327,
+          132
+        ],
+        [
+          328,
+          132
+        ],
+        [
+          329,
+          132
+        ],
+        [
+          330,
+          132
+        ],
+        [
+          331,
+          132
+        ],
+        [
+          332,
+          132
+        ],
+        [
+          333,
+          132
+        ],
+        [
+          334,
+          132
+        ],
+        [
+          335,
+          132
+        ],
+        [
+          336,
+          131
+        ],
+        [
+          337,
+          131
+        ],
+        [
+          338,
+          131
+        ],
+        [
+          339,
+          131
+        ],
+        [
+          340,
+          130
+        ],
+        [
+          341,
+          130
+        ],
+        [
+          342,
+          130
+        ],
+        [
+          343,
+          130
+        ],
+        [
+          344,
+          129
+        ],
+        [
+          345,
+          129
+        ],
+        [
+          346,
+          129
+        ],
+        [
+          347,
+          129
+        ],
+        [
+          348,
+          129
+        ],
+        [
+          349,
+          129
+        ],
+        [
+          350,
+          129
+        ],
+        [
+          351,
+          129
+        ],
+        [
+          352,
+          129
+        ],
+        [
+          353,
+          129
+        ],
+        [
+          354,
+          129
+        ],
+        [
+          355,
+          129
+        ],
+        [
+          356,
+          129
+        ],
+        [
+          357,
+          129
+        ],
+        [
+          358,
+          129
+        ],
+        [
+          359,
+          129
+        ],
+        [
+          360,
+          129
+        ],
+        [
+          361,
+          129
+        ],
+        [
+          362,
+          129
+        ],
+        [
+          363,
+          129
+        ],
+        [
+          364,
+          129
+        ],
+        [
+          365,
+          128
+        ],
+        [
+          366,
+          127
+        ],
+        [
+          367,
+          126
+        ],
+        [
+          368,
+          125
+        ],
+        [
+          369,
+          125
+        ],
+        [
+          370,
+          125
+        ]
+      ]
+    },
+    {
+      "start": [
+        657,
+        236
+      ],
+      "end": [
+        734,
+        158
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 109.6,
+      "angle_a_deg": 12.39,
+      "angle_b_deg": 1.22,
+      "direction_mismatch_deg": 13.61,
+      "endpoint_confidence": 0.359,
+      "path_mean_prob": 0.2556,
+      "path_p25_prob": 0.2496,
+      "mask_support": 0.0649,
+      "path_ratio": 1.003,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.3949,
+      "accepted": true,
+      "reason": "accepted",
+      "path": [
+        [
+          657,
+          236
+        ],
+        [
+          658,
+          235
+        ],
+        [
+          659,
+          234
+        ],
+        [
+          660,
+          233
+        ],
+        [
+          661,
+          232
+        ],
+        [
+          662,
+          231
+        ],
+        [
+          663,
+          230
+        ],
+        [
+          664,
+          229
+        ],
+        [
+          665,
+          228
+        ],
+        [
+          666,
+          227
+        ],
+        [
+          667,
+          226
+        ],
+        [
+          668,
+          225
+        ],
+        [
+          669,
+          224
+        ],
+        [
+          670,
+          223
+        ],
+        [
+          671,
+          222
+        ],
+        [
+          672,
+          221
+        ],
+        [
+          673,
+          220
+        ],
+        [
+          674,
+          219
+        ],
+        [
+          675,
+          218
+        ],
+        [
+          676,
+          217
+        ],
+        [
+          677,
+          216
+        ],
+        [
+          678,
+          215
+        ],
+        [
+          679,
+          214
+        ],
+        [
+          680,
+          213
+        ],
+        [
+          681,
+          212
+        ],
+        [
+          682,
+          211
+        ],
+        [
+          683,
+          210
+        ],
+        [
+          684,
+          209
+        ],
+        [
+          685,
+          208
+        ],
+        [
+          686,
+          207
+        ],
+        [
+          687,
+          206
+        ],
+        [
+          688,
+          205
+        ],
+        [
+          689,
+          204
+        ],
+        [
+          690,
+          203
+        ],
+        [
+          691,
+          202
+        ],
+        [
+          692,
+          201
+        ],
+        [
+          693,
+          200
+        ],
+        [
+          694,
+          199
+        ],
+        [
+          695,
+          198
+        ],
+        [
+          696,
+          197
+        ],
+        [
+          697,
+          196
+        ],
+        [
+          698,
+          195
+        ],
+        [
+          699,
+          194
+        ],
+        [
+          700,
+          193
+        ],
+        [
+          701,
+          192
+        ],
+        [
+          702,
+          191
+        ],
+        [
+          703,
+          190
+        ],
+        [
+          704,
+          189
+        ],
+        [
+          705,
+          188
+        ],
+        [
+          706,
+          187
+        ],
+        [
+          707,
+          186
+        ],
+        [
+          708,
+          185
+        ],
+        [
+          709,
+          184
+        ],
+        [
+          710,
+          183
+        ],
+        [
+          711,
+          182
+        ],
+        [
+          712,
+          181
+        ],
+        [
+          713,
+          180
+        ],
+        [
+          714,
+          179
+        ],
+        [
+          715,
+          178
+        ],
+        [
+          716,
+          177
+        ],
+        [
+          717,
+          176
+        ],
+        [
+          718,
+          175
+        ],
+        [
+          719,
+          174
+        ],
+        [
+          720,
+          173
+        ],
+        [
+          721,
+          172
+        ],
+        [
+          722,
+          171
+        ],
+        [
+          723,
+          170
+        ],
+        [
+          724,
+          169
+        ],
+        [
+          725,
+          168
+        ],
+        [
+          726,
+          167
+        ],
+        [
+          727,
+          166
+        ],
+        [
+          728,
+          165
+        ],
+        [
+          729,
+          164
+        ],
+        [
+          730,
+          163
+        ],
+        [
+          731,
+          162
+        ],
+        [
+          732,
+          161
+        ],
+        [
+          733,
+          160
+        ],
+        [
+          734,
+          159
+        ],
+        [
+          734,
+          158
+        ]
+      ]
+    },
+    {
+      "start": [
+        156,
+        160
+      ],
+      "end": [
+        255,
+        122
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 106.04,
+      "angle_a_deg": 16.26,
+      "angle_b_deg": 10.13,
+      "direction_mismatch_deg": 6.13,
+      "endpoint_confidence": 0.5201,
+      "path_mean_prob": 0.2574,
+      "path_p25_prob": 0.2008,
+      "mask_support": 0.0612,
+      "path_ratio": 1.082,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.3813,
+      "accepted": true,
+      "reason": "accepted",
+      "path": [
+        [
+          156,
+          160
+        ],
+        [
+          157,
+          160
+        ],
+        [
+          158,
+          160
+        ],
+        [
+          159,
+          160
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          161,
+          159
+        ],
+        [
+          162,
+          159
+        ],
+        [
+          163,
+          159
+        ],
+        [
+          164,
+          159
+        ],
+        [
+          165,
+          159
+        ],
+        [
+          166,
+          159
+        ],
+        [
+          167,
+          159
+        ],
+        [
+          168,
+          159
+        ],
+        [
+          169,
+          159
+        ],
+        [
+          170,
+          158
+        ],
+        [
+          171,
+          158
+        ],
+        [
+          172,
+          157
+        ],
+        [
+          173,
+          157
+        ],
+        [
+          174,
+          157
+        ],
+        [
+          175,
+          157
+        ],
+        [
+          176,
+          157
+        ],
+        [
+          177,
+          157
+        ],
+        [
+          178,
+          157
+        ],
+        [
+          179,
+          157
+        ],
+        [
+          180,
+          156
+        ],
+        [
+          181,
+          156
+        ],
+        [
+          182,
+          156
+        ],
+        [
+          183,
+          156
+        ],
+        [
+          184,
+          156
+        ],
+        [
+          185,
+          156
+        ],
+        [
+          186,
+          156
+        ],
+        [
+          187,
+          155
+        ],
+        [
+          188,
+          154
+        ],
+        [
+          189,
+          153
+        ],
+        [
+          190,
+          152
+        ],
+        [
+          191,
+          151
+        ],
+        [
+          192,
+          150
+        ],
+        [
+          193,
+          149
+        ],
+        [
+          194,
+          148
+        ],
+        [
+          195,
+          147
+        ],
+        [
+          196,
+          146
+        ],
+        [
+          197,
+          145
+        ],
+        [
+          198,
+          144
+        ],
+        [
+          199,
+          143
+        ],
+        [
+          200,
+          142
+        ],
+        [
+          201,
+          141
+        ],
+        [
+          202,
+          140
+        ],
+        [
+          203,
+          139
+        ],
+        [
+          204,
+          138
+        ],
+        [
+          205,
+          137
+        ],
+        [
+          206,
+          136
+        ],
+        [
+          207,
+          135
+        ],
+        [
+          208,
+          134
+        ],
+        [
+          209,
+          133
+        ],
+        [
+          210,
+          132
+        ],
+        [
+          211,
+          131
+        ],
+        [
+          212,
+          130
+        ],
+        [
+          213,
+          129
+        ],
+        [
+          214,
+          128
+        ],
+        [
+          215,
+          127
+        ],
+        [
+          216,
+          126
+        ],
+        [
+          217,
+          125
+        ],
+        [
+          218,
+          125
+        ],
+        [
+          219,
+          125
+        ],
+        [
+          220,
+          125
+        ],
+        [
+          221,
+          125
+        ],
+        [
+          222,
+          125
+        ],
+        [
+          223,
+          125
+        ],
+        [
+          224,
+          125
+        ],
+        [
+          225,
+          125
+        ],
+        [
+          226,
+          125
+        ],
+        [
+          227,
+          125
+        ],
+        [
+          228,
+          125
+        ],
+        [
+          229,
+          125
+        ],
+        [
+          230,
+          124
+        ],
+        [
+          231,
+          124
+        ],
+        [
+          232,
+          124
+        ],
+        [
+          233,
+          124
+        ],
+        [
+          234,
+          124
+        ],
+        [
+          235,
+          123
+        ],
+        [
+          236,
+          123
+        ],
+        [
+          237,
+          123
+        ],
+        [
+          238,
+          122
+        ],
+        [
+          239,
+          122
+        ],
+        [
+          240,
+          122
+        ],
+        [
+          241,
+          122
+        ],
+        [
+          242,
+          122
+        ],
+        [
+          243,
+          122
+        ],
+        [
+          244,
+          122
+        ],
+        [
+          245,
+          122
+        ],
+        [
+          246,
+          122
+        ],
+        [
+          247,
+          122
+        ],
+        [
+          248,
+          122
+        ],
+        [
+          249,
+          122
+        ],
+        [
+          250,
+          122
+        ],
+        [
+          251,
+          122
+        ],
+        [
+          252,
+          122
+        ],
+        [
+          253,
+          122
+        ],
+        [
+          254,
+          122
+        ],
+        [
+          255,
+          122
+        ]
+      ]
+    },
+    {
+      "start": [
+        118,
+        506
+      ],
+      "end": [
+        104,
+        512
+      ],
+      "kind": "endpoint_to_segment",
+      "distance_px": 15.23,
+      "angle_a_deg": 56.7,
+      "angle_b_deg": 34.8,
+      "direction_mismatch_deg": 34.8,
+      "endpoint_confidence": 0.2822,
+      "path_mean_prob": 0.3901,
+      "path_p25_prob": 0.2501,
+      "mask_support": 0.8462,
+      "path_ratio": 1.082,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.5108,
+      "accepted": true,
+      "reason": "accepted",
+      "path": [
+        [
+          118,
+          506
+        ],
+        [
+          117,
+          507
+        ],
+        [
+          116,
+          507
+        ],
+        [
+          115,
+          507
+        ],
+        [
+          114,
+          507
+        ],
+        [
+          113,
+          507
+        ],
+        [
+          112,
+          508
+        ],
+        [
+          111,
+          509
+        ],
+        [
+          110,
+          510
+        ],
+        [
+          109,
+          511
+        ],
+        [
+          108,
+          511
+        ],
+        [
+          107,
+          511
+        ],
+        [
+          106,
+          511
+        ],
+        [
+          105,
+          512
+        ],
+        [
+          104,
+          512
+        ]
+      ]
+    }
+  ],
+  "rejected_connections": [
+    {
+      "start": [
+        0,
+        188
+      ],
+      "end": [
+        46,
+        180
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 46.69,
+      "angle_a_deg": 150.46,
+      "angle_b_deg": 149.84,
+      "direction_mismatch_deg": 59.71,
+      "endpoint_confidence": 0.2196,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        0,
+        188
+      ],
+      "end": [
+        60,
+        178
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 60.83,
+      "angle_a_deg": 150.05,
+      "angle_b_deg": 9.46,
+      "direction_mismatch_deg": 140.59,
+      "endpoint_confidence": 0.3213,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        0,
+        188
+      ],
+      "end": [
+        63,
+        197
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 63.64,
+      "angle_a_deg": 132.46,
+      "angle_b_deg": 8.13,
+      "direction_mismatch_deg": 140.59,
+      "endpoint_confidence": 0.3491,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        0,
+        188
+      ],
+      "end": [
+        67,
+        200
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 68.07,
+      "angle_a_deg": 130.44,
+      "angle_b_deg": 109.37,
+      "direction_mismatch_deg": 120.19,
+      "endpoint_confidence": 0.3583,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        46,
+        180
+      ],
+      "end": [
+        63,
+        197
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 24.04,
+      "angle_a_deg": 24.7,
+      "angle_b_deg": 45.0,
+      "direction_mismatch_deg": 20.3,
+      "endpoint_confidence": 0.3497,
+      "path_mean_prob": 0.5515,
+      "path_p25_prob": 0.2228,
+      "mask_support": 0.6765,
+      "path_ratio": 1.576,
+      "crosses_structure": true,
+      "same_component": false,
+      "score": 0.6444,
+      "accepted": false,
+      "reason": "crosses_unrelated_structure"
+    },
+    {
+      "start": [
+        46,
+        180
+      ],
+      "end": [
+        67,
+        200
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 29.0,
+      "angle_a_deg": 23.3,
+      "angle_b_deg": 142.82,
+      "direction_mismatch_deg": 119.52,
+      "endpoint_confidence": 0.3589,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        46,
+        180
+      ],
+      "end": [
+        156,
+        160
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 111.8,
+      "angle_a_deg": 30.6,
+      "angle_b_deg": 174.44,
+      "direction_mismatch_deg": 154.96,
+      "endpoint_confidence": 0.3339,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        60,
+        178
+      ],
+      "end": [
+        63,
+        197
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 19.24,
+      "angle_a_deg": 98.97,
+      "angle_b_deg": 81.03,
+      "direction_mismatch_deg": 180.0,
+      "endpoint_confidence": 0.4514,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        60,
+        178
+      ],
+      "end": [
+        67,
+        200
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 23.09,
+      "angle_a_deg": 107.65,
+      "angle_b_deg": 171.57,
+      "direction_mismatch_deg": 80.78,
+      "endpoint_confidence": 0.4606,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        60,
+        178
+      ],
+      "end": [
+        156,
+        160
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 97.67,
+      "angle_a_deg": 169.38,
+      "angle_b_deg": 174.12,
+      "direction_mismatch_deg": 4.74,
+      "endpoint_confidence": 0.4356,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        63,
+        197
+      ],
+      "end": [
+        67,
+        200
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 5.0,
+      "angle_a_deg": 143.13,
+      "angle_b_deg": 136.09,
+      "direction_mismatch_deg": 80.78,
+      "endpoint_confidence": 0.4884,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        63,
+        197
+      ],
+      "end": [
+        156,
+        160
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 100.09,
+      "angle_a_deg": 158.3,
+      "angle_b_deg": 163.05,
+      "direction_mismatch_deg": 4.74,
+      "endpoint_confidence": 0.4634,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        67,
+        200
+      ],
+      "end": [
+        156,
+        160
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 97.58,
+      "angle_a_deg": 104.98,
+      "angle_b_deg": 160.54,
+      "direction_mismatch_deg": 94.48,
+      "endpoint_confidence": 0.4726,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        90,
+        498
+      ],
+      "end": [
+        114,
+        523
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 34.66,
+      "angle_a_deg": 148.64,
+      "angle_b_deg": 167.2,
+      "direction_mismatch_deg": 18.56,
+      "endpoint_confidence": 0.3125,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        90,
+        498
+      ],
+      "end": [
+        118,
+        506
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 29.12,
+      "angle_a_deg": 118.42,
+      "angle_b_deg": 17.56,
+      "direction_mismatch_deg": 135.97,
+      "endpoint_confidence": 0.2841,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        90,
+        498
+      ],
+      "end": [
+        187,
+        552
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 111.02,
+      "angle_a_deg": 131.58,
+      "angle_b_deg": 118.21,
+      "direction_mismatch_deg": 110.22,
+      "endpoint_confidence": 0.2921,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        90,
+        498
+      ],
+      "end": [
+        189,
+        564
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 118.98,
+      "angle_a_deg": 136.16,
+      "angle_b_deg": 150.1,
+      "direction_mismatch_deg": 13.94,
+      "endpoint_confidence": 0.362,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        114,
+        523
+      ],
+      "end": [
+        118,
+        506
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 17.46,
+      "angle_a_deg": 135.73,
+      "angle_b_deg": 110.26,
+      "direction_mismatch_deg": 25.47,
+      "endpoint_confidence": 0.3106,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        114,
+        523
+      ],
+      "end": [
+        187,
+        552
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 78.55,
+      "angle_a_deg": 37.3,
+      "angle_b_deg": 125.65,
+      "direction_mismatch_deg": 88.34,
+      "endpoint_confidence": 0.3186,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        114,
+        523
+      ],
+      "end": [
+        189,
+        564
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 85.48,
+      "angle_a_deg": 30.31,
+      "angle_b_deg": 145.07,
+      "direction_mismatch_deg": 175.38,
+      "endpoint_confidence": 0.3885,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        118,
+        506
+      ],
+      "end": [
+        187,
+        552
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 82.93,
+      "angle_a_deg": 179.81,
+      "angle_b_deg": 113.62,
+      "direction_mismatch_deg": 66.19,
+      "endpoint_confidence": 0.2902,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        118,
+        506
+      ],
+      "end": [
+        189,
+        564
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 91.68,
+      "angle_a_deg": 174.26,
+      "angle_b_deg": 155.65,
+      "direction_mismatch_deg": 30.09,
+      "endpoint_confidence": 0.3602,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        156,
+        160
+      ],
+      "end": [
+        263,
+        124
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 112.89,
+      "angle_a_deg": 13.85,
+      "angle_b_deg": 38.72,
+      "direction_mismatch_deg": 52.57,
+      "endpoint_confidence": 0.4952,
+      "path_mean_prob": 0.3086,
+      "path_p25_prob": 0.2023,
+      "mask_support": 0.1481,
+      "path_ratio": 1.112,
+      "crosses_structure": true,
+      "same_component": false,
+      "score": 0.35,
+      "accepted": false,
+      "reason": "crosses_unrelated_structure"
+    },
+    {
+      "start": [
+        187,
+        552
+      ],
+      "end": [
+        189,
+        564
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 12.17,
+      "angle_a_deg": 113.22,
+      "angle_b_deg": 163.06,
+      "direction_mismatch_deg": 83.72,
+      "endpoint_confidence": 0.3682,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        255,
+        122
+      ],
+      "end": [
+        263,
+        124
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 8.25,
+      "angle_a_deg": 155.09,
+      "angle_b_deg": 71.35,
+      "direction_mismatch_deg": 133.56,
+      "endpoint_confidence": 0.5677,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        255,
+        122
+      ],
+      "end": [
+        284,
+        120
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 29.07,
+      "angle_a_deg": 173.07,
+      "angle_b_deg": 41.05,
+      "direction_mismatch_deg": 145.87,
+      "endpoint_confidence": 0.4156,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        255,
+        122
+      ],
+      "end": [
+        289,
+        117
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 34.37,
+      "angle_a_deg": 177.49,
+      "angle_b_deg": 179.15,
+      "direction_mismatch_deg": 1.66,
+      "endpoint_confidence": 0.42,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        255,
+        122
+      ],
+      "end": [
+        370,
+        125
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 115.04,
+      "angle_a_deg": 167.63,
+      "angle_b_deg": 12.43,
+      "direction_mismatch_deg": 179.94,
+      "endpoint_confidence": 0.5121,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        263,
+        124
+      ],
+      "end": [
+        284,
+        120
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 21.38,
+      "angle_a_deg": 133.47,
+      "angle_b_deg": 34.22,
+      "direction_mismatch_deg": 167.69,
+      "endpoint_confidence": 0.3907,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        263,
+        124
+      ],
+      "end": [
+        289,
+        117
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 26.93,
+      "angle_a_deg": 137.75,
+      "angle_b_deg": 174.15,
+      "direction_mismatch_deg": 48.1,
+      "endpoint_confidence": 0.3951,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        263,
+        124
+      ],
+      "end": [
+        370,
+        125
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 107.0,
+      "angle_a_deg": 122.15,
+      "angle_b_deg": 11.47,
+      "direction_mismatch_deg": 133.62,
+      "endpoint_confidence": 0.4872,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        274,
+        323
+      ],
+      "end": [
+        281,
+        383
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 60.41,
+      "angle_a_deg": 161.27,
+      "angle_b_deg": 170.76,
+      "direction_mismatch_deg": 9.49,
+      "endpoint_confidence": 0.4663,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        284,
+        120
+      ],
+      "end": [
+        289,
+        117
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 5.83,
+      "angle_a_deg": 165.96,
+      "angle_b_deg": 158.25,
+      "direction_mismatch_deg": 35.78,
+      "endpoint_confidence": 0.243,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        284,
+        120
+      ],
+      "end": [
+        370,
+        125
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 86.15,
+      "angle_a_deg": 131.67,
+      "angle_b_deg": 14.26,
+      "direction_mismatch_deg": 145.94,
+      "endpoint_confidence": 0.3351,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        284,
+        120
+      ],
+      "end": [
+        401,
+        120
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 117.0,
+      "angle_a_deg": 135.0,
+      "angle_b_deg": 173.69,
+      "direction_mismatch_deg": 38.69,
+      "endpoint_confidence": 0.3381,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        289,
+        117
+      ],
+      "end": [
+        401,
+        120
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 112.04,
+      "angle_a_deg": 10.75,
+      "angle_b_deg": 172.15,
+      "direction_mismatch_deg": 177.1,
+      "endpoint_confidence": 0.3425,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        370,
+        125
+      ],
+      "end": [
+        401,
+        120
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 31.4,
+      "angle_a_deg": 178.23,
+      "angle_b_deg": 177.15,
+      "direction_mismatch_deg": 4.62,
+      "endpoint_confidence": 0.4346,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        370,
+        125
+      ],
+      "end": [
+        474,
+        88
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 110.39,
+      "angle_a_deg": 171.35,
+      "angle_b_deg": 7.17,
+      "direction_mismatch_deg": 178.52,
+      "endpoint_confidence": 0.4265,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        473,
+        770
+      ],
+      "end": [
+        478,
+        797
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 27.46,
+      "angle_a_deg": 172.67,
+      "angle_b_deg": 173.6,
+      "direction_mismatch_deg": 13.73,
+      "endpoint_confidence": 0.4391,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        598,
+        836
+      ],
+      "end": [
+        605,
+        879
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 43.57,
+      "angle_a_deg": 173.92,
+      "angle_b_deg": 172.59,
+      "direction_mismatch_deg": 13.49,
+      "endpoint_confidence": 0.5322,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        621,
+        287
+      ],
+      "end": [
+        657,
+        236
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 62.43,
+      "angle_a_deg": 177.15,
+      "angle_b_deg": 177.02,
+      "direction_mismatch_deg": 0.12,
+      "endpoint_confidence": 0.4256,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        621,
+        287
+      ],
+      "end": [
+        706,
+        357
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 110.11,
+      "angle_a_deg": 82.89,
+      "angle_b_deg": 64.48,
+      "direction_mismatch_deg": 147.37,
+      "endpoint_confidence": 0.4779,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        704,
+        53
+      ],
+      "end": [
+        734,
+        158
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 109.2,
+      "angle_a_deg": 62.0,
+      "angle_b_deg": 118.21,
+      "direction_mismatch_deg": 56.21,
+      "endpoint_confidence": 0.3419,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        704,
+        53
+      ],
+      "end": [
+        759,
+        133
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 97.08,
+      "angle_a_deg": 43.44,
+      "angle_b_deg": 70.07,
+      "direction_mismatch_deg": 113.51,
+      "endpoint_confidence": 0.3682,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        706,
+        357
+      ],
+      "end": [
+        744,
+        349
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 38.83,
+      "angle_a_deg": 166.88,
+      "angle_b_deg": 171.27,
+      "direction_mismatch_deg": 21.84,
+      "endpoint_confidence": 0.5122,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        734,
+        158
+      ],
+      "end": [
+        759,
+        133
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 35.36,
+      "angle_a_deg": 179.15,
+      "angle_b_deg": 170.56,
+      "direction_mismatch_deg": 10.28,
+      "endpoint_confidence": 0.3889,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        734,
+        158
+      ],
+      "end": [
+        805,
+        88
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 99.7,
+      "angle_a_deg": 179.56,
+      "angle_b_deg": 43.01,
+      "direction_mismatch_deg": 137.43,
+      "endpoint_confidence": 0.3476,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        805,
+        88
+      ],
+      "end": [
+        882,
+        50
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 85.87,
+      "angle_a_deg": 155.31,
+      "angle_b_deg": 174.72,
+      "direction_mismatch_deg": 19.4,
+      "endpoint_confidence": 0.3963,
+      "path_mean_prob": 0.0,
+      "path_p25_prob": 0.0,
+      "mask_support": 0.0,
+      "path_ratio": 1.0,
+      "crosses_structure": false,
+      "same_component": true,
+      "score": 0.0,
+      "accepted": false,
+      "reason": "incompatible_direction"
+    },
+    {
+      "start": [
+        60,
+        178
+      ],
+      "end": [
+        4,
+        184
+      ],
+      "kind": "endpoint_to_segment",
+      "distance_px": 56.32,
+      "angle_a_deg": 6.12,
+      "angle_b_deg": 64.11,
+      "direction_mismatch_deg": 64.11,
+      "endpoint_confidence": 0.4236,
+      "path_mean_prob": 0.503,
+      "path_p25_prob": 0.1827,
+      "mask_support": 0.8545,
+      "path_ratio": 1.038,
+      "crosses_structure": true,
+      "same_component": false,
+      "score": 0.423,
+      "accepted": false,
+      "reason": "crosses_unrelated_structure"
+    },
+    {
+      "start": [
+        63,
+        197
+      ],
+      "end": [
+        46,
+        179
+      ],
+      "kind": "endpoint_to_segment",
+      "distance_px": 24.76,
+      "angle_a_deg": 46.64,
+      "angle_b_deg": 57.4,
+      "direction_mismatch_deg": 57.4,
+      "endpoint_confidence": 0.4792,
+      "path_mean_prob": 0.5505,
+      "path_p25_prob": 0.2228,
+      "mask_support": 0.6765,
+      "path_ratio": 1.547,
+      "crosses_structure": true,
+      "same_component": false,
+      "score": 0.4911,
+      "accepted": false,
+      "reason": "crosses_unrelated_structure"
+    },
+    {
+      "start": [
+        114,
+        523
+      ],
+      "end": [
+        142,
+        523
+      ],
+      "kind": "endpoint_to_segment",
+      "distance_px": 28.0,
+      "angle_a_deg": 58.97,
+      "angle_b_deg": 57.99,
+      "direction_mismatch_deg": 57.99,
+      "endpoint_confidence": 0.3389,
+      "path_mean_prob": 0.6614,
+      "path_p25_prob": 0.2646,
+      "mask_support": 1.0,
+      "path_ratio": 1.376,
+      "crosses_structure": true,
+      "same_component": false,
+      "score": 0.5243,
+      "accepted": false,
+      "reason": "crosses_unrelated_structure"
+    },
+    {
+      "start": [
+        704,
+        53
+      ],
+      "end": [
+        805,
+        88
+      ],
+      "kind": "endpoint_to_endpoint",
+      "distance_px": 106.89,
+      "angle_a_deg": 7.06,
+      "angle_b_deg": 20.69,
+      "direction_mismatch_deg": 13.63,
+      "endpoint_confidence": 0.327,
+      "path_mean_prob": 0.1907,
+      "path_p25_prob": 0.026,
+      "mask_support": 0.05,
+      "path_ratio": 1.081,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.3528,
+      "accepted": false,
+      "reason": "duplicate_endpoint_match"
+    },
+    {
+      "start": [
+        46,
+        180
+      ],
+      "end": [
+        66,
+        183
+      ],
+      "kind": "endpoint_to_segment",
+      "distance_px": 20.22,
+      "angle_a_deg": 11.77,
+      "angle_b_deg": 15.66,
+      "direction_mismatch_deg": 15.66,
+      "endpoint_confidence": 0.2202,
+      "path_mean_prob": 0.3174,
+      "path_p25_prob": 0.2021,
+      "mask_support": 0.4211,
+      "path_ratio": 1.05,
+      "crosses_structure": false,
+      "same_component": false,
+      "score": 0.5274,
+      "accepted": false,
+      "reason": "duplicate_endpoint_match"
+    }
+  ],
+  "recovered_branches": [],
+  "endpoints": [
+    {
+      "point": [
+        0,
+        188
+      ],
+      "component_id": 1,
+      "direction_dy_dx": [
+        -0.7726,
+        0.6348
+      ],
+      "local_confidence": 0.219,
+      "nearest_endpoints": [
+        {
+          "point": [
+            46,
+            180
+          ],
+          "distance_px": 46.69
+        },
+        {
+          "point": [
+            60,
+            178
+          ],
+          "distance_px": 60.83
+        },
+        {
+          "point": [
+            63,
+            197
+          ],
+          "distance_px": 63.64
+        },
+        {
+          "point": [
+            67,
+            200
+          ],
+          "distance_px": 68.07
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 158.49
+        }
+      ]
+    },
+    {
+      "point": [
+        46,
+        180
+      ],
+      "component_id": 1,
+      "direction_dy_dx": [
+        0.9379,
+        0.3469
+      ],
+      "local_confidence": 0.2202,
+      "nearest_endpoints": [
+        {
+          "point": [
+            60,
+            178
+          ],
+          "distance_px": 14.14
+        },
+        {
+          "point": [
+            63,
+            197
+          ],
+          "distance_px": 24.04
+        },
+        {
+          "point": [
+            67,
+            200
+          ],
+          "distance_px": 29.0
+        },
+        {
+          "point": [
+            0,
+            188
+          ],
+          "distance_px": 46.69
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 111.8
+        }
+      ]
+    },
+    {
+      "point": [
+        60,
+        178
+      ],
+      "component_id": 2,
+      "direction_dy_dx": [
+        -1.0,
+        0.0
+      ],
+      "local_confidence": 0.4236,
+      "nearest_endpoints": [
+        {
+          "point": [
+            46,
+            180
+          ],
+          "distance_px": 14.14
+        },
+        {
+          "point": [
+            63,
+            197
+          ],
+          "distance_px": 19.24
+        },
+        {
+          "point": [
+            67,
+            200
+          ],
+          "distance_px": 23.09
+        },
+        {
+          "point": [
+            0,
+            188
+          ],
+          "distance_px": 60.83
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 97.67
+        }
+      ]
+    },
+    {
+      "point": [
+        63,
+        197
+      ],
+      "component_id": 2,
+      "direction_dy_dx": [
+        -1.0,
+        0.0
+      ],
+      "local_confidence": 0.4792,
+      "nearest_endpoints": [
+        {
+          "point": [
+            67,
+            200
+          ],
+          "distance_px": 5.0
+        },
+        {
+          "point": [
+            60,
+            178
+          ],
+          "distance_px": 19.24
+        },
+        {
+          "point": [
+            46,
+            180
+          ],
+          "distance_px": 24.04
+        },
+        {
+          "point": [
+            0,
+            188
+          ],
+          "distance_px": 63.64
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 100.09
+        }
+      ]
+    },
+    {
+      "point": [
+        67,
+        200
+      ],
+      "component_id": 2,
+      "direction_dy_dx": [
+        0.1602,
+        0.9871
+      ],
+      "local_confidence": 0.4976,
+      "nearest_endpoints": [
+        {
+          "point": [
+            63,
+            197
+          ],
+          "distance_px": 5.0
+        },
+        {
+          "point": [
+            60,
+            178
+          ],
+          "distance_px": 23.09
+        },
+        {
+          "point": [
+            46,
+            180
+          ],
+          "distance_px": 29.0
+        },
+        {
+          "point": [
+            0,
+            188
+          ],
+          "distance_px": 68.07
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 97.58
+        }
+      ]
+    },
+    {
+      "point": [
+        90,
+        498
+      ],
+      "component_id": 3,
+      "direction_dy_dx": [
+        -0.2159,
+        -0.9764
+      ],
+      "local_confidence": 0.286,
+      "nearest_endpoints": [
+        {
+          "point": [
+            118,
+            506
+          ],
+          "distance_px": 29.12
+        },
+        {
+          "point": [
+            114,
+            523
+          ],
+          "distance_px": 34.66
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 111.02
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 118.98
+        },
+        {
+          "point": [
+            281,
+            383
+          ],
+          "distance_px": 222.95
+        }
+      ]
+    },
+    {
+      "point": [
+        114,
+        523
+      ],
+      "component_id": 3,
+      "direction_dy_dx": [
+        0.5155,
+        0.8569
+      ],
+      "local_confidence": 0.3389,
+      "nearest_endpoints": [
+        {
+          "point": [
+            118,
+            506
+          ],
+          "distance_px": 17.46
+        },
+        {
+          "point": [
+            90,
+            498
+          ],
+          "distance_px": 34.66
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 78.55
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 85.48
+        },
+        {
+          "point": [
+            281,
+            383
+          ],
+          "distance_px": 217.92
+        }
+      ]
+    },
+    {
+      "point": [
+        118,
+        506
+      ],
+      "component_id": 4,
+      "direction_dy_dx": [
+        -0.8338,
+        -0.552
+      ],
+      "local_confidence": 0.2822,
+      "nearest_endpoints": [
+        {
+          "point": [
+            114,
+            523
+          ],
+          "distance_px": 17.46
+        },
+        {
+          "point": [
+            90,
+            498
+          ],
+          "distance_px": 29.12
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 82.93
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 91.68
+        },
+        {
+          "point": [
+            281,
+            383
+          ],
+          "distance_px": 204.2
+        }
+      ]
+    },
+    {
+      "point": [
+        156,
+        160
+      ],
+      "component_id": 2,
+      "direction_dy_dx": [
+        0.9966,
+        -0.0827
+      ],
+      "local_confidence": 0.4476,
+      "nearest_endpoints": [
+        {
+          "point": [
+            67,
+            200
+          ],
+          "distance_px": 97.58
+        },
+        {
+          "point": [
+            60,
+            178
+          ],
+          "distance_px": 97.67
+        },
+        {
+          "point": [
+            63,
+            197
+          ],
+          "distance_px": 100.09
+        },
+        {
+          "point": [
+            255,
+            122
+          ],
+          "distance_px": 106.04
+        },
+        {
+          "point": [
+            46,
+            180
+          ],
+          "distance_px": 111.8
+        }
+      ]
+    },
+    {
+      "point": [
+        187,
+        552
+      ],
+      "component_id": 4,
+      "direction_dy_dx": [
+        0.8416,
+        -0.54
+      ],
+      "local_confidence": 0.2982,
+      "nearest_endpoints": [
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 12.17
+        },
+        {
+          "point": [
+            114,
+            523
+          ],
+          "distance_px": 78.55
+        },
+        {
+          "point": [
+            118,
+            506
+          ],
+          "distance_px": 82.93
+        },
+        {
+          "point": [
+            90,
+            498
+          ],
+          "distance_px": 111.02
+        },
+        {
+          "point": [
+            281,
+            383
+          ],
+          "distance_px": 193.38
+        }
+      ]
+    },
+    {
+      "point": [
+        189,
+        564
+      ],
+      "component_id": 4,
+      "direction_dy_dx": [
+        0.4447,
+        0.8957
+      ],
+      "local_confidence": 0.4381,
+      "nearest_endpoints": [
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 12.17
+        },
+        {
+          "point": [
+            114,
+            523
+          ],
+          "distance_px": 85.48
+        },
+        {
+          "point": [
+            118,
+            506
+          ],
+          "distance_px": 91.68
+        },
+        {
+          "point": [
+            90,
+            498
+          ],
+          "distance_px": 118.98
+        },
+        {
+          "point": [
+            281,
+            383
+          ],
+          "distance_px": 203.04
+        }
+      ]
+    },
+    {
+      "point": [
+        255,
+        122
+      ],
+      "component_id": 5,
+      "direction_dy_dx": [
+        -0.982,
+        0.1886
+      ],
+      "local_confidence": 0.5926,
+      "nearest_endpoints": [
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 8.25
+        },
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 29.07
+        },
+        {
+          "point": [
+            289,
+            117
+          ],
+          "distance_px": 34.37
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 106.04
+        },
+        {
+          "point": [
+            370,
+            125
+          ],
+          "distance_px": 115.04
+        }
+      ]
+    },
+    {
+      "point": [
+        263,
+        124
+      ],
+      "component_id": 5,
+      "direction_dy_dx": [
+        -0.54,
+        0.8416
+      ],
+      "local_confidence": 0.5427,
+      "nearest_endpoints": [
+        {
+          "point": [
+            255,
+            122
+          ],
+          "distance_px": 8.25
+        },
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 21.38
+        },
+        {
+          "point": [
+            289,
+            117
+          ],
+          "distance_px": 26.93
+        },
+        {
+          "point": [
+            370,
+            125
+          ],
+          "distance_px": 107.0
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 112.89
+        }
+      ]
+    },
+    {
+      "point": [
+        274,
+        323
+      ],
+      "component_id": 6,
+      "direction_dy_dx": [
+        0.2092,
+        -0.9779
+      ],
+      "local_confidence": 0.4078,
+      "nearest_endpoints": [
+        {
+          "point": [
+            281,
+            383
+          ],
+          "distance_px": 60.41
+        },
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 199.3
+        },
+        {
+          "point": [
+            156,
+            160
+          ],
+          "distance_px": 201.23
+        },
+        {
+          "point": [
+            255,
+            122
+          ],
+          "distance_px": 201.9
+        },
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 203.25
+        }
+      ]
+    },
+    {
+      "point": [
+        281,
+        383
+      ],
+      "component_id": 6,
+      "direction_dy_dx": [
+        -0.0451,
+        0.999
+      ],
+      "local_confidence": 0.5247,
+      "nearest_endpoints": [
+        {
+          "point": [
+            274,
+            323
+          ],
+          "distance_px": 60.41
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 193.38
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 203.04
+        },
+        {
+          "point": [
+            118,
+            506
+          ],
+          "distance_px": 204.2
+        },
+        {
+          "point": [
+            114,
+            523
+          ],
+          "distance_px": 217.92
+        }
+      ]
+    },
+    {
+      "point": [
+        284,
+        120
+      ],
+      "component_id": 5,
+      "direction_dy_dx": [
+        -0.7071,
+        0.7071
+      ],
+      "local_confidence": 0.2386,
+      "nearest_endpoints": [
+        {
+          "point": [
+            289,
+            117
+          ],
+          "distance_px": 5.83
+        },
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 21.38
+        },
+        {
+          "point": [
+            255,
+            122
+          ],
+          "distance_px": 29.07
+        },
+        {
+          "point": [
+            370,
+            125
+          ],
+          "distance_px": 86.15
+        },
+        {
+          "point": [
+            401,
+            120
+          ],
+          "distance_px": 117.0
+        }
+      ]
+    },
+    {
+      "point": [
+        289,
+        117
+      ],
+      "component_id": 5,
+      "direction_dy_dx": [
+        0.9871,
+        -0.1602
+      ],
+      "local_confidence": 0.2474,
+      "nearest_endpoints": [
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 5.83
+        },
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 26.93
+        },
+        {
+          "point": [
+            255,
+            122
+          ],
+          "distance_px": 34.37
+        },
+        {
+          "point": [
+            370,
+            125
+          ],
+          "distance_px": 81.39
+        },
+        {
+          "point": [
+            401,
+            120
+          ],
+          "distance_px": 112.04
+        }
+      ]
+    },
+    {
+      "point": [
+        370,
+        125
+      ],
+      "component_id": 7,
+      "direction_dy_dx": [
+        -0.9818,
+        0.1897
+      ],
+      "local_confidence": 0.4316,
+      "nearest_endpoints": [
+        {
+          "point": [
+            401,
+            120
+          ],
+          "distance_px": 31.4
+        },
+        {
+          "point": [
+            289,
+            117
+          ],
+          "distance_px": 81.39
+        },
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 86.15
+        },
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 107.0
+        },
+        {
+          "point": [
+            474,
+            88
+          ],
+          "distance_px": 110.39
+        }
+      ]
+    },
+    {
+      "point": [
+        401,
+        120
+      ],
+      "component_id": 7,
+      "direction_dy_dx": [
+        0.9939,
+        -0.11
+      ],
+      "local_confidence": 0.4376,
+      "nearest_endpoints": [
+        {
+          "point": [
+            370,
+            125
+          ],
+          "distance_px": 31.4
+        },
+        {
+          "point": [
+            474,
+            88
+          ],
+          "distance_px": 79.71
+        },
+        {
+          "point": [
+            289,
+            117
+          ],
+          "distance_px": 112.04
+        },
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 117.0
+        },
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 138.06
+        }
+      ]
+    },
+    {
+      "point": [
+        473,
+        770
+      ],
+      "component_id": 8,
+      "direction_dy_dx": [
+        -0.0552,
+        -0.9985
+      ],
+      "local_confidence": 0.413,
+      "nearest_endpoints": [
+        {
+          "point": [
+            478,
+            797
+          ],
+          "distance_px": 27.46
+        },
+        {
+          "point": [
+            598,
+            836
+          ],
+          "distance_px": 141.35
+        },
+        {
+          "point": [
+            605,
+            879
+          ],
+          "distance_px": 171.19
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 350.84
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 359.61
+        }
+      ]
+    },
+    {
+      "point": [
+        474,
+        88
+      ],
+      "component_id": 9,
+      "direction_dy_dx": [
+        -0.9766,
+        0.215
+      ],
+      "local_confidence": 0.4215,
+      "nearest_endpoints": [
+        {
+          "point": [
+            401,
+            120
+          ],
+          "distance_px": 79.71
+        },
+        {
+          "point": [
+            370,
+            125
+          ],
+          "distance_px": 110.39
+        },
+        {
+          "point": [
+            289,
+            117
+          ],
+          "distance_px": 187.26
+        },
+        {
+          "point": [
+            284,
+            120
+          ],
+          "distance_px": 192.68
+        },
+        {
+          "point": [
+            263,
+            124
+          ],
+          "distance_px": 214.05
+        }
+      ]
+    },
+    {
+      "point": [
+        478,
+        797
+      ],
+      "component_id": 8,
+      "direction_dy_dx": [
+        0.2906,
+        0.9568
+      ],
+      "local_confidence": 0.4651,
+      "nearest_endpoints": [
+        {
+          "point": [
+            473,
+            770
+          ],
+          "distance_px": 27.46
+        },
+        {
+          "point": [
+            598,
+            836
+          ],
+          "distance_px": 126.18
+        },
+        {
+          "point": [
+            605,
+            879
+          ],
+          "distance_px": 151.17
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 371.23
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 380.4
+        }
+      ]
+    },
+    {
+      "point": [
+        598,
+        836
+      ],
+      "component_id": 10,
+      "direction_dy_dx": [
+        -0.0552,
+        -0.9985
+      ],
+      "local_confidence": 0.5929,
+      "nearest_endpoints": [
+        {
+          "point": [
+            605,
+            879
+          ],
+          "distance_px": 43.57
+        },
+        {
+          "point": [
+            478,
+            797
+          ],
+          "distance_px": 126.18
+        },
+        {
+          "point": [
+            473,
+            770
+          ],
+          "distance_px": 141.35
+        },
+        {
+          "point": [
+            706,
+            357
+          ],
+          "distance_px": 491.02
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 491.19
+        }
+      ]
+    },
+    {
+      "point": [
+        605,
+        879
+      ],
+      "component_id": 10,
+      "direction_dy_dx": [
+        0.2865,
+        0.9581
+      ],
+      "local_confidence": 0.4715,
+      "nearest_endpoints": [
+        {
+          "point": [
+            598,
+            836
+          ],
+          "distance_px": 43.57
+        },
+        {
+          "point": [
+            478,
+            797
+          ],
+          "distance_px": 151.17
+        },
+        {
+          "point": [
+            473,
+            770
+          ],
+          "distance_px": 171.19
+        },
+        {
+          "point": [
+            189,
+            564
+          ],
+          "distance_px": 521.81
+        },
+        {
+          "point": [
+            187,
+            552
+          ],
+          "distance_px": 530.71
+        }
+      ]
+    },
+    {
+      "point": [
+        621,
+        287
+      ],
+      "component_id": 11,
+      "direction_dy_dx": [
+        -0.5353,
+        0.8447
+      ],
+      "local_confidence": 0.4959,
+      "nearest_endpoints": [
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 62.43
+        },
+        {
+          "point": [
+            706,
+            357
+          ],
+          "distance_px": 110.11
+        },
+        {
+          "point": [
+            744,
+            349
+          ],
+          "distance_px": 137.74
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 171.49
+        },
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 206.78
+        }
+      ]
+    },
+    {
+      "point": [
+        657,
+        236
+      ],
+      "component_id": 11,
+      "direction_dy_dx": [
+        0.5335,
+        -0.8458
+      ],
+      "local_confidence": 0.3554,
+      "nearest_endpoints": [
+        {
+          "point": [
+            621,
+            287
+          ],
+          "distance_px": 62.43
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 109.6
+        },
+        {
+          "point": [
+            706,
+            357
+          ],
+          "distance_px": 130.55
+        },
+        {
+          "point": [
+            744,
+            349
+          ],
+          "distance_px": 142.61
+        },
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 144.96
+        }
+      ]
+    },
+    {
+      "point": [
+        704,
+        53
+      ],
+      "component_id": 9,
+      "direction_dy_dx": [
+        0.978,
+        0.2088
+      ],
+      "local_confidence": 0.3213,
+      "nearest_endpoints": [
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 97.08
+        },
+        {
+          "point": [
+            805,
+            88
+          ],
+          "distance_px": 106.89
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 109.2
+        },
+        {
+          "point": [
+            882,
+            50
+          ],
+          "distance_px": 178.03
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 188.94
+        }
+      ]
+    },
+    {
+      "point": [
+        706,
+        357
+      ],
+      "component_id": 12,
+      "direction_dy_dx": [
+        -0.9063,
+        0.4227
+      ],
+      "local_confidence": 0.46,
+      "nearest_endpoints": [
+        {
+          "point": [
+            744,
+            349
+          ],
+          "distance_px": 38.83
+        },
+        {
+          "point": [
+            621,
+            287
+          ],
+          "distance_px": 110.11
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 130.55
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 200.96
+        },
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 230.18
+        }
+      ]
+    },
+    {
+      "point": [
+        734,
+        158
+      ],
+      "component_id": 13,
+      "direction_dy_dx": [
+        -0.7175,
+        0.6966
+      ],
+      "local_confidence": 0.3626,
+      "nearest_endpoints": [
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 35.36
+        },
+        {
+          "point": [
+            805,
+            88
+          ],
+          "distance_px": 99.7
+        },
+        {
+          "point": [
+            704,
+            53
+          ],
+          "distance_px": 109.2
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 109.6
+        },
+        {
+          "point": [
+            621,
+            287
+          ],
+          "distance_px": 171.49
+        }
+      ]
+    },
+    {
+      "point": [
+        744,
+        349
+      ],
+      "component_id": 12,
+      "direction_dy_dx": [
+        0.9985,
+        -0.0552
+      ],
+      "local_confidence": 0.5644,
+      "nearest_endpoints": [
+        {
+          "point": [
+            706,
+            357
+          ],
+          "distance_px": 38.83
+        },
+        {
+          "point": [
+            621,
+            287
+          ],
+          "distance_px": 137.74
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 142.61
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 191.26
+        },
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 216.52
+        }
+      ]
+    },
+    {
+      "point": [
+        759,
+        133
+      ],
+      "component_id": 13,
+      "direction_dy_dx": [
+        0.5816,
+        -0.8135
+      ],
+      "local_confidence": 0.4152,
+      "nearest_endpoints": [
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 35.36
+        },
+        {
+          "point": [
+            805,
+            88
+          ],
+          "distance_px": 64.35
+        },
+        {
+          "point": [
+            704,
+            53
+          ],
+          "distance_px": 97.08
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 144.96
+        },
+        {
+          "point": [
+            882,
+            50
+          ],
+          "distance_px": 148.38
+        }
+      ]
+    },
+    {
+      "point": [
+        805,
+        88
+      ],
+      "component_id": 14,
+      "direction_dy_dx": [
+        -0.9996,
+        0.0276
+      ],
+      "local_confidence": 0.3327,
+      "nearest_endpoints": [
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 64.35
+        },
+        {
+          "point": [
+            882,
+            50
+          ],
+          "distance_px": 85.87
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 99.7
+        },
+        {
+          "point": [
+            704,
+            53
+          ],
+          "distance_px": 106.89
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 209.3
+        }
+      ]
+    },
+    {
+      "point": [
+        882,
+        50
+      ],
+      "component_id": 14,
+      "direction_dy_dx": [
+        0.9337,
+        -0.3581
+      ],
+      "local_confidence": 0.4599,
+      "nearest_endpoints": [
+        {
+          "point": [
+            805,
+            88
+          ],
+          "distance_px": 85.87
+        },
+        {
+          "point": [
+            759,
+            133
+          ],
+          "distance_px": 148.38
+        },
+        {
+          "point": [
+            704,
+            53
+          ],
+          "distance_px": 178.03
+        },
+        {
+          "point": [
+            734,
+            158
+          ],
+          "distance_px": 183.22
+        },
+        {
+          "point": [
+            657,
+            236
+          ],
+          "distance_px": 291.93
+        }
+      ]
+    }
+  ]
+}

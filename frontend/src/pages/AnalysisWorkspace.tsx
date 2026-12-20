@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { 
-  Play, 
-  Upload, 
-  Download, 
-  Cpu, 
+import {
+  Play,
+  Upload,
+  Download,
+  Cpu,
   Info,
   ChevronRight,
   CheckCircle,
@@ -15,23 +15,16 @@ import {
   Square,
   Plus,
   Trash2,
-  FolderOpen
+  FolderOpen,
+  ChevronDown,
+  Check
 } from 'lucide-react';
+import ModuleSwitcher from '../components/ModuleSwitcher';
+import { DEFAULT_EXTRACTION_CONFIG } from '../config/defaults';
 import { apiService } from '../services/api';
 import { ExtractionConfig, AnalysisResult, FlaggedIssue, PipelineStage, ProjectAnalysisResultItem } from '../types';
 import ImageViewer from '../components/ImageViewer';
 import { useProject } from '../context/ProjectContext';
-
-const DEFAULT_CONFIG: ExtractionConfig = {
-  // 0.25 admits many rooftop and crop-row responses in urban scenes.
-  // Keep the production default aligned with the extractor's safer threshold.
-  threshold: 0.38,
-  closingRadius: 6,
-  minObjectSize: 50,
-  bridgeKernelSize: 5,
-  imageSize: 512,
-  useModel: true
-};
 
 const INITIAL_STAGES: PipelineStage[] = [
   { id: 'input', name: '01 — INPUT', status: 'idle', label: 'Image uploaded and processed' },
@@ -48,37 +41,53 @@ export default function AnalysisWorkspace() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const runIdParam = searchParams.get('runId');
-  const { activeProject, addImagesToActiveProject, refreshActiveProject } = useProject();
+  const {
+    projects,
+    activeProject,
+    selectProject,
+    addImagesToActiveProject,
+    deleteImageFromActiveProject,
+    refreshActiveProject
+  } = useProject();
 
   // Multi-image selection states
   const [selectedImageIds, setSelectedImageIds] = useState<Set<string>>(new Set());
-  
+  const [deletingImageId, setDeletingImageId] = useState<string | null>(null);
+  const [isUploadingImages, setIsUploadingImages] = useState(false);
+  const [isProjectMenuOpen, setIsProjectMenuOpen] = useState(false);
+
   // Pipeline configurations
-  const [config, setConfig] = useState<ExtractionConfig>(DEFAULT_CONFIG);
+  const [config] = useState<ExtractionConfig>(DEFAULT_EXTRACTION_CONFIG);
 
   // Status & output states
   const [isProcessing, setIsProcessing] = useState(false);
   const [progressStages, setProgressStages] = useState<PipelineStage[]>(INITIAL_STAGES);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  
+
   // Multi-image analysis results
   const [analysisResults, setAnalysisResults] = useState<ProjectAnalysisResultItem[]>([]);
   const [activeResultIdx, setActiveResultIdx] = useState<number>(0);
-  
+
   const [selectedIssue, setSelectedIssue] = useState<FlaggedIssue | null>(null);
   const [isGeneratingReport, setIsGeneratingReport] = useState(false);
   const [reportError, setReportError] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // When activeProject changes, pre-select all project images by default
+  // When activeProject changes, reset stale results and pre-select all project images
   useEffect(() => {
+    setAnalysisResults([]);
+    setActiveResultIdx(0);
+    setSelectedIssue(null);
+    setErrorMsg(null);
+    setReportError(null);
+
     if (activeProject && activeProject.images.length > 0) {
       setSelectedImageIds(new Set(activeProject.images.map(img => img.id)));
-      
+
       // Auto-load pre-analyzed jobs from active project if available
       const preAnalyzed = activeProject.images.filter(img => img.has_analysis && img.analysis_job_id);
-      if (preAnalyzed.length > 0 && analysisResults.length === 0) {
+      if (preAnalyzed.length > 0) {
         loadPreAnalyzedJobs(preAnalyzed);
       }
     } else {
@@ -163,6 +172,9 @@ export default function AnalysisWorkspace() {
   const handleUploadImagesToProject = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files || e.target.files.length === 0) return;
     const files = Array.from(e.target.files);
+    e.target.value = '';
+    setIsUploadingImages(true);
+    setErrorMsg(null);
     try {
       const uploaded = await addImagesToActiveProject(files);
       await refreshActiveProject();
@@ -174,10 +186,39 @@ export default function AnalysisWorkspace() {
       });
     } catch (err: any) {
       setErrorMsg(err.message || 'Failed to upload images to project.');
+    } finally {
+      setIsUploadingImages(false);
     }
   };
 
-  const currentResult: AnalysisResult | null = 
+  const handleDeleteImage = async (e: React.MouseEvent, imageId: string) => {
+    e.stopPropagation();
+    setDeletingImageId(imageId);
+    setErrorMsg(null);
+    try {
+      await deleteImageFromActiveProject(imageId);
+      setSelectedImageIds((prev) => {
+        const next = new Set(prev);
+        next.delete(imageId);
+        return next;
+      });
+      setAnalysisResults((prev) => {
+        const next = prev.filter((item) => item.image_id !== imageId);
+        setActiveResultIdx((idx) => (idx >= next.length ? Math.max(0, next.length - 1) : idx));
+        return next;
+      });
+    } catch (err: any) {
+      setErrorMsg(err.message || 'Failed to delete image from project.');
+    } finally {
+      setDeletingImageId(null);
+    }
+  };
+
+  const hasAnalyzedImages =
+    analysisResults.length > 0 ||
+    Boolean(activeProject?.images?.some((img) => img.has_analysis && img.analysis_job_id));
+
+  const currentResult: AnalysisResult | null =
     analysisResults.length > 0 && activeResultIdx < analysisResults.length
       ? analysisResults[activeResultIdx].analysis
       : null;
@@ -273,34 +314,71 @@ export default function AnalysisWorkspace() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-[#070a0e] text-[#c9d1d9] font-sans">
-      <input 
-        type="file" 
-        ref={fileInputRef} 
-        onChange={handleUploadImagesToProject} 
-        multiple 
-        accept="image/*,.tif,.tiff" 
-        className="hidden" 
+      <input
+        type="file"
+        ref={fileInputRef}
+        onChange={handleUploadImagesToProject}
+        multiple
+        accept="image/*,.tif,.tiff"
+        className="hidden"
       />
 
       {/* LEFT PANEL: Project Images & Batch Extraction Setup */}
       <div className="w-84 border-r border-[#1f242c] bg-[#0b0f14] flex flex-col justify-between p-5 shrink-0 overflow-y-auto z-10 space-y-4">
         <div className="space-y-4">
-          <button 
-            onClick={() => navigate('/overview')}
-            className="flex items-center gap-1.5 text-gray-400 hover:text-white text-xs font-semibold font-mono mb-2 transition-colors cursor-pointer self-start"
-          >
-            ← BACK TO HOME
-          </button>
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <button
+              onClick={() => navigate('/overview')}
+              className="flex items-center gap-1.5 text-gray-400 hover:text-white text-xs font-semibold font-mono transition-colors cursor-pointer"
+            >
+              ← BACK TO HOME
+            </button>
+            <ModuleSwitcher forceUnlocked={hasAnalyzedImages} />
+          </div>
 
-          {/* Project Header */}
-          <div className="space-y-1">
+          {/* Project Header & Quick Switcher */}
+          <div className="space-y-1 relative">
             <span className="text-[10px] font-bold tracking-widest text-emerald-400 font-mono uppercase">
               1. PROJECT CONTEXT
             </span>
-            <div className="p-3 bg-gray-900/60 border border-[#1f242c] rounded-lg">
-              <div className="text-xs font-bold text-white truncate">{activeProject?.name || 'No Active Project'}</div>
-              <div className="text-[10px] text-gray-400 mt-0.5">{activeProject?.studyArea || 'Regional Area'}</div>
-            </div>
+            <button
+              type="button"
+              onClick={() => setIsProjectMenuOpen((v) => !v)}
+              className="w-full p-3 bg-gray-900/60 hover:bg-gray-900 border border-[#1f242c] hover:border-emerald-500/40 rounded-lg text-left flex items-center justify-between gap-2 transition-colors cursor-pointer"
+            >
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-white truncate">{activeProject?.name || 'No Active Project'}</div>
+                <div className="text-[10px] text-gray-400 mt-0.5 truncate">{activeProject?.studyArea || 'Regional Area'}</div>
+              </div>
+              <ChevronDown className={`h-3.5 w-3.5 text-gray-400 shrink-0 transition-transform ${isProjectMenuOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            {isProjectMenuOpen && (
+              <div
+                className="absolute left-0 right-0 top-full mt-1 bg-[#0d1218] border border-[#1f242c] rounded-lg shadow-2xl z-30 py-1.5 max-h-52 overflow-y-auto"
+                onMouseLeave={() => setIsProjectMenuOpen(false)}
+              >
+                {projects.map((p) => {
+                  const isCurrent = p.id === activeProject?.id;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => {
+                        selectProject(p.id);
+                        setIsProjectMenuOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs text-left transition-colors cursor-pointer ${
+                        isCurrent ? 'bg-emerald-500/15 text-emerald-300 font-semibold' : 'text-gray-300 hover:bg-gray-800/70 hover:text-white'
+                      }`}
+                    >
+                      <span className="truncate pr-2">{p.name}</span>
+                      {isCurrent && <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Image Selection Checklist */}
@@ -324,15 +402,15 @@ export default function AnalysisWorkspace() {
               <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
                 {activeProject.images.map((img) => {
                   const isChecked = selectedImageIds.has(img.id);
+                  const isDeleting = deletingImageId === img.id;
                   return (
                     <div
                       key={img.id}
                       onClick={() => handleToggleImage(img.id)}
-                      className={`flex items-center justify-between p-2.5 rounded border transition-all cursor-pointer ${
-                        isChecked 
-                          ? 'bg-emerald-500/10 border-emerald-500/40 text-white' 
-                          : 'bg-gray-900/40 border-[#1f242c] text-gray-400 hover:border-gray-700'
-                      }`}
+                      className={`flex items-center justify-between p-2.5 rounded border transition-all cursor-pointer group ${isChecked
+                        ? 'bg-emerald-500/10 border-emerald-500/40 text-white'
+                        : 'bg-gray-900/40 border-[#1f242c] text-gray-400 hover:border-gray-700'
+                        } ${isDeleting ? 'opacity-50' : ''}`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         {isChecked ? (
@@ -348,11 +426,23 @@ export default function AnalysisWorkspace() {
                         </div>
                       </div>
 
-                      {img.has_analysis && (
-                        <span className="text-[9px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-mono shrink-0">
-                          Ready
-                        </span>
-                      )}
+                      <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                        {img.has_analysis && (
+                          <span className="text-[9px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-mono shrink-0">
+                            Ready
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          disabled={isDeleting}
+                          title={`Delete "${img.name}"`}
+                          aria-label={`Delete image ${img.name}`}
+                          onClick={(e) => handleDeleteImage(e, img.id)}
+                          className="p-1 rounded text-gray-500 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer disabled:opacity-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
                     </div>
                   );
                 })}
@@ -366,27 +456,29 @@ export default function AnalysisWorkspace() {
 
             {/* Add More Images Button */}
             <button
+              type="button"
+              disabled={isUploadingImages}
               onClick={() => fileInputRef.current?.click()}
-              className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded border border-dashed border-[#1f242c] hover:border-emerald-500/50 bg-gray-900/30 hover:bg-emerald-500/5 text-gray-300 hover:text-emerald-400 text-xs font-semibold transition-all cursor-pointer"
+              className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded border border-dashed border-[#1f242c] hover:border-emerald-500/50 bg-gray-900/30 hover:bg-emerald-500/5 text-gray-300 hover:text-emerald-400 text-xs font-semibold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-wait"
             >
               <Plus className="h-3.5 w-3.5" />
-              <span>Add Images to Project</span>
+              <span>{isUploadingImages ? 'Uploading Images...' : 'Add Images to Project'}</span>
             </button>
           </div>
         </div>
 
         {/* Action Button */}
         <div className="pt-4 border-t border-[#1f242c]">
-          <button 
+          <button
             onClick={triggerAnalysis}
             disabled={isProcessing || selectedImageIds.size === 0}
             className="w-full flex items-center justify-center gap-2 py-3 bg-emerald-500 hover:bg-emerald-600 disabled:bg-gray-800 disabled:text-gray-500 disabled:cursor-not-allowed text-[#070a0e] font-bold rounded text-xs tracking-wider uppercase transition-all shadow-md shadow-emerald-500/5 cursor-pointer"
           >
             <Play className="h-4 w-4 fill-current" />
-            {isProcessing 
-              ? 'Analyzing Images...' 
-              : selectedImageIds.size === 0 
-                ? 'Select Images to Analyze' 
+            {isProcessing
+              ? 'Analyzing Images...'
+              : selectedImageIds.size === 0
+                ? 'Select Images to Analyze'
                 : `Analyze Selected Images (${selectedImageIds.size})`}
           </button>
         </div>
@@ -406,11 +498,10 @@ export default function AnalysisWorkspace() {
                 <button
                   key={item.job_id}
                   onClick={() => setActiveResultIdx(idx)}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${
-                    isActive 
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shadow-sm' 
-                      : 'bg-gray-900/60 text-gray-400 hover:bg-gray-800 hover:text-white border border-[#1f242c]'
-                  }`}
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${isActive
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shadow-sm'
+                    : 'bg-gray-900/60 text-gray-400 hover:bg-gray-800 hover:text-white border border-[#1f242c]'
+                    }`}
                 >
                   <ImageIcon className={`h-3.5 w-3.5 ${isActive ? 'text-emerald-400' : 'text-gray-500'}`} />
                   <span className="truncate max-w-[140px]">{item.image_name}</span>
@@ -436,7 +527,7 @@ export default function AnalysisWorkspace() {
           )}
 
           {currentResult ? (
-            <ImageViewer 
+            <ImageViewer
               result={currentResult}
               selectedIssue={selectedIssue}
               onSelectIssue={setSelectedIssue}
@@ -447,8 +538,8 @@ export default function AnalysisWorkspace() {
                 <Layers className="h-10 w-10 text-gray-600" />
               </div>
               <h3 className="text-sm font-semibold text-white mb-1">
-                {activeProject && activeProject.images.length > 0 
-                  ? 'Ready for Road Extraction' 
+                {activeProject && activeProject.images.length > 0
+                  ? 'Ready for Road Extraction'
                   : 'No Imagery in Current Project'}
               </h3>
               <p className="text-xs text-gray-500 max-w-sm">
@@ -466,11 +557,10 @@ export default function AnalysisWorkspace() {
             <div className="flex items-center justify-between gap-1 overflow-x-auto">
               {progressStages.map((stage) => (
                 <div key={stage.id} className="flex items-center gap-1.5 shrink-0 px-2 py-1 rounded bg-gray-900/50">
-                  <span className={`h-2 w-2 rounded-full ${
-                    stage.status === 'completed' ? 'bg-emerald-400' :
+                  <span className={`h-2 w-2 rounded-full ${stage.status === 'completed' ? 'bg-emerald-400' :
                     stage.status === 'processing' ? 'bg-amber-400 animate-pulse' :
-                    stage.status === 'failed' ? 'bg-red-400' : 'bg-gray-700'
-                  }`} />
+                      stage.status === 'failed' ? 'bg-red-400' : 'bg-gray-700'
+                    }`} />
                   <span className="text-[10px] font-mono text-gray-300">{stage.name}</span>
                 </div>
               ))}
@@ -500,7 +590,9 @@ export default function AnalysisWorkspace() {
                 <span className="text-[10px] text-gray-400 uppercase tracking-wider block">Road Length</span>
                 <span className="text-lg font-bold text-white font-mono">
                   {currentResult.networkSummary.totalRoadLength?.value || 0}
-                  <span className="text-xs font-normal text-emerald-400 ml-1">km</span>
+                  <span className="text-xs font-normal text-emerald-400 ml-1">
+                    {currentResult.networkSummary.totalRoadLength?.unit || 'px'}
+                  </span>
                 </span>
               </div>
 
@@ -575,6 +667,9 @@ export default function AnalysisWorkspace() {
               <Download className="h-3.5 w-3.5" />
               <span>{isGeneratingReport ? 'Generating PDF...' : 'Download Executive Report (PDF)'}</span>
             </button>
+            {reportError && (
+              <p className="text-[10px] text-red-400 font-mono leading-snug">{reportError}</p>
+            )}
           </div>
         )}
       </div>

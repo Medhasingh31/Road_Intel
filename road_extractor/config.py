@@ -16,16 +16,16 @@ class ExtractionConfig:
     image_size: int = 256
     tile_size: int = 256
     tile_stride: int = 128          # 50% overlapping stride (49 tiles for 1024x1024) for high continuity
-    use_tiling: bool = True         # Run tiled sliding-window inference
-    use_multiscale: bool = True     # Multi-scale contextual pyramid (Global context + Local detail)
-    global_weight: float = 0.25     # Weight for global macroscopic semantic context
-    local_weight: float = 0.75      # Weight for local high-resolution tiled detail
-    threshold: float = 0.38         # Lowered for rural/dirt roads: tree-shadow pixels score 0.35–0.48 and were lost at 0.50
+    use_tiling: bool = False        # Disabled: current depth-2 U-Net was trained on downscaled whole images (1024->256), not native-res tiles
+    use_multiscale: bool = False    # Disabled until a model is trained on native-res crops (avoids 0.75*collapsed tiled map capping roads at ~0.25)
+    global_weight: float = 0.25     # Weight for global macroscopic semantic context (used if use_multiscale=True)
+    local_weight: float = 0.75      # Weight for local high-resolution tiled detail (used if use_multiscale=True)
+    threshold: float = 0.38         # Single-threshold fallback when use_hysteresis=False
     use_hysteresis: bool = True     # Use connected low/high probability evidence by default
-    hysteresis_low_threshold: float = 0.22
-    hysteresis_high_threshold: float = 0.45
+    hysteresis_low_threshold: float = 0.30   # Aligned with conservative preset (0.30, 0.50)
+    hysteresis_high_threshold: float = 0.50  # Aligned with conservative preset (0.30, 0.50)
     hysteresis_low_ratio: float = 0.60 # Backward-compatible fallback when low threshold is unset
-    use_tta: bool = True            # Average flips and 90-degree rotations during inference
+    use_tta: bool = False           # Aligned with tta_mode="none" (enable with tta_mode="flips" or "full" if desired)
     tta_mode: str = "none"          # "none" | "flips" | "full"
     hysteresis_preset: str = "conservative"  # "conservative" | "balanced" | "high_recall"
     max_grow_distance_px: int = 20

@@ -2214,6 +2214,11 @@ def not_found(e):
     return "Page not found", 404
 
 if __name__ == '__main__':
+    # Enable the validated connectivity refinement profile by default when
+    # launching `python app.py` directly (without polluting imports/tests).
+    # Explicit environment variables still override these defaults.
+    os.environ.setdefault("ENABLE_CONNECTIVITY_REFINEMENT", "1")
+    os.environ.setdefault("CONNECTIVITY_REFINEMENT_PROFILE", "balanced")
     # Runs locally on http://127.0.0.1:5000 (Unified single host for API + React SPA)
     # Analysis is synchronous, but the frontend polls /analysis-progress while
     # it runs. A threaded server is required for those progress requests to be

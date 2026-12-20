@@ -21,8 +21,11 @@ import {
   Square,
   Play
 } from 'lucide-react';
+import { DEFAULT_EXTRACTION_CONFIG } from '../config/defaults';
 import { apiService } from '../services/api';
 import { useProject } from '../context/ProjectContext';
+import AnalysisRequiredGate from '../components/AnalysisRequiredGate';
+import ModuleSwitcher from '../components/ModuleSwitcher';
 
 interface ClassifiedScene {
   imageId: string;
@@ -127,14 +130,7 @@ export default function RoadClassification() {
         
         // If not yet analyzed, run analysis first
         if (!jobId && activeProject) {
-          const res = await apiService.analyzeProjectImages(activeProject.id, [img.id], {
-            threshold: 0.25,
-            closingRadius: 6,
-            minObjectSize: 32,
-            bridgeKernelSize: 5,
-            imageSize: 512,
-            useModel: true
-          });
+          const res = await apiService.analyzeProjectImages(activeProject.id, [img.id], DEFAULT_EXTRACTION_CONFIG);
           if (res.results && res.results.length > 0) {
             jobId = res.results[0].job_id;
           }
@@ -257,16 +253,20 @@ export default function RoadClassification() {
   const features = geojsonData?.features || [];
 
   return (
+    <AnalysisRequiredGate moduleName="Road Classification">
     <div className="h-screen overflow-hidden flex bg-[#070a0e]">
       {/* LEFT SIDEBAR: Multi-Image Selection & Classification Settings */}
       <div className="w-84 border-r border-[#1f242c] bg-[#0b0f14]/60 flex flex-col justify-between overflow-y-auto shrink-0 p-5 space-y-5">
         <div className="space-y-4">
-          <button 
-            onClick={() => navigate('/overview')}
-            className="flex items-center gap-1.5 text-gray-400 hover:text-white text-xs font-semibold font-mono mb-2 transition-colors cursor-pointer self-start"
-          >
-            ← BACK TO HOME
-          </button>
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <button 
+              onClick={() => navigate('/analysis')}
+              className="flex items-center gap-1.5 text-gray-400 hover:text-white text-xs font-semibold font-mono transition-colors cursor-pointer"
+            >
+              ← BACK TO ANALYSIS
+            </button>
+            <ModuleSwitcher />
+          </div>
           {/* Header */}
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -593,5 +593,6 @@ export default function RoadClassification() {
         )}
       </div>
     </div>
+    </AnalysisRequiredGate>
   );
 }

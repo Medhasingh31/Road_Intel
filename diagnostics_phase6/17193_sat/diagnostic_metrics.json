@@ -1,0 +1,1091 @@
+{
+  "image_path": "D:\\Major_project\\projects\\proj-1787639353-f24a2c\\images\\img-1787639547-3faa43\\17193_sat.jpg",
+  "weights_path": "models\\road_unet_occlusion.keras",
+  "config": {
+    "postprocess_preset": "conservative",
+    "threshold": 0.38,
+    "use_hysteresis": true,
+    "hysteresis_preset": "conservative",
+    "effective_hysteresis_thresholds": [
+      0.3,
+      0.5
+    ],
+    "config_hysteresis_low_high_fields": [
+      0.22,
+      0.45
+    ],
+    "use_tta": true,
+    "tta_mode": "none",
+    "global_weight": 0.25,
+    "local_weight": 0.75,
+    "tile_size": 256,
+    "tile_stride": 128,
+    "min_object_size": 50,
+    "closing_radius": 6,
+    "bridge_kernel_size": 25,
+    "use_score_based_component_filter": true,
+    "use_ridge_fusion": false,
+    "connectivity_refinement_profile": "aggressive"
+  },
+  "exact_pipeline_verification": {
+    "raw_mask_equal": true,
+    "repaired_mask_equal": true,
+    "geometry_skeleton_equal": true,
+    "exact_nodes": 29,
+    "exact_edges": 23,
+    "trace_nodes": 29,
+    "trace_edges": 23
+  },
+  "hysteresis_stats": {
+    "seed_pixels": 2067,
+    "low_threshold_only_pixels": 1523,
+    "rejected_low_pixels": 129,
+    "candidate_low_pixels": 1652
+  },
+  "comp_filter_removed": [],
+  "thin_filter_removed": [
+    {
+      "area": 16,
+      "bbox": [
+        139,
+        263,
+        142,
+        267
+      ],
+      "mean_prob": 0.167,
+      "gt_overlap_px": 16
+    },
+    {
+      "area": 31,
+      "bbox": [
+        597,
+        404,
+        613,
+        413
+      ],
+      "mean_prob": 0.576,
+      "gt_overlap_px": 11
+    },
+    {
+      "area": 1,
+      "bbox": [
+        118,
+        409,
+        118,
+        409
+      ],
+      "mean_prob": 0.33,
+      "gt_overlap_px": 0
+    }
+  ],
+  "geometry_metadata": {
+    "image_shape": [
+      1024,
+      1024
+    ],
+    "input_mask_shape": [
+      1024,
+      1024
+    ],
+    "input_road_pixels": 4772,
+    "clean_mask_connected_components": 14,
+    "raw_skeleton_pixels": 913,
+    "pruned_skeleton_pixels": 949,
+    "skeleton_connected_components": 14,
+    "spurs_removed_pixels": 0,
+    "unsupported_branch_pixels_removed": 0,
+    "internal_branch_pixels_removed": 0,
+    "net_skeleton_pixel_delta": 36,
+    "dead_end_spur_pixels_removed": 0,
+    "small_component_pixels_removed": 0,
+    "small_gaps_bridged": 1,
+    "probability_bridge_pixels_added": 33,
+    "probability_bridges_accepted": 1,
+    "probability_bridges_rejected": 594,
+    "probability_bridge_rejection_reasons": {
+      "accepted": 1,
+      "border_truncated": 33,
+      "direction_opposed": 3,
+      "low_prob": 2,
+      "same_component": 27,
+      "too_long": 529
+    },
+    "clean_mask_pixels": 4833,
+    "segment_count": 25,
+    "junction_pixel_count": 53,
+    "junction_count": 6,
+    "endpoint_count": 33,
+    "total_length_pixels": 1001.49,
+    "mean_width_pixels": 5.09
+  },
+  "geometry_prob_bridge_summary": {
+    "accepted": 1,
+    "rejected": 594,
+    "reasons": {
+      "same_component": 27,
+      "border_truncated": 33,
+      "low_prob": 2,
+      "direction_opposed": 3,
+      "too_long": 529
+    }
+  },
+  "refinement_summary": {
+    "accepted_count": 7,
+    "rejected_count": 53,
+    "recovered_branches": 0,
+    "rejection_reasons": {
+      "incompatible_direction": 46,
+      "crosses_unrelated_structure": 5,
+      "duplicate_endpoint_match": 2
+    },
+    "accepted_connections": [
+      {
+        "kind": "endpoint_to_endpoint",
+        "start": [
+          46,
+          180
+        ],
+        "end": [
+          60,
+          178
+        ],
+        "dist": 14.1,
+        "mean_prob": 0.176,
+        "p25_prob": 0.15,
+        "mask_support": 0.231
+      },
+      {
+        "kind": "endpoint_to_endpoint",
+        "start": [
+          759,
+          133
+        ],
+        "end": [
+          805,
+          88
+        ],
+        "dist": 64.4,
+        "mean_prob": 0.491,
+        "p25_prob": 0.266,
+        "mask_support": 0.059
+      },
+      {
+        "kind": "endpoint_to_endpoint",
+        "start": [
+          401,
+          120
+        ],
+        "end": [
+          474,
+          88
+        ],
+        "dist": 79.7,
+        "mean_prob": 0.238,
+        "p25_prob": 0.208,
+        "mask_support": 0.039
+      },
+      {
+        "kind": "endpoint_to_endpoint",
+        "start": [
+          289,
+          117
+        ],
+        "end": [
+          370,
+          125
+        ],
+        "dist": 81.4,
+        "mean_prob": 0.208,
+        "p25_prob": 0.049,
+        "mask_support": 0.075
+      },
+      {
+        "kind": "endpoint_to_endpoint",
+        "start": [
+          657,
+          236
+        ],
+        "end": [
+          734,
+          158
+        ],
+        "dist": 109.6,
+        "mean_prob": 0.256,
+        "p25_prob": 0.25,
+        "mask_support": 0.065
+      },
+      {
+        "kind": "endpoint_to_endpoint",
+        "start": [
+          156,
+          160
+        ],
+        "end": [
+          255,
+          122
+        ],
+        "dist": 106.0,
+        "mean_prob": 0.257,
+        "p25_prob": 0.201,
+        "mask_support": 0.061
+      },
+      {
+        "kind": "endpoint_to_segment",
+        "start": [
+          118,
+          506
+        ],
+        "end": [
+          104,
+          512
+        ],
+        "dist": 15.2,
+        "mean_prob": 0.39,
+        "p25_prob": 0.25,
+        "mask_support": 0.846
+      }
+    ]
+  },
+  "topology_metadata_refined": {
+    "node_count": 29,
+    "edge_count": 23,
+    "skeleton_edges": 22,
+    "duplicate_edges_removed": 0,
+    "tiny_edges_removed": 0,
+    "self_loop_edges_removed": 0,
+    "bridge_edges": 1,
+    "rejected_candidates": 22,
+    "intersection_count": 6,
+    "endpoint_count": 18,
+    "isolated_node_count": 0,
+    "disconnected_segment_count": 4,
+    "suspicious_segments": [
+      13,
+      16,
+      18,
+      20
+    ],
+    "component_count": 7,
+    "node_snap_radius_px": 14.0,
+    "bridge_max_gap_px": 50.0,
+    "bridge_rejection_reasons": {
+      "low_score": 19,
+      "low_support": 17,
+      "missing_geometry_evidence": 20
+    },
+    "signal_stats": {},
+    "connectivity_validation": {
+      "total_nodes": 29,
+      "total_edges": 23,
+      "intersections": 6,
+      "endpoints": 18,
+      "connected_components": 7,
+      "isolated_nodes": 0,
+      "very_short_edges": [
+        {
+          "source": 1,
+          "target": 22,
+          "length_pixels": 3.0,
+          "edge_kind": "geometry_segment",
+          "segment_id": 2
+        },
+        {
+          "source": 2,
+          "target": 22,
+          "length_pixels": 3.414,
+          "edge_kind": "geometry_segment",
+          "segment_id": 5
+        },
+        {
+          "source": 5,
+          "target": 24,
+          "length_pixels": 2.414,
+          "edge_kind": "geometry_segment",
+          "segment_id": 10
+        },
+        {
+          "source": 7,
+          "target": 25,
+          "length_pixels": 2.414,
+          "edge_kind": "geometry_segment",
+          "segment_id": 11
+        },
+        {
+          "source": 10,
+          "target": 26,
+          "length_pixels": 1.414,
+          "edge_kind": "geometry_segment",
+          "segment_id": 14
+        }
+      ],
+      "very_short_edge_count": 5,
+      "suspicious_connections": [],
+      "suspicious_connection_count": 22,
+      "rejected_connection_count": 22,
+      "suspicious_disconnected_components": [],
+      "separate_components_preserved": true
+    },
+    "graph_cleanup": {
+      "isolated_nodes_removed": 0,
+      "self_loop_edges_removed": 0,
+      "accidental_junctions_flagged": [
+        20,
+        27,
+        28
+      ],
+      "duplicate_edges_removed": 0,
+      "tiny_edges_removed": 0,
+      "real_components_preserved": true
+    },
+    "node_merge_cleanup": {
+      "nodes_merged": 0,
+      "node_mapping": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "10": 10,
+        "11": 11,
+        "12": 12,
+        "13": 13,
+        "14": 14,
+        "15": 15,
+        "16": 16,
+        "17": 17,
+        "18": 18,
+        "19": 19,
+        "20": 20,
+        "21": 21,
+        "22": 22,
+        "23": 23,
+        "24": 24,
+        "25": 25,
+        "26": 26,
+        "27": 27,
+        "28": 28
+      }
+    },
+    "edge_geometry_cleanup": {
+      "invalid_geometry_edges_removed": 0,
+      "self_loops_removed": 0
+    },
+    "endpoint_snap_cleanup": {
+      "endpoints_snapped": 0
+    }
+  },
+  "gt_breakdown": {
+    "gt_road_pixels_total": 148058,
+    "prob_stats_on_gt": {
+      "min": 0.0,
+      "p10": 0.0465,
+      "p25": 0.2146,
+      "median": 0.2473,
+      "mean": 0.2152,
+      "p75": 0.2496,
+      "p90": 0.251,
+      "max": 0.993,
+      "frac_gt_ge_0.50": 0.0107,
+      "frac_gt_ge_0.38": 0.0159,
+      "frac_gt_ge_0.30": 0.0245,
+      "frac_gt_ge_0.22": 0.7353,
+      "frac_gt_ge_0.15": 0.8331,
+      "frac_gt_ge_0.10": 0.868
+    },
+    "prob_stats_on_background": {
+      "mean": 0.0089,
+      "p95": 0.0398,
+      "p99": 0.2197,
+      "max": 0.9616
+    },
+    "stage_map_counts": {
+      "never_reached_p010": 10109,
+      "only_p010_to_p022": 5593,
+      "lost_by_cons_hysteresis_vs_p022": 124612,
+      "lost_in_repair_filtering": 267,
+      "lost_in_skel_geom_graph": 11,
+      "present_in_final_graph": 15634
+    }
+  },
+  "global_vs_local_on_gt": {
+    "global_mean_on_gt": 0.8239,
+    "global_p75_on_gt": 0.9963,
+    "global_frac_ge_0.50": 0.8487,
+    "global_frac_ge_0.38": 0.8688,
+    "tiled_mean_on_gt": 0.0123,
+    "tiled_p75_on_gt": 0.0014,
+    "tiled_frac_ge_0.50": 0.008,
+    "tiled_frac_ge_0.38": 0.0105,
+    "blended_mean_on_gt": 0.2152
+  },
+  "threshold_sweep": [
+    {
+      "stage": "prob>=0.05",
+      "foreground_pixels": 174699,
+      "road_pixels": 174699,
+      "connected_components": 79,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.8979,
+      "gt_precision_exact": 0.7609,
+      "gt_recall_tol5": 0.9456,
+      "gt_precision_tol5": 0.9685
+    },
+    {
+      "stage": "prob>=0.10",
+      "foreground_pixels": 157213,
+      "road_pixels": 157213,
+      "connected_components": 72,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.868,
+      "gt_precision_exact": 0.8174,
+      "gt_recall_tol5": 0.9317,
+      "gt_precision_tol5": 0.98
+    },
+    {
+      "stage": "prob>=0.15",
+      "foreground_pixels": 143191,
+      "road_pixels": 143191,
+      "connected_components": 71,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.8331,
+      "gt_precision_exact": 0.8615,
+      "gt_recall_tol5": 0.9191,
+      "gt_precision_tol5": 0.9851
+    },
+    {
+      "stage": "prob>=0.20",
+      "foreground_pixels": 127577,
+      "road_pixels": 127577,
+      "connected_components": 72,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.7785,
+      "gt_precision_exact": 0.9035,
+      "gt_recall_tol5": 0.9043,
+      "gt_precision_tol5": 0.9891
+    },
+    {
+      "stage": "prob>=0.22",
+      "foreground_pixels": 117846,
+      "road_pixels": 117846,
+      "connected_components": 81,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.7353,
+      "gt_precision_exact": 0.9238,
+      "gt_recall_tol5": 0.8939,
+      "gt_precision_tol5": 0.9907
+    },
+    {
+      "stage": "prob>=0.25",
+      "foreground_pixels": 25015,
+      "road_pixels": 25015,
+      "connected_components": 386,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.1478,
+      "gt_precision_exact": 0.8747,
+      "gt_recall_tol5": 0.4349,
+      "gt_precision_tol5": 0.9786
+    },
+    {
+      "stage": "prob>=0.30",
+      "foreground_pixels": 5691,
+      "road_pixels": 5691,
+      "connected_components": 188,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0245,
+      "gt_precision_exact": 0.6368,
+      "gt_recall_tol5": 0.1336,
+      "gt_precision_tol5": 0.9165
+    },
+    {
+      "stage": "prob>=0.35",
+      "foreground_pixels": 4464,
+      "road_pixels": 4464,
+      "connected_components": 154,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0181,
+      "gt_precision_exact": 0.5995,
+      "gt_recall_tol5": 0.1048,
+      "gt_precision_tol5": 0.907
+    },
+    {
+      "stage": "prob>=0.38",
+      "foreground_pixels": 4026,
+      "road_pixels": 4026,
+      "connected_components": 146,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0159,
+      "gt_precision_exact": 0.5859,
+      "gt_recall_tol5": 0.0953,
+      "gt_precision_tol5": 0.9066
+    },
+    {
+      "stage": "prob>=0.45",
+      "foreground_pixels": 3289,
+      "road_pixels": 3289,
+      "connected_components": 130,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0125,
+      "gt_precision_exact": 0.5631,
+      "gt_recall_tol5": 0.0807,
+      "gt_precision_tol5": 0.9039
+    },
+    {
+      "stage": "prob>=0.50",
+      "foreground_pixels": 2903,
+      "road_pixels": 2903,
+      "connected_components": 123,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0107,
+      "gt_precision_exact": 0.5474,
+      "gt_recall_tol5": 0.0742,
+      "gt_precision_tol5": 0.9097
+    },
+    {
+      "stage": "prob>=0.60",
+      "foreground_pixels": 2252,
+      "road_pixels": 2252,
+      "connected_components": 111,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.008,
+      "gt_precision_exact": 0.5249,
+      "gt_recall_tol5": 0.0638,
+      "gt_precision_tol5": 0.9254
+    }
+  ],
+  "stages": [
+    {
+      "stage": "00_ground_truth",
+      "foreground_pixels": 148058,
+      "road_pixels": 148058,
+      "connected_components": 2,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 1.0,
+      "gt_precision_exact": 1.0,
+      "gt_recall_tol5": 1.0,
+      "gt_precision_tol5": 1.0
+    },
+    {
+      "stage": "02a_prob_ge_0.10",
+      "foreground_pixels": 157213,
+      "road_pixels": 157213,
+      "connected_components": 72,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.868,
+      "gt_precision_exact": 0.8174,
+      "gt_recall_tol5": 0.9317,
+      "gt_precision_tol5": 0.98
+    },
+    {
+      "stage": "02b_prob_ge_0.15",
+      "foreground_pixels": 143191,
+      "road_pixels": 143191,
+      "connected_components": 71,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.8331,
+      "gt_precision_exact": 0.8615,
+      "gt_recall_tol5": 0.9191,
+      "gt_precision_tol5": 0.9851
+    },
+    {
+      "stage": "02c_prob_ge_0.22_high_recall_low",
+      "foreground_pixels": 117846,
+      "road_pixels": 117846,
+      "connected_components": 81,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.7353,
+      "gt_precision_exact": 0.9238,
+      "gt_recall_tol5": 0.8939,
+      "gt_precision_tol5": 0.9907
+    },
+    {
+      "stage": "02d_prob_ge_0.30_cons_low",
+      "foreground_pixels": 5691,
+      "road_pixels": 5691,
+      "connected_components": 188,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0245,
+      "gt_precision_exact": 0.6368,
+      "gt_recall_tol5": 0.1336,
+      "gt_precision_tol5": 0.9165
+    },
+    {
+      "stage": "02e_prob_ge_0.38_cfg_threshold",
+      "foreground_pixels": 4026,
+      "road_pixels": 4026,
+      "connected_components": 146,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0159,
+      "gt_precision_exact": 0.5859,
+      "gt_recall_tol5": 0.0953,
+      "gt_precision_tol5": 0.9066
+    },
+    {
+      "stage": "02f_prob_ge_0.50_cons_high",
+      "foreground_pixels": 2903,
+      "road_pixels": 2903,
+      "connected_components": 123,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0107,
+      "gt_precision_exact": 0.5474,
+      "gt_recall_tol5": 0.0742,
+      "gt_precision_tol5": 0.9097
+    },
+    {
+      "stage": "02g_hysteresis_validated_seeds",
+      "foreground_pixels": 2067,
+      "road_pixels": 2067,
+      "connected_components": 22,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0067,
+      "gt_precision_exact": 0.4775,
+      "gt_recall_tol5": 0.036,
+      "gt_precision_tol5": 0.9245
+    },
+    {
+      "stage": "03_raw_binary_mask_hysteresis",
+      "foreground_pixels": 3590,
+      "road_pixels": 3590,
+      "connected_components": 36,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0141,
+      "gt_precision_exact": 0.5813,
+      "gt_recall_tol5": 0.0523,
+      "gt_precision_tol5": 0.9295,
+      "hysteresis_stats": {
+        "seed_pixels": 2067,
+        "low_threshold_only_pixels": 1523,
+        "rejected_low_pixels": 129,
+        "candidate_low_pixels": 1652
+      }
+    },
+    {
+      "stage": "05a_morph_remove_small_holes",
+      "foreground_pixels": 3597,
+      "road_pixels": 3597,
+      "connected_components": 36,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0141,
+      "gt_precision_exact": 0.5822,
+      "gt_recall_tol5": 0.0523,
+      "gt_precision_tol5": 0.9297
+    },
+    {
+      "stage": "05b_morph_ellipse_close_raw",
+      "foreground_pixels": 4015,
+      "road_pixels": 4015,
+      "connected_components": 21,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0167,
+      "gt_precision_exact": 0.6159,
+      "gt_recall_tol5": 0.0524,
+      "gt_precision_tol5": 0.9347
+    },
+    {
+      "stage": "05c_morph_ellipse_close_supported",
+      "foreground_pixels": 3997,
+      "road_pixels": 3997,
+      "connected_components": 22,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0166,
+      "gt_precision_exact": 0.6142,
+      "gt_recall_tol5": 0.0524,
+      "gt_precision_tol5": 0.9345
+    },
+    {
+      "stage": "05h_morph_directional_close_supported",
+      "foreground_pixels": 4564,
+      "road_pixels": 4564,
+      "connected_components": 22,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.02,
+      "gt_precision_exact": 0.6494,
+      "gt_recall_tol5": 0.0561,
+      "gt_precision_tol5": 0.9419
+    },
+    {
+      "stage": "05i_repair_endpoint_bridge",
+      "foreground_pixels": 4820,
+      "road_pixels": 4820,
+      "connected_components": 19,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0202,
+      "gt_precision_exact": 0.6214,
+      "gt_recall_tol5": 0.0573,
+      "gt_precision_tol5": 0.9405,
+      "bridges_added": 9
+    },
+    {
+      "stage": "06a_after_score_component_filter",
+      "foreground_pixels": 4820,
+      "road_pixels": 4820,
+      "connected_components": 19,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0202,
+      "gt_precision_exact": 0.6214,
+      "gt_recall_tol5": 0.0573,
+      "gt_precision_tol5": 0.9405,
+      "removed_components": 0
+    },
+    {
+      "stage": "06b_after_isolated_thin_filter",
+      "foreground_pixels": 4772,
+      "road_pixels": 4772,
+      "connected_components": 16,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.02,
+      "gt_precision_exact": 0.622,
+      "gt_recall_tol5": 0.0553,
+      "gt_precision_tol5": 0.9399,
+      "removed_components": 3
+    },
+    {
+      "stage": "07_repaired_mask_plus_prob_bridges",
+      "foreground_pixels": 4795,
+      "road_pixels": 4795,
+      "connected_components": 15,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0202,
+      "gt_precision_exact": 0.6231,
+      "gt_recall_tol5": 0.0553,
+      "gt_precision_tol5": 0.9401
+    },
+    {
+      "stage": "07d_geometry_clean_mask",
+      "foreground_pixels": 4808,
+      "road_pixels": 4808,
+      "connected_components": 16,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0202,
+      "gt_precision_exact": 0.6235,
+      "gt_recall_tol5": 0.0553,
+      "gt_precision_tol5": 0.9399
+    },
+    {
+      "stage": "08_connectivity_refined_mask",
+      "foreground_pixels": 6392,
+      "road_pixels": 6392,
+      "connected_components": 8,
+      "skeleton_pixels": null,
+      "endpoints": null,
+      "junctions": null,
+      "junction_pixels": null,
+      "gt_recall_exact": 0.0255,
+      "gt_precision_exact": 0.5914,
+      "gt_recall_tol5": 0.0756,
+      "gt_precision_tol5": 0.9277
+    },
+    {
+      "stage": "09_skeleton_before_pruning",
+      "foreground_pixels": 913,
+      "road_pixels": 913,
+      "connected_components": 16,
+      "skeleton_pixels": 913,
+      "endpoints": 37,
+      "junctions": 5,
+      "junction_pixels": 16,
+      "gt_recall_tol10": 0.0784,
+      "gt_precision_tol10": 0.8784
+    },
+    {
+      "stage": "09c_skeleton_after_pre_prune_bridge",
+      "foreground_pixels": 916,
+      "road_pixels": 916,
+      "connected_components": 15,
+      "skeleton_pixels": 916,
+      "endpoints": 35,
+      "junctions": 5,
+      "junction_pixels": 16,
+      "gt_recall_tol10": 0.0784,
+      "gt_precision_tol10": 0.8788,
+      "small_bridges": 1,
+      "collinear_bridges": 0
+    },
+    {
+      "stage": "10a_skeleton_after_spur_prune",
+      "foreground_pixels": 916,
+      "road_pixels": 916,
+      "connected_components": 15,
+      "skeleton_pixels": 916,
+      "endpoints": 35,
+      "junctions": 5,
+      "junction_pixels": 16,
+      "gt_recall_tol10": 0.0784,
+      "gt_precision_tol10": 0.8788,
+      "spur_pixels_removed": 0
+    },
+    {
+      "stage": "10b_skeleton_after_unsup_prune",
+      "foreground_pixels": 916,
+      "road_pixels": 916,
+      "connected_components": 15,
+      "skeleton_pixels": 916,
+      "endpoints": 35,
+      "junctions": 5,
+      "junction_pixels": 16,
+      "gt_recall_tol10": 0.0784,
+      "gt_precision_tol10": 0.8788,
+      "unsup_pixels_removed": 0
+    },
+    {
+      "stage": "10c_skeleton_after_tiny_internal_prune",
+      "foreground_pixels": 916,
+      "road_pixels": 916,
+      "connected_components": 15,
+      "skeleton_pixels": 916,
+      "endpoints": 35,
+      "junctions": 5,
+      "junction_pixels": 16,
+      "gt_recall_tol10": 0.0784,
+      "gt_precision_tol10": 0.8788,
+      "internal_pixels_removed": 0
+    },
+    {
+      "stage": "10_skeleton_after_pruning",
+      "foreground_pixels": 916,
+      "road_pixels": 916,
+      "connected_components": 15,
+      "skeleton_pixels": 916,
+      "endpoints": 35,
+      "junctions": 5,
+      "junction_pixels": 16,
+      "gt_recall_tol10": 0.0784,
+      "gt_precision_tol10": 0.8788,
+      "small_comp_pixels_removed": 0
+    },
+    {
+      "stage": "10f_geometry_final_skeleton_after_pb",
+      "foreground_pixels": 949,
+      "road_pixels": 949,
+      "connected_components": 14,
+      "skeleton_pixels": 949,
+      "endpoints": 33,
+      "junctions": 6,
+      "junction_pixels": 53,
+      "gt_recall_tol10": 0.0784,
+      "gt_precision_tol10": 0.883,
+      "pb_accepted": 1,
+      "pb_rejected": 594,
+      "pb_reasons": {
+        "same_component": 27,
+        "border_truncated": 33,
+        "low_prob": 2,
+        "direction_opposed": 3,
+        "too_long": 529
+      }
+    },
+    {
+      "stage": "10g_connectivity_refined_skeleton",
+      "foreground_pixels": 1357,
+      "road_pixels": 1357,
+      "connected_components": 7,
+      "skeleton_pixels": 1357,
+      "endpoints": 20,
+      "junctions": 9,
+      "junction_pixels": 60,
+      "gt_recall_tol10": 0.1055,
+      "gt_precision_tol10": 0.9116,
+      "accepted": 7,
+      "rejected": 53,
+      "recovered_branches": 0,
+      "rejection_reasons": {
+        "incompatible_direction": 46,
+        "crosses_unrelated_structure": 5,
+        "duplicate_endpoint_match": 2
+      }
+    },
+    {
+      "stage": "11a_baseline_geometry_segments_raster",
+      "foreground_pixels": 911,
+      "road_pixels": 911,
+      "connected_components": 15,
+      "skeleton_pixels": 911,
+      "endpoints": 35,
+      "junctions": 5,
+      "junction_pixels": 7,
+      "gt_recall_tol10": 0.0784,
+      "gt_precision_tol10": 0.8782,
+      "segment_count": 25,
+      "total_length_px": 1001.49
+    },
+    {
+      "stage": "11b_refined_geometry_segments_raster",
+      "foreground_pixels": 1317,
+      "road_pixels": 1317,
+      "connected_components": 8,
+      "skeleton_pixels": 1317,
+      "endpoints": 22,
+      "junctions": 6,
+      "junction_pixels": 10,
+      "gt_recall_tol10": 0.1055,
+      "gt_precision_tol10": 0.9089,
+      "segment_count": 22,
+      "total_length_px": 1497.89
+    },
+    {
+      "stage": "12a_baseline_graph_raster",
+      "foreground_pixels": 933,
+      "road_pixels": 933,
+      "connected_components": 14,
+      "skeleton_pixels": 933,
+      "endpoints": 30,
+      "junctions": 7,
+      "junction_pixels": 20,
+      "gt_recall_tol10": 0.0785,
+      "gt_precision_tol10": 0.881,
+      "nodes": 39,
+      "edges": 28,
+      "graph_components": 13,
+      "graph_endpoints": 27,
+      "graph_junctions": 5
+    },
+    {
+      "stage": "12_final_graph_aggressive_raster",
+      "foreground_pixels": 1337,
+      "road_pixels": 1337,
+      "connected_components": 8,
+      "skeleton_pixels": 1337,
+      "endpoints": 20,
+      "junctions": 7,
+      "junction_pixels": 13,
+      "gt_recall_tol10": 0.1056,
+      "gt_precision_tol10": 0.9102,
+      "nodes": 29,
+      "edges": 23,
+      "graph_components": 7,
+      "graph_endpoints": 18,
+      "graph_junctions": 6,
+      "bridge_edges": 1,
+      "node_merge_cleanup": {
+        "nodes_merged": 0,
+        "node_mapping": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "6": 6,
+          "7": 7,
+          "8": 8,
+          "9": 9,
+          "10": 10,
+          "11": 11,
+          "12": 12,
+          "13": 13,
+          "14": 14,
+          "15": 15,
+          "16": 16,
+          "17": 17,
+          "18": 18,
+          "19": 19,
+          "20": 20,
+          "21": 21,
+          "22": 22,
+          "23": 23,
+          "24": 24,
+          "25": 25,
+          "26": 26,
+          "27": 27,
+          "28": 28
+        }
+      },
+      "edge_cleanup": null,
+      "export_cleanup": null
+    }
+  ]
+}

@@ -10,7 +10,9 @@ import {
   FolderOpen, 
   Check, 
   Folder,
-  ArrowRight
+  ArrowRight,
+  Trash2,
+  Lock
 } from 'lucide-react';
 import '../features/auth/login.css';
 
@@ -20,7 +22,8 @@ export default function CreateProject() {
     projects, 
     activeProject, 
     selectProject, 
-    createProject, 
+    createProject,
+    deleteProject,
     isLoading 
   } = useProject();
 
@@ -30,6 +33,26 @@ export default function CreateProject() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [deletingProjectId, setDeletingProjectId] = useState<string | null>(null);
+
+  const handleDeleteProject = async (e: React.MouseEvent, projectId: string, projectName: string) => {
+    e.stopPropagation();
+    setDeletingProjectId(projectId);
+    setError(null);
+    setSuccessMsg(null);
+    try {
+      await deleteProject(projectId);
+      setSuccessMsg(`Project "${projectName}" deleted.`);
+    } catch (err: any) {
+      setError(err.message || 'Failed to delete project.');
+    } finally {
+      setDeletingProjectId(null);
+    }
+  };
+
+  const hasAnalyzedImages = Boolean(
+    activeProject?.images?.some((img) => img.has_analysis && img.analysis_job_id)
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,11 +80,11 @@ export default function CreateProject() {
   };
 
   const featureModules = [
-    { label: 'Analysis Workspace', path: '/analysis', icon: Map, desc: 'AI-assisted road segment extraction' },
-    { label: 'New Route Discovery', path: '/routes', icon: Compass, desc: 'Feasible route planning & terrain guided guidance' },
-    { label: 'Road Classification', path: '/classification', icon: Tag, desc: 'Surface quality & segment tier classification' },
-    { label: 'Network Intelligence', path: '/network', icon: GitMerge, desc: 'Topological analysis & road network graph diagnostics' },
-    { label: 'Comparison Mode', path: '/comparison', icon: Layers, desc: 'Temporal baseline vs after imagery comparison diff' }
+    { label: 'Analysis Workspace', path: '/analysis', icon: Map, desc: 'AI-assisted road segment extraction', requiresAnalysis: false },
+    { label: 'New Route Discovery', path: '/routes', icon: Compass, desc: 'Feasible route planning & terrain-guided routing', requiresAnalysis: true },
+    { label: 'Road Classification', path: '/classification', icon: Tag, desc: 'Surface quality & segment tier classification', requiresAnalysis: true },
+    { label: 'Network Intelligence', path: '/network', icon: GitMerge, desc: 'Topological analysis & road network graph diagnostics', requiresAnalysis: true },
+    { label: 'Comparison Mode', path: '/comparison', icon: Layers, desc: 'Temporal baseline vs after imagery comparison diff', requiresAnalysis: true }
   ];
 
   return (
@@ -205,6 +228,7 @@ export default function CreateProject() {
             >
               {projects.map((p) => {
                 const isActive = activeProject?.id === p.id;
+                const isDeleting = deletingProjectId === p.id;
                 return (
                   <div
                     key={p.id}
@@ -223,7 +247,8 @@ export default function CreateProject() {
                       flexDirection: 'column',
                       justifyContent: 'space-between',
                       minHeight: '110px',
-                      boxShadow: isActive ? '0 0 15px rgba(23, 233, 122, 0.1)' : 'none'
+                      boxShadow: isActive ? '0 0 15px rgba(23, 233, 122, 0.1)' : 'none',
+                      opacity: isDeleting ? 0.5 : 1
                     }}
                   >
                     <div style={{ minWidth: 0 }}>
@@ -231,14 +256,36 @@ export default function CreateProject() {
                         <div style={{ color: isActive ? '#17E97A' : '#f6f8fa', fontSize: '13px', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={p.name}>
                           {p.name}
                         </div>
-                        {isActive && <Check className="h-4 w-4 text-[#17E97A] shrink-0" />}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+                          {isActive && <Check className="h-4 w-4 text-[#17E97A] shrink-0" />}
+                          <button
+                            type="button"
+                            disabled={isDeleting}
+                            title={`Delete project "${p.name}"`}
+                            aria-label={`Delete project ${p.name}`}
+                            onClick={(e) => handleDeleteProject(e, p.id, p.name)}
+                            style={{
+                              background: 'transparent',
+                              border: 'none',
+                              color: '#687780',
+                              padding: '2px',
+                              cursor: isDeleting ? 'wait' : 'pointer',
+                              display: 'flex',
+                              alignItems: 'center',
+                              borderRadius: '4px'
+                            }}
+                            className="hover:text-red-400 transition-colors"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
                       </div>
                       <div style={{ color: '#8fa5b1', fontSize: '11px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <Folder className="h-3 w-3 text-gray-500" />
                         <span className="truncate">{p.studyArea || 'Regional Area'}</span>
                       </div>
                     </div>
-                    
+
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #1f242c', paddingTop: '8px', marginTop: '8px' }}>
                       <span style={{ fontSize: '10px', color: '#687780' }}>
                         {p.images?.length || 0} imagery scenes
@@ -277,24 +324,26 @@ export default function CreateProject() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {featureModules.map((f) => {
               const Icon = f.icon;
+              const unlocked = Boolean(activeProject && (!f.requiresAnalysis || hasAnalyzedImages));
               return (
                 <div
                   key={f.path}
                   onClick={() => {
-                    if (activeProject) {
+                    if (unlocked) {
                       navigate(f.path);
                     }
                   }}
+                  title={!activeProject ? 'Create or select a project first' : !unlocked ? 'Run Analysis Workspace on at least one image first' : undefined}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '16px 24px',
                     borderRadius: '8px',
-                    background: activeProject ? 'rgba(13, 20, 30, 0.5)' : 'rgba(13, 20, 30, 0.2)',
+                    background: unlocked ? 'rgba(13, 20, 30, 0.5)' : 'rgba(13, 20, 30, 0.2)',
                     border: '1px solid #1f242c',
-                    cursor: activeProject ? 'pointer' : 'not-allowed',
-                    opacity: activeProject ? 1 : 0.5,
+                    cursor: unlocked ? 'pointer' : 'not-allowed',
+                    opacity: unlocked ? 1 : 0.5,
                     transition: 'all 0.2s ease',
                     boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.02)'
                   }}
@@ -315,10 +364,17 @@ export default function CreateProject() {
                     </div>
                   </div>
                   {activeProject && (
-                    <div style={{ color: '#17E97A', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontWeight: 600, fontFamily: 'monospace' }}>
-                      <span>OPEN</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </div>
+                    unlocked ? (
+                      <div style={{ color: '#17E97A', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontWeight: 600, fontFamily: 'monospace' }}>
+                        <span>OPEN</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </div>
+                    ) : (
+                      <div style={{ color: '#687780', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '10px', fontWeight: 600, fontFamily: 'monospace' }}>
+                        <Lock className="h-3.5 w-3.5" />
+                        <span>ANALYZE FIRST</span>
+                      </div>
+                    )
                   )}
                 </div>
               );
